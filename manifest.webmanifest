@@ -1,0 +1,17 @@
+{
+  "name": "أصول الرياضيات",
+  "short_name": "أصول الرياضيات",
+  "description": "رياضيات الصف الثالث الثانوي كما نشأت من مشكلات حقيقية: فيديو وتمارين وألعاب واختبارات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
