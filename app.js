@@ -133,7 +133,7 @@ function home() {
     <section class="unit"><h2>الأَوْسِمَةُ <small>${Object.keys(S.badges || {}).length} مِنْ ${BADGES.length}</small></h2>
       <div class="badges">${BADGES.map(b => { const on = S.badges?.[b.id]; return `<div class="badge ${on ? "on" : ""}">${medal(on)}<b>${M(b.t)}</b>${M(b.d)}</div>`; }).join("")}</div></section>
   </div>
-  <footer><div class="wrap">يُحْفَظُ تَقَدُّمُكَ فِي هَذَا المُتَصَفِّحِ فَقَطْ. <button class="btn ghost" id="reset" style="min-height:36px;padding:2px 12px;margin-inline-start:8px">بَدْءٌ مِنْ جَدِيدٍ</button></div></footer>`;
+  <footer><div class="wrap"><p style="margin:0 0 6px">تَصْمِيمُ وَتَنْفِيذُ: سَعِيد مُحَمَّد مُصْطَفَى · <span class="m">EGYPTALUM</span> · <a href="#about">حَوْلَ البَرْنَامَجِ</a></p>يُحْفَظُ تَقَدُّمُكَ فِي هَذَا المُتَصَفِّحِ فَقَطْ. <button class="btn ghost" id="reset" style="min-height:36px;padding:2px 12px;margin-inline-start:8px">بَدْءٌ مِنْ جَدِيدٍ</button></div></footer>`;
   $("#reset").onclick = e => {
     const b = e.currentTarget;
     if (b.dataset.sure) { const snd = S.sound, set = S.set; S = { xp: 0, sound: snd, set, L: {}, stopsOK: 0, speedBest: 0, memBest: 0, chBest: 0, perfect: false }; save(); hud(); home(); toast("بَدَأْتَ مِنْ جَدِيدٍ"); }
@@ -500,12 +500,28 @@ function exitApp() {
     <div class="row"><button class="btn acc" id="ey">خُرُوجٌ</button><button class="btn ghost" id="en">البَقَاءُ</button></div>`);
   $("#en").onclick = closeDlg;
   $("#ey").onclick = () => {
-    closeDlg(); clearInterval(raceTimer); document.querySelectorAll("video").forEach(v => v.pause()); save();
-    try { window.close(); } catch (e) {}
-    $("#view").innerHTML = `<div class="bye"><div><h1>إِلَى اللِّقَاءِ!</h1><p>حُفِظَ تَقَدُّمُكَ. يُمْكِنُكَ الآنَ إِغْلَاقُ هَذِهِ النَّافِذَةِ.</p>
-      <p class="small">${M(`مَعَكَ $${S.xp}$ نُقْطَةً وَ $${LESSONS.reduce((a, l) => a + (S.L[l.n]?.stars || 0), 0)}$ نَجْمَةً`)}</p>
-      <a class="btn acc" href="#home" id="back">العَوْدَةُ إِلَى البَرْنَامَجِ</a></div></div>`;
-    $("#back").onclick = e => { e.preventDefault(); location.hash === "#home" ? route() : (location.hash = "home"); };
+    closeDlg(); clearInterval(raceTimer); document.querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); }); save();
+    const tryClose = () => { try { window.close(); } catch (e) {} try { if (window.top !== window) window.top.close(); } catch (e) {} };
+    tryClose();
+    setTimeout(() => {
+      if (window.closed) return;
+      const standalone = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone;
+      let framed = false; try { framed = window.top !== window; } catch (e) { framed = true; }
+      const touch = matchMedia("(pointer: coarse)").matches;
+      const how = standalone
+        ? (/iphone|ipad/i.test(navigator.userAgent) ? "اسْحَبْ مِنْ أَسْفَلِ الشَّاشَةِ إِلَى أَعْلَى، ثُمَّ اسْحَبِ التَّطْبِيقَ إِلَى أَعْلَى لِإِغْلَاقِهِ." : "اضْغَطْ زِرَّ الرُّجُوعِ فِي هَاتِفِكَ، أَوِ افْتَحْ قَائِمَةَ التَّطْبِيقَاتِ المَفْتُوحَةِ وَاسْحَبِ التَّطْبِيقَ لِإِغْلَاقِهِ.")
+        : framed ? "البَرْنَامَجُ مَفْتُوحٌ دَاخِلَ صَفْحَةٍ أُخْرَى، فَأَغْلِقْ تِلْكَ الصَّفْحَةَ أَوْ عَلَامَةَ التَّبْوِيبِ."
+        : touch ? "المُتَصَفِّحُ لَا يَسْمَحُ لِلصَّفْحَةِ بِإِغْلَاقِ نَفْسِهَا. أَغْلِقْ عَلَامَةَ التَّبْوِيبِ مِنْ زِرِّ التَّبْوِيبَاتِ فِي المُتَصَفِّحِ."
+        : `المُتَصَفِّحُ لَا يَسْمَحُ لِلصَّفْحَةِ بِإِغْلَاقِ نَفْسِهَا. اضْغَطْ ${M("$Ctrl + W$")} أَوْ زِرَّ × عَلَى عَلَامَةِ التَّبْوِيبِ.`;
+      if (standalone && history.length > 1) { try { history.go(-(history.length - 1)); } catch (e) {} }
+      $("#view").innerHTML = `<div class="bye"><div><h1>إِلَى اللِّقَاءِ!</h1><p>حُفِظَ تَقَدُّمُكَ، وَأُوقِفَ الفِيدْيُو وَالأَلْعَابُ.</p>
+        <div class="panel" style="text-align:start;max-width:520px;margin:14px auto"><b>لِإِغْلَاقِ البَرْنَامَجِ تَمَامًا:</b><p style="margin:6px 0 0">${how}</p></div>
+        <p class="small">${M(`مَعَكَ $${S.xp}$ نُقْطَةً وَ $${LESSONS.reduce((a, l) => a + (S.L[l.n]?.stars || 0), 0)}$ نَجْمَةً`)}</p>
+        <div class="row" style="justify-content:center"><button class="btn" id="again-close">أَغْلِقِ النَّافِذَةَ</button><a class="btn acc" href="#home" id="back">العَوْدَةُ إِلَى البَرْنَامَجِ</a></div></div></div>`;
+      $("#again-close").onclick = tryClose;
+      $("#back").onclick = e => { e.preventDefault(); location.hash === "#home" ? route() : (location.hash = "home"); };
+      scrollTo({ top: 0 });
+    }, 350);
   };
 }
 document.querySelector('[data-nav="settings"]').onclick = settings;
@@ -534,7 +550,11 @@ function about() {
         <li>مِنَ الإِعْدَادَاتِ تَخْتَارُ لَوْنَ الخَلْفِيَّةِ، وَنَوْعَ الخَطِّ، وَحَجْمَهُ، وَتُشَغِّلُ الأَصْوَاتَ أَوْ تُطْفِئُهَا.</li>
         <li>يُحْفَظُ تَقَدُّمُكَ وَإِعْدَادَاتُكَ فِي هَذَا المُتَصَفِّحِ فَقَطْ.</li>
       </ul><div class="row" style="margin-top:12px"><button class="btn" id="ab-set">افْتَحِ الإِعْدَادَاتِ</button><a class="btn acc" href="#home">ابْدَأِ التَّعَلُّمَ</a></div></div>
-      <p class="small">الإِصْدَارُ ${M("$1.1$")} · مَنْهَجُ الثَّانَوِيَّةِ العَامَّةِ، شُعْبَةُ عِلْمِيٍّ رِيَاضِيَّاتٍ.</p>
+      <div class="panel" style="border:2px solid var(--acc)"><h2>تَصْمِيمُ البَرْنَامَجِ وَتَنْفِيذُهُ</h2>
+        <p style="margin:0;font-size:1.15em;font-weight:600">سَعِيد مُحَمَّد مُصْطَفَى</p>
+        <p style="margin:4px 0" id="credit-mail"></p>
+        <p style="margin:0">الشَّرِكَةُ: <span class="m" style="font-family:Cairo;font-weight:800;letter-spacing:1px">EGYPTALUM</span></p></div>
+      <p class="small">الإِصْدَارُ ${M("$1.2$")} · مَنْهَجُ الثَّانَوِيَّةِ العَامَّةِ، شُعْبَةُ عِلْمِيٍّ رِيَاضِيَّاتٍ.</p>
     </div>
   </div></div>`;
   $("#ab-set").onclick = settings;
