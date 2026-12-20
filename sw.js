@@ -1,5 +1,5 @@
 /* عامل الخدمة: يحفظ التطبيق والفيديوهات ليعمل دون إنترنت */
-const V = "usul-v3";
+const V = "usul-v4";
 const SHELL = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "fonts/Cairo.ttf", "fonts/Plex-Regular.ttf", "fonts/Plex-SemiBold.ttf", "fonts/Tajawal-Regular.ttf", "fonts/Tajawal-Bold.ttf",
   "fonts/Almarai-Regular.ttf", "fonts/Almarai-Bold.ttf", "fonts/Naskh-Regular.ttf", "fonts/Naskh-Bold.ttf"];
@@ -27,6 +27,12 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin || e.request.method !== "GET") return;
   if (u.pathname.endsWith(".mp4")) { e.respondWith(videoResponse(e.request)); return; }
+  /* الصفحة والبرمجة: من الشبكة أولًا لتصل التحديثات فورًا، ومن الذاكرة عند انقطاع الإنترنت */
+  if (e.request.mode === "navigate" || /\.(html|js|webmanifest)$/.test(u.pathname)) {
+    e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); } return r; })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(h => h || caches.match("index.html"))));
+    return;
+  }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {
     const net = fetch(e.request).then(r => { if (r.ok) caches.open(V).then(c => c.put(e.request, r.clone())); return r; }).catch(() => hit || caches.match("index.html"));
     return hit || net;
