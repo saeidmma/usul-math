@@ -121,6 +121,7 @@ function home() {
       <div class="bar" aria-label="التقدم الكلي"><i style="width:${pct}%"></i></div>
       <p class="small" style="margin:6px 0 18px">التَّقَدُّمُ الكُلِّيُّ <span class="m">${pct}%</span></p>
       <div class="row"><a class="btn acc" href="#lesson-${next.n}">${done ? "أَكْمِلْ" : "ابْدَأْ"}: الدَّرْسُ ${next.n}</a><a class="btn ghost" href="#challenge">التَّحَدِّي الشَّامِلُ</a></div>
+      <div id="installbar"></div>
     </div>
     <div>${ART}</div>
   </div></section>
@@ -134,6 +135,7 @@ function home() {
       <div class="badges">${BADGES.map(b => { const on = S.badges?.[b.id]; return `<div class="badge ${on ? "on" : ""}">${medal(on)}<b>${M(b.t)}</b>${M(b.d)}</div>`; }).join("")}</div></section>
   </div>
   <footer><div class="wrap"><p style="margin:0 0 6px">تَصْمِيمُ وَتَنْفِيذُ: سَعِيد مُحَمَّد مُصْطَفَى · <span class="m">EGYPTALUM</span> · <a href="#about">حَوْلَ البَرْنَامَجِ</a></p>يُحْفَظُ تَقَدُّمُكَ فِي هَذَا المُتَصَفِّحِ فَقَطْ. <button class="btn ghost" id="reset" style="min-height:36px;padding:2px 12px;margin-inline-start:8px">بَدْءٌ مِنْ جَدِيدٍ</button></div></footer>`;
+  installBar();
   $("#reset").onclick = e => {
     const b = e.currentTarget;
     if (b.dataset.sure) { const snd = S.sound, set = S.set; S = { xp: 0, sound: snd, set, L: {}, stopsOK: 0, speedBest: 0, memBest: 0, chBest: 0, perfect: false }; save(); hud(); home(); toast("بَدَأْتَ مِنْ جَدِيدٍ"); }
@@ -573,6 +575,28 @@ try {
     });
   }
 } catch (e) {}
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); OFF.prompt = e; });
+function isStandalone() { return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true; }
+function installHelp() {
+  const ua = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+    if (/crios|fxios|edgios/i.test(ua)) return "افْتَحْ هَذَا الرَّابِطَ فِي مُتَصَفِّحِ Safari، ثُمَّ اضْغَطْ زِرَّ المُشَارَكَةِ (مُرَبَّعٌ يَخْرُجُ مِنْهُ سَهْمٌ) وَاخْتَرْ «إِضَافَةٌ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».";
+    return "اضْغَطْ زِرَّ المُشَارَكَةِ (مُرَبَّعٌ يَخْرُجُ مِنْهُ سَهْمٌ) أَسْفَلَ الشَّاشَةِ، ثُمَّ اخْتَرْ «إِضَافَةٌ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ»، ثُمَّ «إِضَافَةٌ».";
+  }
+  if (/samsungbrowser/i.test(ua)) return "اضْغَطْ زِرَّ القَائِمَةِ (ثَلَاثَةُ خُطُوطٍ) أَسْفَلَ الشَّاشَةِ، ثُمَّ «إِضَافَةُ صَفْحَةٍ إِلَى»، ثُمَّ «الشَّاشَةُ الرَّئِيسِيَّةُ».";
+  if (/firefox/i.test(ua)) return "اضْغَطْ زِرَّ القَائِمَةِ (ثَلَاثُ نِقَاطٍ)، ثُمَّ اخْتَرْ «تَثْبِيتٌ» أَوْ «إِضَافَةٌ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».";
+  if (/android/i.test(ua)) return "فِي Chrome: اضْغَطِ النِّقَاطَ الثَّلَاثَ أَعْلَى الشَّاشَةِ، ثُمَّ اخْتَرْ «إِضَافَةٌ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ» أَوْ «تَثْبِيتُ التَّطْبِيقِ». وَإِذَا كَانَ المُتَصَفِّحُ دَاخِلَ تَطْبِيقٍ آخَرَ (مِثْلَ فِيسْبُوك أَوْ وَاتْسَاب) فَافْتَحِ الرَّابِطَ فِي Chrome أَوَّلًا.";
+  return "فِي Chrome أَوْ Edge عَلَى الحَاسُوبِ: اضْغَطْ أَيْقُونَةَ التَّثْبِيتِ فِي آخِرِ شَرِيطِ العُنْوَانِ، أَوْ مِنَ القَائِمَةِ اخْتَرْ «تَثْبِيتُ أُصُولِ الرِّيَاضِيَّاتِ».";
+}
+function installBar() {
+  const el = $("#installbar"); if (!el) return;
+  let framed = false; try { framed = window.top !== window; } catch (e) { framed = true; }
+  if (isStandalone() || framed || location.protocol === "file:") { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="panel" style="margin:16px 0 0;border:2px solid var(--acc)"><b>ثَبِّتِ البَرْنَامَجَ عَلَى جِهَازِكَ</b>
+    <p class="small" style="margin:4px 0 10px">يُفْتَحُ مِنْ أَيْقُونَةٍ عَلَى الشَّاشَةِ الرَّئِيسِيَّةِ، وَيَعْمَلُ دُونَ إِنْتَرْنِت.</p>
+    ${OFF.prompt ? `<button class="btn acc" id="inst2">ثَبِّتِ الآنَ</button>` : `<p style="margin:0">${installHelp()}</p>`}</div>`;
+  if ($("#inst2")) $("#inst2").onclick = async () => { const pr = OFF.prompt; if (!pr) return; pr.prompt(); const r = await pr.userChoice.catch(() => ({})); OFF.prompt = null; if (r.outcome === "accepted") toast("ثُبِّتَ البَرْنَامَجُ"); installBar(); };
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); OFF.prompt = e; installBar(); });
+addEventListener("appinstalled", () => { OFF.prompt = null; installBar(); toast("ثُبِّتَ البَرْنَامَجُ عَلَى جِهَازِكَ"); });
 hud(); route(); checkBadges();
 }
