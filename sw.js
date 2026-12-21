@@ -4,7 +4,7 @@ const SHELL = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest", 
   "fonts/Cairo.ttf", "fonts/Plex-Regular.ttf", "fonts/Plex-SemiBold.ttf", "fonts/Tajawal-Regular.ttf", "fonts/Tajawal-Bold.ttf",
   "fonts/Almarai-Regular.ttf", "fonts/Almarai-Bold.ttf", "fonts/Naskh-Regular.ttf", "fonts/Naskh-Bold.ttf"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== "usul-videos-2").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("usul-") && !k.startsWith("usul-bio-") && k !== V && k !== "usul-videos-2").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 
 async function videoResponse(req) {
   const url = new URL(req.url); url.search = "";
