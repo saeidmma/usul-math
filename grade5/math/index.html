@@ -433,7 +433,7 @@ window.GAME={open,stop,LEVELS:LV,cur:()=>CUR};
 <div class="row" style="margin-top:12px"><button class="ghost" id="aboutB2">ℹ️ حول التطبيق</button><button class="go" id="vclose">تم</button></div></dialog>
 <dialog id="dlg"><p>هل تريد مسح كل التقدم والنجوم؟ لا يمكن التراجع.</p><div class="row"><button class="big" id="yes">نعم، امسح</button><button class="ghost" id="no">إلغاء</button></div></dialog>
 <script src="content.js"></script>
-<script src="audio/index-w3.js"></script>
+<script src="audio/index-w4.js"></script>
 <script src="vid/vids.js"></script>
 <style id="vid-css">.vbox{width:100%;max-width:680px;margin:0 auto;display:grid;gap:8px}.vbox video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block}.vbox p{margin:0;text-align:center;font-weight:700}.vbox .vsv{justify-self:center;min-height:44px}</style>
 <script id="vid-js">/* فيديو الدرس: القائمة في vid/vids.js {معرّف الدرس: {f: اسم الملف، s: المدة بالثواني، b: الحجم}}. الدرس الذي لا فيديو له لا يظهر فيه شيء.
@@ -994,7 +994,7 @@ document.getElementById("aboutX").onclick=()=>d.close();
 .g5in button.x{background:transparent;color:inherit;min-width:44px;padding:0;font-size:20px}
 </style>
 <script>/* نسخة الموقع: التثبيت على الهاتف، وحفظ الأصوات للعمل بلا إنترنت، وعدّ الزيارات بلا بيانات شخصية */
-(()=>{const APP="math",MB="81",K="g5."+APP+".",G=(k,d)=>{try{return localStorage.getItem(K+k)??d}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
+(()=>{const APP="math",MB="89",K="g5."+APP+".",G=(k,d)=>{try{return localStorage.getItem(K+k)??d}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
 const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1),inapp=/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(ua);
 const solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let vs=null;const vAll=()=>VID.all(),vLeft=()=>vs?vAll().filter(v=>!vs.have.includes(v.url)):[],vPost=l=>navigator.serviceWorker.ready.then(r=>r.active.postMessage({vid:l,all:vAll().map(v=>v.url)}));
