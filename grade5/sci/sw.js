@@ -1,6 +1,6 @@
 /* عامل الخدمة: يحفظ التطبيق على الجهاز ليعمل دون إنترنت. الملف مولّد من tools/web/build_web.py */
-const V="g5-sci-1",A="g5-sci-audio-w1",PRE="g5-sci-";
-const SHELL=["./", "index.html", "audio/index-w1.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../fonts/Cairo.woff2", "content.js"],PACKS=Array.from({length:23},(_,i)=>"audio/w1-"+i+".mp3");
+const V="g5-sci-2",A="g5-sci-audio-w2",PRE="g5-sci-";
+const SHELL=["./", "index.html", "audio/index-w2.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../fonts/Cairo.woff2", "content.js"],PACKS=Array.from({length:28},(_,i)=>"audio/w2-"+i+".mp3");
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PRE)&&k!==V&&k!==A).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const inflight=new Map();

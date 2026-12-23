@@ -432,7 +432,7 @@ window.GAME={open,stop,LEVELS:LV,cur:()=>CUR};
 <div class="row" style="margin-top:12px"><button class="ghost" id="aboutB2">ℹ️ حول التطبيق</button><button class="go" id="vclose">تم</button></div></dialog>
 <dialog id="dlg"><p>هل تريد مسح كل التقدم والنجوم؟ لا يمكن التراجع.</p><div class="row"><button class="big" id="yes">نعم، امسح</button><button class="ghost" id="no">إلغاء</button></div></dialog>
 <script src="content.js"></script>
-<script src="audio/index-w1.js"></script>
+<script src="audio/index-w2.js"></script>
 <script>
 "use strict";
 const M=window.SCI;
@@ -612,7 +612,7 @@ function home(a){const nm=NM();
  <p class="desc">اسمع شرح كل درس بالصوت، وتدرّب على الأسئلة، وحُلّ الفوازير، وتحدَّ الساعة، وفرقع البالونات! التطبيق يتذكر ما أتقنته ويعيد عليك ما يحتاج مراجعة.</p>
  <button class="big" data-go="review">⭐ ابدأ تحدي اليوم</button></div>
  <div class="heroart" aria-hidden="true">🔬🌱🧪<small>العلوم متعة!</small></div></section>
- <button class="lesc pastc" data-go="past"><span class="pic">📋</span><span class="tt">نماذج امتحانات<small>${D("امتحانات تدريبية من إعدادنا")}</small></span><span aria-hidden="true">←</span></button>
+ <button class="lesc pastc" data-go="past"><span class="pic">📋</span><span class="tt">نماذج امتحانات<small>${D("4 نماذج، وامتحانات تتغير أسئلتها كل مرة")}</small></span><span aria-hidden="true">←</span></button>
  <h3 class="sec">فصول الكتاب</h3><div class="units">${UNITS.map(u=>{const d=u.L.filter(l=>lesDone(l.id)).length,m=u.L.filter(l=>mastered(l.id)).length,pc=Math.round((d+m)/(u.L.length*2)*100);
  return`<button class="unit" style="--c:${u.c}" data-unit="${u.n}"><span class="pic">${u.pic}</span><span class="t">${esc(u.t)}</span>
  <span class="prog"><i style="width:${pc}%"></i></span><small>الفصل ${N(u.n)} · ${u.L.length===2?"درسان":N(u.L.length)+" دروس"} · قرأت ${N(d)} · أتقنت ${N(m)}</small></button>`}).join("")}</div>`}
@@ -715,8 +715,10 @@ function reviewSess(st){const pool=LESSONS.filter(L=>P(L.id).n>0||lesDone(L.id))
  st.innerHTML=`<div class="res">⭐</div><h3 class="lt">تحدي اليوم</h3><p style="margin:0">${N(10)} أسئلة من الدروس التي درستها، والأولوية لما يحتاج مراجعة.</p><div class="row"><button class="big" id="go">ابدأ ←</button><button class="ghost" id="gmr">🎮 العبها كلعبة تصويب</button></div>`;
  $("gmr").onclick=()=>GAME.open(st,gameCfg("review","تحدي اليوم",()=>makeQ(pickLesson(P2))));
  $("go").onclick=()=>startSess(st,{n:10,gen:()=>makeQ(pickLesson(P2)),back:()=>{view={name:"home"};render()},backTxt:"→ الرئيسية"})}
-
-const PYEAR="",PAST=M.past||[],PLES=Object.fromEntries(LESSONS.map(L=>[L.id,L]));
+/* ===== امتحانات تدريبية =====
+   نماذج من إعدادنا (M.past) وأسئلة عشوائية من بنك الدروس.
+   أفضل نتيجة لكل امتحان تُحفظ تحت past:<id> */
+const PYEAR=" · تدريبي",PAST=M.past||[],PLES=Object.fromEntries(LESSONS.map(L=>[L.id,L]));
 function pastQ(l,t){const[q,os,w,g,lid]=l.split("|"),x={ins:"word",q:`<span class="q txt">${TX(q)}</span>`,sayK:strip(q),why:w,whyK:strip(w),sk:lid,src:`📋 ${g||t}${PYEAR}`};
  if(os[0]==="="){const i=os.indexOf(" ");return Object.assign(x,{ins:"calc",t:"num",a:+(i<0?os.slice(1):os.slice(1,i)),unit:i<0?"":os.slice(i+1)})}
  const o=os.split(";"),sh=o.length===2?o.slice().sort(a=>strip(a)==="صح"?-1:1):shuffle(o);
@@ -728,10 +730,10 @@ function pastRun(st,id,title,s,back){const b=P("past:"+id);st.innerHTML=`<div cl
  $("pbk").onclick=back;
  $("go").onclick=()=>{const best=P("past:"+id);startSess(st,{...s,best:best.n?best.c:null,onEnd:c=>setBest("past:"+id,c),back,backTxt:"→ رجوع"});scrollTo(0,0)}}
 function pastView(a){a.innerHTML=`<div class="top"><button class="ghost" data-go="home">→ الرئيسية</button><h2>📋 نماذج امتحانات</h2></div><div class="stage" id="stage"></div>`;pastList($("stage"))}
-function pastList(st){SESS=null;const R=[...PAST.map((p,i)=>[p.id,N(i+1),p.t,p.q.length+" سؤالًا",()=>({n:p.q.length,gen:i=>pastQ(p.q[i],p.t)})]),["all","🎯","امتحان شامل","20 سؤالًا من إعدادنا من كل الفصول",()=>mixOf(bankAll(()=>true),20)],
+function pastList(st){SESS=null;const R=[...PAST.map((p,i)=>[p.id,N(i+1),p.t,p.q.length+" سؤالًا من إعدادنا",()=>({n:p.q.length,gen:i=>pastQ(p.q[i],p.t)})]),["all","🎯","امتحان شامل","20 سؤالًا من إعدادنا من كل الفصول",()=>mixOf(bankAll(()=>true),20)],
  ["h1","📗","امتحان النصف الأول","20 سؤالًا من إعدادنا من الفصول 1 إلى 4",()=>mixOf(bankAll(L=>L.u<=4),20)],
  ["h2","📘","امتحان النصف الثاني","20 سؤالًا من إعدادنا من الفصول 5 إلى 9",()=>mixOf(bankAll(L=>L.u>4),20)]];
- st.innerHTML=`<p style="margin:0;color:var(--soft)">امتحانات تدريبية من إعدادنا، تتغير أسئلتها كل مرة.</p><div class="lesl">${R.map(([id,ic,t,sub],i)=>{const b=P("past:"+id);return`<button class="lesc" data-pq="${i}"><span class="num">${ic}</span><span class="tt">${esc(t)}<small style="display:block;color:var(--soft);font-weight:400">${D(sub)}</small></span><span class="bdg">${b.n?"✓ "+N(b.c)+"/"+N(R[i][4]().n):""}</span></button>`}).join("")}</div>`;
+ st.innerHTML=`<p style="margin:0;color:var(--soft)">نماذج وامتحانات من إعدادنا للتدريب على كل فصول الكتاب.</p><div class="lesl">${R.map(([id,ic,t,sub],i)=>{const b=P("past:"+id);return`<button class="lesc" data-pq="${i}"><span class="num">${ic}</span><span class="tt">${esc(t)}<small style="display:block;color:var(--soft);font-weight:400">${D(sub)}</small></span><span class="bdg">${b.n?"✓ "+N(b.c)+"/"+N(R[i][4]().n):""}</span></button>`}).join("")}</div>`;
  st.querySelectorAll("[data-pq]").forEach(b=>b.onclick=()=>{const[id,,t,,mk]=R[+b.dataset.pq];pastRun(st,id,t,mk(),()=>{pastList(st);scrollTo(0,0)});scrollTo(0,0)})}
 /* --- المصطلحات --- */
 function glossView(st,u){const G=M.gloss[u.n];st.innerHTML=`<h3 class="lt">🃏 مصطلحات الفصل</h3><div class="cards">${G.map((l,i)=>{const[a,b]=l.split("|");return`<div class="gcard"><b>${esc(strip(a))}</b><span>${esc(strip(b))}</span><button class="say" data-g="${i}">${ICON}استمع</button></div>`}).join("")}</div>`;
@@ -809,7 +811,7 @@ document.getElementById("aboutX").onclick=()=>d.close();
 .g5in button.x{background:transparent;color:inherit;min-width:44px;padding:0;font-size:20px}
 </style>
 <script>/* نسخة الموقع: التثبيت على الهاتف، وحفظ الأصوات للعمل بلا إنترنت، وعدّ الزيارات بلا بيانات شخصية */
-(()=>{const APP="sci",MB="23",K="g5."+APP+".",G=(k,d)=>{try{return localStorage.getItem(K+k)??d}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
+(()=>{const APP="sci",MB="27",K="g5."+APP+".",G=(k,d)=>{try{return localStorage.getItem(K+k)??d}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
 const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1),inapp=/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(ua);
 const solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let ask=null,st=null,help=false,hid=G("hide","")==="1",inst=solo;
