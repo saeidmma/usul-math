@@ -1,5 +1,5 @@
 /* عامل الخدمة: يحفظ التطبيق على الجهاز ليعمل دون إنترنت. الملف مولّد من tools/web/build_web.py */
-const V="g5-math-6",A="g5-math-audio-w4",PRE="g5-math-",VC=PRE+"video";
+const V="g5-math-7",A="g5-math-audio-w4",PRE="g5-math-",VC=PRE+"video";
 const SHELL=["./", "index.html", "audio/index-w4.js", "vid/vids.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../fonts/Cairo.woff2", "content.js"],PACKS=Array.from({length:90},(_,i)=>"audio/w4-"+i+".mp3");
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PRE)&&k!==V&&k!==A&&k!==VC).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
