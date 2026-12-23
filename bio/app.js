@@ -13,6 +13,8 @@ const fmt = v => { const r = Math.round(v * 100) / 100; return String(r); };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const toSec = t => { const [m, s] = t.split(":").map(Number); return m * 60 + s; };
 const LESSON = n => LESSONS.find(l => l.n === n);
+const NEXT = n => LESSON(ORDER[ORDER.indexOf(n) + 1]), PREV = n => LESSON(ORDER[ORDER.indexOf(n) - 1]);
+const NL = LESSONS.length, exDone = n => Object.keys((S.L[n] || {}).ex || {}).length;
 const STAR = k => `<span class="stars">${[1, 2, 3].map(i => `<span class="${i <= k ? "on" : ""}">★</span>`).join("")}</span>`;
 
 /* ---------- الصوت والمؤثرات ---------- */
@@ -72,7 +74,7 @@ const BADGES = [
   { id: "fast", t: "سريع البديهة", d: "$150$ نقطة في سباق الستين", ok: () => S.speedBest >= 150 },
   { id: "mem", t: "ذاكرة حديدية", d: "أنه لعبة الذاكرة في $10$ محاولات أو أقل", ok: () => S.memBest > 0 && S.memBest <= 10 },
   ...UNITS.map(u => ({ id: "u-" + u.id, t: "بطل " + u.name, d: "نجمتان أو أكثر في كل دروس الوحدة", ok: () => unitDone(u) })),
-  { id: "all", t: "ختمت المنهج", d: "أكمل الدروس الخمسة عشر", ok: () => LESSONS.every(l => lessonDone(l.n)) }
+  { id: "all", t: "ختمت المنهج", d: "أكمل كل دروس المنهج", ok: () => LESSONS.every(l => lessonDone(l.n)) }
 ];
 function checkBadges() {
   S.badges ||= {};
@@ -83,7 +85,7 @@ const medal = on => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h
 /* ---------- تقدم الدرس ---------- */
 function progress(n) {
   const l = S.L[n]; if (!l) return 0;
-  const ex = Object.keys(l.ex).length / 3;
+  const ex = Math.min(1, exDone(n) / LESSON(n).ex.length);
   return Math.round(((l.video ? 1 : 0) + ex + (l.played ? 1 : 0) + l.stars / 3) / 4 * 100);
 }
 
@@ -105,10 +107,10 @@ function home() {
   <section class="hero"><div class="wrap">
     <div>
       <h1>كل اكتشاف في الأحياء بدأ بسؤال حقيقي</h1>
-      <p>خمسة عشر درسا للصف الثالث الثانوي. شاهد الفيديو وأجب عن أسئلته، ثم تدرب والعب واختبر نفسك، واجمع النجوم والأوسمة.</p>
+      <p>${NL} درسا للصف الثالث الثانوي، وأكثر من ألف سؤال وتمرين تدريبي. شاهد الفيديو وأجب عن أسئلته، ثم تدرب والعب واختبر نفسك، واجمع النجوم والأوسمة.</p>
       <div class="stats">
-        <div class="stat"><div class="big">${done}<small style="font-size:20px;color:var(--mute)"> / 15</small></div><span>درسا مكتملا</span></div>
-        <div class="stat"><div class="big">${stars}<small style="font-size:20px;color:var(--mute)"> / 45</small></div><span>نجمة</span></div>
+        <div class="stat"><div class="big">${done}<small style="font-size:20px;color:var(--mute)"> / ${NL}</small></div><span>درسا مكتملا</span></div>
+        <div class="stat"><div class="big">${stars}<small style="font-size:20px;color:var(--mute)"> / ${NL * 3}</small></div><span>نجمة</span></div>
         <div class="stat"><div class="big">${S.xp}</div><span>نقطة</span></div>
       </div>
       <div class="bar" aria-label="التقدم الكلي"><i style="width:${pct}%"></i></div>
@@ -141,7 +143,7 @@ const TABS = [["video", "الفيديو"], ["sum", "الخلاصة"], ["ex", "ا
 let curTab = "video", stopTimer = null;
 function tabDone(n, t) {
   const l = S.L[n]; if (!l) return false;
-  return { video: l.video, sum: l.sum, ex: Object.keys(l.ex).length === 3, games: l.played, quiz: l.stars > 0 }[t];
+  return { video: l.video, sum: l.sum, ex: exDone(n) >= LESSON(n).ex.length, games: l.played, quiz: l.stars > 0 }[t];
 }
 function lesson(n, tab) {
   const L = LESSON(n); if (!L) return home();
@@ -152,7 +154,7 @@ function lesson(n, tab) {
     <a class="crumb" href="#home">→ كل الدروس</a>
     <h1>${n}. ${M(L.title)}</h1>
     <p class="hook">${M(L.hook)}</p>
-    <div class="lnav">${LESSON(n - 1) ? `<a class="btn ghost" href="#lesson-${n - 1}" title="${esc(LESSON(n - 1).title)}">→ الدرس السابق</a>` : "<span></span>"}${LESSON(n + 1) ? `<a class="btn ghost" href="#lesson-${n + 1}" title="${esc(LESSON(n + 1).title)}">الدرس التالي ←</a>` : ""}</div>
+    <div class="lnav">${PREV(n) ? `<a class="btn ghost" href="#lesson-${PREV(n).n}" title="${esc(PREV(n).title)}">→ الدرس السابق</a>` : "<span></span>"}${NEXT(n) ? `<a class="btn ghost" href="#lesson-${NEXT(n).n}" title="${esc(NEXT(n).title)}">الدرس التالي ←</a>` : ""}</div>
     <div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" data-t="${k}" aria-selected="${k === curTab}"><span class="tick ${tabDone(n, k) ? "on" : ""}">${tabDone(n, k) ? "✓" : i + 1}</span>${t}</button>`).join("")}</div>
   </div></section>
   <div class="wrap pane" id="pane"></div>`;
@@ -256,8 +258,8 @@ function paneEx(L) {
     <div class="opts">${o.map((t, k) => `<button class="opt" data-k="${k}">${M(t)}</button>`).join("")}</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost" data-a="hint">تلميح</button><button class="btn ghost" data-a="sol">الحل</button></div>
     <div class="out"></div>
-  </div>`).join("") + nextBtn(L, "games", "إلى الألعاب");
-  bindNext(L);
+  </div>`).join("") + `<div class="panel" id="bk"></div>` + nextBtn(L, "games", "إلى الألعاب");
+  bindNext(L); bankIntro(L);
   document.querySelectorAll(".ex").forEach(box => {
     const i = +box.dataset.i, [, o, a, h, sol] = L.ex[i], out = box.querySelector(".out");
     box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
@@ -269,6 +271,41 @@ function paneEx(L) {
     box.querySelector('[data-a="hint"]').onclick = () => out.innerHTML = `<div class="fb hint">${M(h)}</div>`;
     box.querySelector('[data-a="sol"]').onclick = () => out.innerHTML = `<div class="fb hint"><b>الحل:</b> ${M(sol)} <span class="small">(الجواب: ${M(o[a])})</span></div>`;
   });
+}
+
+/* بنك الأسئلة التدريبية: كل أسئلة الدرس واحدا تلو الآخر مع الشرح */
+function bankIntro(L) {
+  const st = LS(L.n), got = Object.keys(st.bk || {}).length, N = L.bank.length;
+  $("#bk").innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><div><h2 style="margin:0">بنك الأسئلة <span class="chip" style="font-size:13px;border-color:var(--acc);color:var(--acc)">تدريبي</span></h2>
+    <p class="small" style="margin:6px 0 0">${N} سؤالا على هذا الدرس، لكل سؤال شرح قصير. أجبت صحيحا عن ${got} منها.</p></div>
+    <div class="row"><button class="btn acc" id="bk-go">${got ? "تابع التدريب" : "ابدأ التدريب"}</button>${got ? `<button class="btn ghost" id="bk-re">من جديد</button>` : ""}</div></div>
+    <div class="bar" style="margin-top:10px"><i style="width:${got / N * 100}%"></i></div>`;
+  $("#bk-go").onclick = () => bankRun(L, false);
+  const re = $("#bk-re"); if (re) re.onclick = () => bankRun(L, true);
+}
+function bankRun(L, fresh) {
+  const st = LS(L.n); st.bk ||= {}; if (fresh) { st.bk = {}; save(); }
+  const left = shuffle(L.bank.map((x, i) => i).filter(i => !st.bk[i]));
+  const order = left.length ? left : shuffle(L.bank.map((x, i) => i));
+  let j = 0, right = 0;
+  const show = () => {
+    if (j >= order.length) { bankIntro(L); toast(`انتهت الجولة: ${right} من ${order.length} صحيحة`); return; }
+    const i = order[j], [q, o, a, e] = L.bank[i], opts = shuffle(o.map((t, k) => ({ t, ok: k === a })));
+    $("#bk").innerHTML = `<div class="row" style="justify-content:space-between"><b class="small">بنك الأسئلة · تدريبي · ${j + 1} من ${order.length}</b><span class="small">صحيح: ${right}</span></div>
+      <div class="bar" style="margin:8px 0 4px"><i style="width:${j / order.length * 100}%"></i></div>
+      <div class="qtext">${M(q)}</div><div class="opts">${opts.map((x, k) => `<button class="opt" data-k="${k}">${M(x.t)}</button>`).join("")}</div><div id="bkfb"></div>`;
+    $("#bk").querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
+      const ok = opts[+btn.dataset.k].ok; beep(ok);
+      $("#bk").querySelectorAll(".opt").forEach((y, k) => { y.disabled = true; if (opts[k].ok) y.classList.add("ok"); });
+      if (ok) { right++; if (!st.bk[i]) { st.bk[i] = 1; addXP(3); } save(); } else btn.classList.add("bad", "shake");
+      $("#bkfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${ok ? "صحيح!" : "الإجابة الصحيحة بالأخضر."} ${e ? M(e) : ""}</div>
+        <div class="row" style="margin-top:10px"><button class="btn acc" id="bk-n">${j + 1 < order.length ? "السؤال التالي" : "إنهاء الجولة"}</button><button class="btn ghost" id="bk-x">توقف</button></div>`;
+      $("#bk-n").focus();
+      $("#bk-n").onclick = () => { j++; show(); };
+      $("#bk-x").onclick = () => bankIntro(L);
+    });
+  };
+  show(); $("#bk").scrollIntoView({ block: "nearest" });
 }
 
 /* ---------- الألعاب ---------- */
@@ -377,7 +414,7 @@ function paneQuiz(L) {
   const st = LS(L.n);
   const qs = shuffle([
     ...L.quiz.map(([q, o, a]) => ({ q, o: o.map((t, k) => ({ t, ok: k === a })) })),
-    ...(() => { const seen = new Set(L.quiz.map(x => x[0])), out = []; let t = 0; while (out.length < 3 && t++ < 50) { const g = GEN[L.n]("quiz"); if (!seen.has(g.q)) { seen.add(g.q); out.push(g); } } return out; })()
+    ...(() => { const seen = new Set(L.quiz.map(x => x[0])), out = []; let t = 0; while (out.length < 5 && t++ < 80) { const g = GEN[L.n]("quiz"); if (!seen.has(g.q)) { seen.add(g.q); out.push(g); } } return out; })()
   ]).map(x => ({ ...x, o: shuffle(x.o) }));
   let i = 0, right = 0;
   $("#pane").innerHTML = `<div class="panel" style="max-width:760px;margin-inline:auto" id="qz"></div>`;
@@ -390,7 +427,7 @@ function paneQuiz(L) {
       const o = x.o[+b.dataset.k]; beep(o.ok);
       $("#qz").querySelectorAll(".opt").forEach((y, k) => { y.disabled = true; if (x.o[k].ok) y.classList.add("ok"); });
       if (o.ok) right++; else b.classList.add("bad", "shake");
-      $("#qfb").innerHTML = `<div class="fb ${o.ok ? "ok" : "bad"}">${o.ok ? "أحسنت!" : "الإجابة الصحيحة معلمة بالأخضر."}</div><div class="row" style="margin-top:10px"><button class="btn acc" id="qn">${i + 1 < qs.length ? "السؤال التالي" : "النتيجة"}</button></div>`;
+      $("#qfb").innerHTML = `<div class="fb ${o.ok ? "ok" : "bad"}">${o.ok ? "أحسنت!" : "الإجابة الصحيحة معلمة بالأخضر."}${x.e ? " " + M(x.e) : ""}</div><div class="row" style="margin-top:10px"><button class="btn acc" id="qn">${i + 1 < qs.length ? "السؤال التالي" : "النتيجة"}</button></div>`;
       $("#qn").focus();
       $("#qn").onclick = () => { i++; i < qs.length ? show() : finish(); };
     });
@@ -403,7 +440,7 @@ function paneQuiz(L) {
     if (pct === 100) S.perfect = true;
     save(); addXP(right * 5);
     if (stars >= 2) confetti();
-    const nx = LESSON(L.n + 1);
+    const nx = NEXT(L.n);
     $("#qz").innerHTML = `<div class="end"><div class="small">نتيجتك</div><div class="big">${right} / ${qs.length}</div><div style="font-size:34px">${STAR(stars)}</div>
       <p>${stars === 3 ? "ممتاز! أتقنت الدرس." : stars === 2 ? "جيد جدا! حاول مرة أخرى للنجمة الثالثة." : stars === 1 ? "بداية طيبة. راجع الخلاصة ثم أعد المحاولة." : "راجع الفيديو والخلاصة، ثم جرب مرة أخرى."}</p>
       ${stars > prev ? `<p style="color:var(--acc);font-weight:600">نجوم جديدة!</p>` : ""}
@@ -545,7 +582,7 @@ function about() {
         <p style="margin:0;font-size:1.15em;font-weight:600">سعيد محمد مصطفى</p>
         <p style="margin:4px 0" id="credit-mail"></p>
         <p style="margin:0">الشركة: <span class="m" style="font-family:Cairo;font-weight:800;letter-spacing:1px">EGYPTALUM</span></p></div>
-      <p class="small">الإصدار ${M("$1.0$")} · منهج الثانوية العامة، شعبة علمي علوم.</p>
+      <p class="small">الإصدار ${M("$2.0$")} · منهج الثانوية العامة، شعبة علمي علوم.</p>
     </div>
   </div></div>`;
   $("#ab-set").onclick = settings;
@@ -559,8 +596,8 @@ try {
     navigator.serviceWorker.register("sw.js").then(() => { OFF.sw = true; }).catch(() => {});
     navigator.serviceWorker.addEventListener("message", e => {
       const n = e.data?.cached; if (!n) return;
-      const el = $("#dlp"); if (el) el.innerHTML = n < 15 ? M(`جار التنزيل: $${n} / 15$`) : "✓ الدروس كلها محفوظة";
-      if (n === 15) { S.allCached = OFF.done = true; save(); toast("حفظت الدروس كلها للعمل دون إنترنت"); }
+      const el = $("#dlp"); if (el) el.innerHTML = n < NL ? M(`جار التنزيل: $${n} / ${NL}$`) : "✓ الدروس كلها محفوظة";
+      if (n === NL) { S.allCached = OFF.done = true; save(); toast("حفظت الدروس كلها للعمل دون إنترنت"); }
     });
   }
 } catch (e) {}

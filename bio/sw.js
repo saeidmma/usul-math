@@ -1,5 +1,5 @@
 /* عامل الخدمة: يحفظ التطبيق والفيديوهات ليعمل دون إنترنت */
-const V = "usul-bio-v1";
+const V = "usul-bio-v2";
 const SHELL = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "fonts/Cairo.ttf", "fonts/Plex-Regular.ttf", "fonts/Plex-SemiBold.ttf", "fonts/Tajawal-Regular.ttf", "fonts/Tajawal-Bold.ttf",
   "fonts/Almarai-Regular.ttf", "fonts/Almarai-Bold.ttf", "fonts/Naskh-Regular.ttf", "fonts/Naskh-Bold.ttf"];
@@ -43,7 +43,7 @@ self.addEventListener("fetch", e => {
 self.addEventListener("message", async e => {
   if (e.data !== "cache-all") return;
   const cache = await caches.open("usul-bio-videos");
-  for (let i = 1; i <= 15; i++) {
+  for (let i = 1; i <= 23; i++) {
     const href = new URL(`videos/${String(i).padStart(2, "0")}.mp4`, self.registration.scope).href;
     if (!(await cache.match(href))) { try { const r = await fetch(href); if (r.ok) await cache.put(href, r); } catch (err) {} }
     (await self.clients.matchAll()).forEach(c => c.postMessage({ cached: i }));
