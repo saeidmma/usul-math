@@ -590,14 +590,14 @@ function about() {
 applySet();
 
 /* ---------- نسخة الهاتف: التثبيت والعمل دون إنترنت ---------- */
-const OFF = { sw: false, prompt: null, done: !!S.allCached };
+const OFF = { sw: false, prompt: null, done: S.allCached === NL };
 try {
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !/claude\.ai|claudeusercontent/.test(location.hostname)) {
     navigator.serviceWorker.register("sw.js").then(() => { OFF.sw = true; }).catch(() => {});
     navigator.serviceWorker.addEventListener("message", e => {
       const n = e.data?.cached; if (!n) return;
       const el = $("#dlp"); if (el) el.innerHTML = n < NL ? M(`جار التنزيل: $${n} / ${NL}$`) : "✓ الدروس كلها محفوظة";
-      if (n === NL) { S.allCached = OFF.done = true; save(); toast("حفظت الدروس كلها للعمل دون إنترنت"); }
+      if (n === NL) { S.allCached = NL; OFF.done = true; save(); toast("حفظت الدروس كلها للعمل دون إنترنت"); }
     });
   }
 } catch (e) {}
