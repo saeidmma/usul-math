@@ -519,7 +519,7 @@ function settings() {
     save(); applySet(); if (k === "sound" && S.sound) beep(true);
   });
   $("#dx").onclick = closeDlg;
-  if ($("#dl")) $("#dl").onclick = () => { navigator.serviceWorker.controller?.postMessage("cache-all"); $("#dlp").textContent = "جار التنزيل…"; };
+  if ($("#dl")) $("#dl").onclick = () => { navigator.serviceWorker.controller?.postMessage("cache-all"); GC("download-all", "تنزيل كل الدروس", true); $("#dlp").textContent = "جار التنزيل…"; };
   if ($("#inst")) $("#inst").onclick = async () => { OFF.prompt.prompt(); await OFF.prompt.userChoice.catch(() => {}); OFF.prompt = null; settings(); };
   $("#dr").onclick = () => { S.set = { bg: "auto", font: "plex", size: 17 }; S.sound = true; save(); applySet(); settings(); };
 }
@@ -625,4 +625,15 @@ function installBar() {
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); OFF.prompt = e; installBar(); });
 addEventListener("appinstalled", () => { OFF.prompt = null; installBar(); toast("ثبت البرنامج على جهازك"); });
 hud(); route(); checkBadges();
+}
+
+/* إحصائيات مجهولة الهوية (GoatCounter): عدد الزيارات ونوع الجهاز والتثبيت، بلا كوكيز ولا بيانات شخصية. على نسخة GitHub فقط */
+const GC = (path, title, event) => { try { window.goatcounter?.count?.({ path: "bio/" + path, title, event: !!event }); } catch (e) {} };
+if (/github\.io$/.test(location.hostname)) {
+  window.goatcounter = { no_onload: true };
+  const gs = document.createElement("script"); gs.async = true; gs.src = "https://gc.zgo.at/count.js"; gs.dataset.goatcounter = "https://saeidmma.goatcounter.com/count";
+  gs.onload = () => { GC(location.hash.slice(1) || "home"); if (matchMedia("(display-mode: standalone)").matches) GC("open-installed-app", "فتح التطبيق المثبت", true); };
+  document.head.appendChild(gs);
+  addEventListener("hashchange", () => GC(location.hash.slice(1) || "home"));
+  addEventListener("appinstalled", () => GC("install", "تثبيت التطبيق", true));
 }
