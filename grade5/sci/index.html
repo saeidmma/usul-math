@@ -433,6 +433,28 @@ window.GAME={open,stop,LEVELS:LV,cur:()=>CUR};
 <dialog id="dlg"><p>هل تريد مسح كل التقدم والنجوم؟ لا يمكن التراجع.</p><div class="row"><button class="big" id="yes">نعم، امسح</button><button class="ghost" id="no">إلغاء</button></div></dialog>
 <script src="content.js"></script>
 <script src="audio/index-w3.js"></script>
+<script src="vid/vids.js"></script>
+<style id="vid-css">.vbox{width:100%;max-width:680px;margin:0 auto;display:grid;gap:8px}.vbox video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block}.vbox p{margin:0;text-align:center;font-weight:700}.vbox .vsv{justify-self:center;min-height:44px}</style>
+<script id="vid-js">/* فيديو الدرس: القائمة في vid/vids.js {معرّف الدرس: {f: اسم الملف، s: المدة بالثواني، b: الحجم}}. الدرس الذي لا فيديو له لا يظهر فيه شيء.
+   نسخة APK ونسخة الجهاز لا تحملان الفيديوهات، فتقرآن القائمة والملفات من الموقع عند توفر الإنترنت. تُضاف الفيديوهات بالأداة tools/addvid.py */
+const VID=(()=>{const APP="sci",far=location.protocol==="file:"||/^appassets\./.test(location.hostname),BASE=far?"https://saeidmma.github.io/usul-math/grade5/"+APP+"/vid/":"vid/",LK="g5.vids."+APP;
+ const good=o=>{const r={};for(const[k,v]of Object.entries(o||{}))if(/^[a-z0-9]+$/.test(k)&&v&&/^[a-z0-9.]+$/.test(v.f)&&v.s>0&&v.b>0)r[k]={f:v.f,s:+v.s,b:+v.b};return r};
+ let V=good(window.VIDS),saved=null,canSave=false;
+ if(far){try{V={...V,...good(JSON.parse(localStorage.getItem(LK)))}}catch(e){}
+  fetch(BASE+"vids.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{if(!o)return;V=good(o);try{localStorage.setItem(LK,JSON.stringify(V))}catch(e){}}).catch(()=>{})}
+ const url=id=>new URL(BASE+V[id].f+".mp4",location.href).href,mb=b=>Math.max(1,Math.round(b/1e6)),time=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+ const saveBtn=id=>!canSave||!saved?"":saved.has(url(id))?'<p class="vok">✅ الفيديو محفوظ، ويعمل بلا إنترنت.</p>':`<button class="ghost vsv" data-vsave="${id}">⬇️ احفظ الفيديو (${mb(V[id].b)} م.ب)</button>`;
+ return{has:id=>!!V[id],all:()=>[...new Map(Object.keys(V).map(id=>[url(id),{url:url(id),b:V[id].b}])).values()],
+  badge:id=>V[id]?'<span class="bdg">🎬 فيديو</span>':"",
+  html:id=>V[id]?`<div class="vbox" data-vid="${id}"><p>🎬 فيديو الدرس (<bdi dir="ltr">${time(V[id].s)}</bdi> دقيقة)</p><video controls playsinline preload="none" poster="${BASE+V[id].f}.webp" src="${BASE+V[id].f}.mp4"></video><p class="ver" role="status" hidden></p><div class="vst" style="display:grid">${saveBtn(id)}</div></div>`:"",
+  /* تشغيل الفيديو يوقف القراءة، والضغط على أزرار الدرس يوقف الفيديو */
+  bind(st,stop){const b=st.querySelector(".vbox");if(!b)return;const v=b.querySelector("video"),er=b.querySelector(".ver");
+   v.addEventListener("play",()=>{stop();er.hidden=true});v.addEventListener("ended",()=>{try{window.goatcounter?.count?.({path:"g5/"+APP+"/video-"+b.dataset.vid,title:"فيديو كامل",event:true})}catch(e){}});
+   v.addEventListener("error",()=>{er.textContent=navigator.onLine?"تعذّر تشغيل الفيديو. اضغط تشغيل للمحاولة مرة أخرى.":"الفيديو يحتاج إلى الإنترنت.";er.hidden=false});
+   if(!st._vid){st._vid=1;st.addEventListener("click",e=>{if(e.target.closest(".vbox"))return;if(e.target.closest("button,.seg")){const x=st.querySelector(".vbox video");if(x)x.pause()}},true)}},
+  /* يناديها شريط نسخة الموقع حين يعرف ما حُفظ على الهاتف */
+  setSaved(list){saved=new Set(list);canSave=true;document.querySelectorAll(".vbox").forEach(b=>{if(V[b.dataset.vid])b.querySelector(".vst").innerHTML=saveBtn(b.dataset.vid)})},urlOf:url}})();
+</script>
 <script>
 "use strict";
 const M=window.SCI;
@@ -632,13 +654,14 @@ function unitView(a){const u=UNITS[view.u-1];
 
 /* --- الدروس --- */
 function lessonsList(st,u){st.innerHTML=`<h3 class="lt">دروس الفصل</h3><p style="margin:0;color:var(--soft)">اختر درسًا لتسمع شرحه، ثم تدرّب عليه.</p><div class="lesl">${u.L.map((L,i)=>{const ex=P("ex:"+L.id);
- return`<button class="lesc" data-les="${L.id}"><span class="num">${N(i+1)}</span><span class="tt">${esc(L.t)}</span>${lesDone(L.id)?'<span class="bdg">✓ سمعت الشرح</span>':""}${ex.n?`<span class="bdg">⭐ ${N(ex.c)}/${N(5)}</span>`:""}</button>`}).join("")}</div>`}
+ return`<button class="lesc" data-les="${L.id}"><span class="num">${N(i+1)}</span><span class="tt">${esc(L.t)}</span>${VID.badge(L.id)}${lesDone(L.id)?'<span class="bdg">✓ سمعت الشرح</span>':""}${ex.n?`<span class="bdg">⭐ ${N(ex.c)}/${N(5)}</span>`:""}</button>`}).join("")}</div>`}
 function lessonView(st,L){const segs=L.seg.map(s=>strip(s));
  st.innerHTML=`<div class="row" style="width:100%;justify-content:space-between"><button class="ghost" data-les="">→ قائمة الدروس</button></div>
- <h3 class="lt">الدرس ${N(L.i+1)}: ${esc(L.t)}</h3>${viz(L.viz)}
+ <h3 class="lt">الدرس ${N(L.i+1)}: ${esc(L.t)}</h3>${VID.html(L.id)}${viz(L.viz)}
  <div class="player"><button class="go" id="playAll">▶ اشرح لي الدرس</button><button class="ghost" id="stopB">⏹ إيقاف</button></div>
  <div class="text">${L.seg.map((s,i)=>`<div class="seg" data-seg="${i}">${TX(s)}</div>`).join("")}</div>
  <div class="row"><button class="big" id="prac">✏️ تدرّب على الدرس (${N(5)} أسئلة)</button>${lesDone(L.id)?"":'<button class="ghost" id="gotit">فهمت الدرس ✓</button>'}</div>`;
+ VID.bind(st,stopSpeech);
  const hl=i=>st.querySelectorAll(".seg").forEach((e,j)=>e.classList.toggle("on",j===i));
  const done=()=>{if(!lesDone(L.id)){S.p["les:"+L.id]={n:1,c:1,t:Date.now()};touchDay();save();stats();sfx("ok");toast("أحسنت! سمعت شرح الدرس كاملًا ✓")}};
  warm([...segs,...Object.values(M.ins).map(strip)]);
@@ -814,28 +837,32 @@ document.getElementById("aboutX").onclick=()=>d.close();
 (()=>{const APP="sci",MB="27",K="g5."+APP+".",G=(k,d)=>{try{return localStorage.getItem(K+k)??d}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
 const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1),inapp=/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(ua);
 const solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let vs=null;const vAll=()=>VID.all(),vLeft=()=>vs?vAll().filter(v=>!vs.have.includes(v.url)):[],vPost=l=>navigator.serviceWorker.ready.then(r=>r.active.postMessage({vid:l,all:vAll().map(v=>v.url)}));
 let ask=null,st=null,help=false,hid=G("hide","")==="1",inst=solo;
 const count=(p,t,ev)=>{try{window.goatcounter?.count?.({path:"g5/"+APP+"/"+p,title:t,event:!!ev})}catch(e){}};
 const how=()=>inapp?"افتح هذا الرابط في متصفح Chrome أو Safari أولًا، ثم ثبّته من هناك.":ios?"في Safari: اضغط زر المشاركة ⬆️ ثم اختر «إضافة إلى الشاشة الرئيسية».":"من قائمة المتصفح (النقاط الثلاث) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
 const full=()=>st&&st.done>=st.all;
 function html(dlg){const b=[];if(!inst)b.push('<button data-g5="inst">📲 ثبّت التطبيق</button>');
  if(st&&!full())b.push(`<button data-g5="save"${st.run?" disabled":""}>${st.run?`جارٍ الحفظ ${st.done} من ${st.all}`:`⬇️ احفظ الأصوات (${MB} م.ب)`}</button>`);
- const t=help?how():st&&st.fail?"لم يكتمل الحفظ. تأكد من الإنترنت ثم اضغط مرة أخرى.":st&&st.run?"اترك الصفحة مفتوحة حتى ينتهي الحفظ.":full()?"✅ الأصوات محفوظة، والتطبيق يعمل بلا إنترنت.":inst?"احفظ الأصوات ليعمل التطبيق بلا إنترنت.":"ثبّته على هاتفك، واحفظ الأصوات ليعمل بلا إنترنت.";
+ if(vs&&(vs.run||vLeft().length))b.push(`<button data-g5="vids"${vs.run?" disabled":""}>${vs.run?`جارٍ حفظ الفيديو ${vs.n} من ${vs.of}`:`🎬 احفظ الفيديوهات (${Math.max(1,Math.round(vLeft().reduce((a,v)=>a+v.b,0)/1e6))} م.ب)`}</button>`);
+ const t=help?how():st&&st.fail?"لم يكتمل الحفظ. تأكد من الإنترنت ثم اضغط مرة أخرى.":vs&&vs.fail&&!vs.run?"لم يكتمل حفظ الفيديو. تأكد من الإنترنت ثم اضغط مرة أخرى.":(st&&st.run)||(vs&&vs.run)?"اترك الصفحة مفتوحة حتى ينتهي الحفظ.":full()?"✅ الأصوات محفوظة، والتطبيق يعمل بلا إنترنت.":inst?"احفظ الأصوات ليعمل التطبيق بلا إنترنت.":"ثبّته على هاتفك، واحفظ الأصوات ليعمل بلا إنترنت.";
  return`<div class="g5in"><p role="status">${t}</p>${b.join("")}${dlg?"":'<button class="x" data-g5="x" aria-label="إخفاء">✕</button>'}</div>`}
 const bar=document.createElement("div");bar.className="g5bar";document.getElementById("app").before(bar);
 const dl=document.createElement("div");dl.style.margin="0 0 10px";document.querySelector("#vdlg h3").after(dl);
-function draw(){bar.innerHTML=hid||(inst&&full()&&!st.end)?"":html(false);dl.innerHTML=html(true)}
+function draw(){bar.innerHTML=hid||(inst&&full()&&!st.end&&!(vs&&vs.run))?"":html(false);dl.innerHTML=html(true)}
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vsave]");if(!b)return;b.disabled=true;b.textContent="جارٍ حفظ الفيديو…";try{navigator.storage?.persist?.()}catch(x){}vPost([VID.urlOf(b.dataset.vsave)]);count("save-video","حفظ فيديو",true)});
 addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-g5]");if(!b)return;const a=b.dataset.g5;
  if(a==="x"){hid=true;P("hide","1")}
  if(a==="inst"){if(ask){const q=ask;ask=null;q.prompt();const r=await q.userChoice.catch(()=>null);if(r&&r.outcome==="accepted")inst=true}else help=!help}
  if(a==="save"){help=false;try{navigator.storage?.persist?.()}catch(x){}const r=await navigator.serviceWorker.ready;st={...st,run:1,fail:0};r.active.postMessage("save");count("download-all","حفظ الأصوات",true)}
+ if(a==="vids"){help=false;try{navigator.storage?.persist?.()}catch(x){}vPost(vAll().map(v=>v.url));count("save-videos","حفظ كل الفيديوهات",true)}
  draw()});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;help=false;draw()});
 addEventListener("appinstalled",()=>{inst=true;count("install","تثبيت التطبيق",true);draw()});
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
- navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.g5){st=e.data;draw()}});
- navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("status")).catch(()=>{})}
-draw();setInterval(()=>{bar.hidden=typeof view!=="undefined"&&view.name!=="home"},300);
+ navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.g5){st=e.data;draw()}if(e.data&&e.data.g5v){vs=e.data;VID.setSaved(vs.have);draw()}});
+ navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{r.active.postMessage("status");vPost([])}).catch(()=>{})}
+draw();setInterval(()=>{bar.hidden=!document.querySelector("#app [data-unit]")},300);
 if(/github\.io$/.test(location.hostname)){window.goatcounter={no_onload:true};const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://saeidmma.goatcounter.com/count";
  s.onload=()=>{count("home",document.title);if(solo)count("open-installed-app","فتح التطبيق المثبت",true)};document.head.appendChild(s)}
 })();
