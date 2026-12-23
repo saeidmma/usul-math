@@ -1,6 +1,6 @@
 /* عامل الخدمة: يحفظ التطبيق على الجهاز ليعمل دون إنترنت. الملف مولّد من tools/web/build_web.py */
-const V="g5-eng-2",A="g5-eng-audio-w2",PRE="g5-eng-";
-const SHELL=["./", "index.html", "audio/index-w2.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../fonts/Cairo.woff2", "../fonts/Fredoka.woff2", "img/credits.js", "img/p0.webp", "img/p1.webp", "img/p2.webp", "img/p3.webp", "img/p4.webp", "img/p5.webp", "img/p6.webp", "img/p7.webp", "img/p8.webp", "img/p9.webp", "img/p10.webp", "img/p11.webp", "img/p12.webp", "img/p13.webp", "img/p14.webp", "img/p15.webp"],PACKS=Array.from({length:56},(_,i)=>"audio/w2-"+i+".mp3");
+const V="g5-eng-3",A="g5-eng-audio-w3",PRE="g5-eng-";
+const SHELL=["./", "index.html", "audio/index-w3.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../fonts/Cairo.woff2", "../fonts/Fredoka.woff2", "img/credits.js", "img/p0.webp", "img/p1.webp", "img/p2.webp", "img/p3.webp", "img/p4.webp", "img/p5.webp", "img/p6.webp", "img/p7.webp", "img/p8.webp", "img/p9.webp", "img/p10.webp", "img/p11.webp", "img/p12.webp", "img/p13.webp", "img/p14.webp", "img/p15.webp"],PACKS=Array.from({length:56},(_,i)=>"audio/w3-"+i+".mp3");
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PRE)&&k!==V&&k!==A).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const inflight=new Map();
