@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنجليزي خامسة ابتدائي</title>
+<meta name="description" content="تطبيق تفاعلي لتعلم وحفظ كلمات وجمل اللغة الإنجليزية لمنهج الصف الخامس الابتدائي الترم الأول. يستمع الطالب للنطق ويرى صورة الكلمة ويتدرب على الكتابة وترتيب الجمل واختبارات المعنى مع مراجعة يومية وحفظ للتقدم. واجهة عربية ملونة للأطفال تشبه تطبيقات البطاقات التعليمية.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e9a5a">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزي 5">
+<meta property="og:title" content="إنجليزي خامسة ابتدائي"><meta property="og:description" content="تطبيق مجاني للترم الأول: شرح بالصوت، وتمارين، وألعاب. يُثبَّت على الهاتف ويعمل بلا إنترنت.">
+<meta property="og:image" content="https://saeidmma.github.io/usul-math/grade5/eng/icon-512.png"><meta property="og:url" content="https://saeidmma.github.io/usul-math/grade5/eng/">
+<style>
+@font-face{font-family:Cairo;src:url(../fonts/Cairo.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../fonts/Fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1822);--ink:light-dark(#10202c,#eaf2f7);--soft:light-dark(#5b6b77,#9fb3c2);
+--nile:light-dark(#0e5a8a,#0f4f7a);--sand:#f6c445;--coral:#ef5b3c;--ok:#1f9d55;--bad:#d64545;
+--card:light-dark(#f3f8fb,#132532);--line:light-dark(#d7e4ec,#24394a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Emo,Cairo,system-ui,sans-serif;overflow-x:clip}
+.en{font-family:Emo,Fredoka,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;color:inherit;background:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+header{background:var(--nile);color:#fff}
+.bar{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 16px}
+.bar h1{margin:0;font-size:22px;line-height:1.2;flex:1 1 200px}
+.bar h1 small{display:block;font-size:14px;font-weight:400;opacity:.85}
+.stat{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:15px;white-space:nowrap}
+.chip b{color:var(--sand)}
+main{max-width:1100px;margin:auto;padding:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--sand);color:#2a1d00;border-radius:24px;padding:22px;margin-bottom:22px}
+.hero h2{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0 0 8px}
+.hero p{margin:0 0 14px}
+.big{background:var(--coral);color:#fff;font-weight:800;font-size:19px;padding:12px 22px}
+.heroart{font-size:clamp(56px,10vw,104px);text-align:center;line-height:1.15}
+.heroart .en{display:block;font-size:20px;color:#2a1d00}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.heroart{order:-1}}
+h3.sec{font-size:22px;margin:6px 0 12px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.unit{text-align:start;display:grid;gap:4px;padding:16px;border-radius:20px;color:#fff;background:var(--c)}
+.unit .pic{font-size:44px;line-height:1}
+.unit .t{font-weight:800;font-size:19px;line-height:1.3}
+.unit .en{opacity:.9;font-size:15px}
+.prog{height:10px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--sand)}
+.unit small{opacity:.95}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h2{margin:0;font-size:24px;flex:1 1 220px;line-height:1.25}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{flex:none;border:2px solid var(--line);background:var(--bg)}
+.tabs button[aria-pressed=true]{background:var(--nile);color:#fff;border-color:var(--nile)}
+.stage{background:var(--card);border-radius:24px;padding:20px;min-height:380px;display:grid;gap:14px;align-content:start;justify-items:center;text-align:center}
+@font-face{font-family:Emo;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+1F6DF,U+1F7E4,U+1F971,U+1F9BA,U+1F9C3,U+1F9C4,U+1F9C5,U+1F9CA,U+1FA78,U+1FA7A,U+1FA99,U+1FAA2,U+1FAA3,U+1FAA4,U+1FAA5,U+1FAA8,U+1FAAD,U+1FAB0,U+1FAB4,U+1FAB5,U+1FAB6,U+1FAB7,U+1FAC0,U+1FAC1,U+1FAD2,U+1FAD7,U+1FAD8,U+1FAF4,U+1F62E,U+200D,U+1F4A8}
+/* صور الكلمات: 16 صورة في كل ملف img/pN.webp، ويظهر الرمز حتى تُحمَّل الصورة أو إن تعذّر تحميلها */
+.pic{font-size:88px;line-height:1.1;--ph:clamp(170px,52vw,230px)}
+.opts .p{--ph:clamp(96px,28vw,140px)}.list .p{--ph:72px;flex:none}.qa-t .p{--ph:58px}.phq{--ph:104px;font-size:38px;line-height:1}
+.ph{display:inline-block}
+.word{font-size:clamp(32px,6vw,48px);line-height:1.1;font-weight:600}
+.ar{font-size:24px;font-weight:800}
+.ex{font-size:20px;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.say{background:var(--nile);color:#fff;display:inline-flex;align-items:center;gap:6px}
+.say.slow{background:var(--bg);color:var(--nile);border:2px solid var(--nile)}
+.say svg{width:22px;height:22px;fill:currentColor}
+.flip{width:min(460px,100%);min-height:250px;background:var(--bg);border:3px solid var(--line);border-radius:22px;display:grid;gap:8px;place-content:center;padding:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(560px,100%)}
+.opts button{background:var(--bg);border:3px solid var(--line);min-height:84px;font-size:20px;display:grid;place-items:center;gap:2px;padding:10px}
+.opts button .p{font-size:44px;line-height:1}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+input.type{font:600 26px Emo,Fredoka,sans-serif;direction:ltr;text-align:center;width:min(420px,100%);padding:10px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr;min-height:60px;width:min(640px,100%);padding:8px;border-radius:16px}
+.tiles.ans{border:3px dashed var(--line)}
+.tiles button{background:var(--bg);border:2px solid var(--nile);font-family:Emo,Fredoka,sans-serif;font-size:20px}
+.tiles.ans button{background:var(--nile);color:#fff}
+.fb{font-weight:800;font-size:20px;min-height:32px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.go{background:var(--ok);color:#fff;font-weight:800;padding:10px 26px}
+.ghost{background:transparent;border:2px solid var(--line)}
+.know{background:var(--ok);color:#fff;font-weight:700}.again{background:var(--coral);color:#fff;font-weight:700}
+.meter{width:min(460px,100%);height:10px;background:var(--line);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:var(--coral)}
+.gram{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px 18px;text-align:start;width:100%}
+.gram h4{margin:0 0 6px;font-size:19px}
+.gram ul{margin:0;padding-inline-start:20px}
+.list{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;text-align:start}
+.list div{background:var(--bg);border-radius:14px;padding:8px 12px;display:flex;gap:10px;align-items:center}
+.list .p{font-size:30px}
+.lvl{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-start:auto;flex:none}
+footer{max-width:1100px;margin:20px auto 30px;padding:0 16px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+#toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:#10202c;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+dialog{border:0;border-radius:20px;padding:22px;max-width:380px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.vrow{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px;border:2px solid transparent}.vrow.on{border-color:var(--ok)}.vrow span{flex:1}.vrow small{display:block;color:var(--soft)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:50}
+.mascot{display:flex;align-items:center;gap:8px;width:min(560px,100%)}
+.mascot .m{font-size:42px;line-height:1}.mascot .bub{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:6px 12px;font-weight:700;flex:1;text-align:start}
+.combo{background:var(--coral);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800}
+.riddle{font-size:22px;line-height:1.4;max-width:560px}
+details.tr{color:var(--soft)}details.tr summary{cursor:pointer;color:var(--nile);font-weight:700;min-height:32px}
+.lboxes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr}
+.lb{width:44px;height:52px;border-radius:12px;border:3px solid var(--nile);display:grid;place-items:center;font:600 28px Emo,Fredoka,sans-serif;background:var(--bg)}
+.lb.fixed{border-color:var(--line);color:var(--soft)}.lb.on{background:var(--sand);color:#2a1d00}.lb.cur{border-style:dashed;border-color:var(--coral)}
+.gap{width:18px}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(440px,100%);direction:ltr}
+.grid button{min-height:0;aspect-ratio:1;padding:0;border-radius:8px;font:600 clamp(15px,4.5vw,22px) Emo,Fredoka,sans-serif;background:var(--bg);border:2px solid var(--line)}
+.grid button.sel{background:var(--coral);color:#fff;border-color:var(--coral)}
+.grid button.fd{background:var(--ok);color:#fff;border-color:var(--ok)}
+.wl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wl span{background:var(--bg);border-radius:999px;padding:4px 12px;border:2px solid var(--line)}
+.wl span.fd{text-decoration:line-through;border-color:var(--ok);opacity:.7}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lesl{display:grid;gap:10px;width:100%}
+.pastc{width:100%;margin:16px 0 0;border-color:var(--ok)}.pastc .pic{font-size:34px;line-height:1}.pastc .tt{flex:1;font-weight:700;font-size:19px}.pastc small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.lesc{display:flex;gap:12px;align-items:center;text-align:start;background:var(--bg);border:2px solid var(--line);padding:12px 14px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--nile);color:#fff;display:grid;place-items:center;font-weight:800}
+.bdg{color:var(--ok);font-weight:800;white-space:nowrap}
+h3.lt{margin:4px 0;font-size:24px;line-height:1.25}h3.lt small{font-size:17px;color:var(--soft)}
+.ctlbox{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:8px 12px;text-align:start}
+.ctlbox summary{cursor:pointer;font-weight:800;min-height:36px}
+.cg{margin:6px 0}.cg .row button{padding:6px 12px;min-height:40px;font-size:15px}
+.player{position:sticky;top:6px;z-index:5;display:flex;gap:10px;justify-content:center;background:var(--card);padding:6px;border-radius:16px}
+.player .go{min-width:150px}
+.text{width:100%;display:grid;gap:14px;text-align:start}
+.para{background:var(--bg);border-radius:18px;padding:12px 14px;border-inline-start:6px solid var(--sand)}
+.pn{font-size:13px;color:var(--soft);font-weight:700}
+.seg{border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .2s}
+.seg:hover{background:var(--card)}
+.sen{margin:0;font-size:20px;line-height:1.5}.sar{margin:2px 0 0;color:var(--soft);font-size:17px}
+.seg.hl{background:color-mix(in srgb,var(--sand) 45%,var(--bg));box-shadow:0 0 0 3px var(--sand)}
+.seg.hlar{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}.seg.hlar .sar{color:var(--ink);font-weight:700}
+.note{background:var(--bg);border:2px dashed var(--coral);border-radius:12px;padding:8px 12px;font-size:15px;margin:0}
+.exs{width:100%;display:grid;gap:12px;text-align:start}
+.exq{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.exq.okq{border-color:var(--ok)}.exq.noq{border-color:var(--bad)}
+.exh{display:flex;gap:10px;align-items:start}.exen{display:block;font-size:19px}.exar{display:block;color:var(--soft);font-size:16px}
+.exo{display:flex;flex-wrap:wrap;gap:8px}.exo button{border:2px solid var(--line);background:var(--card)}
+.exo button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--bg))}.exo button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.exq .fb{margin:0;font-size:17px}.sm{min-height:44px;padding:4px 12px;font-size:15px;justify-self:start}
+.psg{display:grid;gap:8px;margin-bottom:6px}.psg p{margin:0;font-size:18px;line-height:1.7;text-align:left}.psg summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.exo button{max-width:100%;white-space:normal}
+.exend{font-size:22px;font-weight:800;text-align:center;background:var(--sand);color:#2a1d00;border-radius:18px;padding:14px}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.pop,.shake{animation:none}#toast{transition:none}}
+.ti{margin-inline-end:4px}
+.bnav{display:none}
+/* ===== شاشة الموبايل (2026-12-19): رأس مضغوط، كروت الوحدات عمودان، التبويبات أيقونات في شبكة، وشريط تنقل سفلي ===== */
+@media(max-width:600px){
+ body{font-size:16px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .bar{padding:8px 12px;gap:6px 10px}
+ .bar h1{font-size:18px;flex:1 1 auto}
+ .bar h1 small{display:none}
+ #vbtn{display:none}
+ .stat{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:6px;scrollbar-width:none}
+ .stat::-webkit-scrollbar{display:none}
+ .chip{font-size:13px;padding:2px 10px}
+ main{padding:10px}
+ .hero{gap:6px;padding:14px;border-radius:20px;margin-bottom:14px}
+ .hero h2{font-size:21px;line-height:1.3}
+ .hero .desc{display:none}
+ .heroart{font-size:40px;line-height:1.2}
+ .heroart .en,.heroart small{font-size:15px}
+ .hero .big{width:100%}
+ h3.sec{font-size:19px;margin:4px 0 8px}
+ .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .unit{padding:12px;border-radius:16px;gap:2px;align-content:start}
+ .unit .pic{font-size:32px}
+ .unit .t{font-size:15px;line-height:1.35}
+ .unit .en{font-size:12px}
+ .unit small{font-size:12px;line-height:1.4}
+ .top{gap:8px;margin-bottom:8px}
+ .top h2{font-size:18px;flex:1 1 0}
+ .top>.ghost{padding:6px 12px}
+ .tabs{display:grid;grid-template-columns:repeat(var(--tc,5),minmax(0,1fr));gap:6px;overflow:visible;padding:0;margin-bottom:10px}
+ .tabs button{display:grid;justify-items:center;align-content:center;padding:6px 2px;min-height:60px;border-radius:14px;font-size:11.5px;line-height:1.25}
+ .tabs .ti{font-size:22px;margin:0;line-height:1.15}
+ .stage{padding:14px 10px;border-radius:18px;min-height:0;gap:12px}
+ .bnav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--nile);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+ .bnav button{flex:1;display:grid;justify-items:center;background:transparent;color:#fff;font-size:12.5px;font-weight:700;padding:4px;min-height:54px;line-height:1.2;border-radius:12px}
+ .bnav button span{font-size:22px}
+ .bnav button.on{background:rgba(255,255,255,.18)}
+ footer{font-size:12px;margin:10px auto 16px}
+ #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+ dialog{padding:16px}
+}
+</style>
+<script id="qa-engine">
+/* ===== محرك ألعاب الأسئلة «صيّاد الإجابات» v1 — مشترك بين تطبيقات الصف الخامس =====
+   GAME.open(host, cfg) يحوّل أي أسئلة اختيار من متعدد إلى لعبة تصويب بخمسة مستويات وثلاثة قلوب.
+   cfg = {id: مفتاح حفظ المستويات, title, next(): سؤال {q:html, o:[html], a:رقم الصحيح, why?:html, say?():Promise, whySay?():Promise},
+          result(q, ok): تسجيل التقدم (ok = صحيح من أول محاولة), cheer(kind): Promise|void (ok,no,combo,top,mid,low),
+          fxOn(): bool, auto(): bool قراءة السؤال تلقائيًا, stop(): إيقاف الكلام, num(n): عرض الأرقام, onStars(n), timeK, mascot}
+   لا يعتمد على أي شيء من التطبيق. يتوقف تلقائيًا عند إزالة host من الصفحة. */
+(function(){
+"use strict";
+const CSS=`
+.qa{width:100%;display:grid;gap:8px;justify-items:center;text-align:center}
+.qa-hud{display:flex;align-items:center;gap:6px;width:100%;max-width:720px;font-weight:800;flex-wrap:nowrap;justify-content:space-between}
+.qa-hud .h{letter-spacing:1px;font-size:20px;white-space:nowrap}.qa-hud .h i{font-style:normal;display:inline-block;transition:transform .3s,opacity .3s}.qa-hud .h i.lost{opacity:.25;filter:grayscale(1);transform:scale(.7)}
+.qa-hud .pill{background:rgba(127,127,127,.16);border-radius:999px;padding:2px 12px;white-space:nowrap}
+.qa-hud button{min-height:40px;padding:4px 12px;background:rgba(127,127,127,.16)}
+.qa-dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.qa-dots i{width:14px;height:14px;border-radius:50%;background:rgba(127,127,127,.3);display:block;transition:background .3s,transform .3s}.qa-dots i.on{background:#1f9d55;transform:scale(1.15)}
+.qa-fuse{width:100%;max-width:720px;height:8px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden}.qa-fuse i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#d64545,#f6c445,#1f9d55);transform-origin:right;transition:transform .25s linear}
+.qa-q{width:100%;max-width:720px;background:var(--bg,#fff);border:2px solid rgba(127,127,127,.3);border-radius:18px;padding:8px 12px;font-weight:800;font-size:18px;line-height:1.5;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.qa-q .qa-say{min-height:40px;min-width:44px;padding:4px 10px;border-radius:12px;background:#0e5a8a;color:#fff;font-size:18px}
+.qa-ar{position:relative;width:100%;max-width:720px;height:var(--qah,380px);border-radius:22px;overflow:hidden;direction:ltr;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.qa-ar.bal{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.9) 0 26px,transparent 27px),radial-gradient(circle at 25% 20%,rgba(255,255,255,.9) 0 20px,transparent 21px),radial-gradient(circle at 78% 34%,rgba(255,255,255,.8) 0 22px,transparent 23px),linear-gradient(#5ec4ff,#c9eeff 70%,#9be38f 70%,#6cc35f)}
+.qa-ar.fish{background:radial-gradient(circle at 12% 80%,rgba(255,255,255,.35) 0 5px,transparent 6px),radial-gradient(circle at 80% 60%,rgba(255,255,255,.3) 0 7px,transparent 8px),radial-gradient(circle at 55% 30%,rgba(255,255,255,.25) 0 4px,transparent 5px),linear-gradient(#1fa2d6,#0a5f97 60%,#06375c)}
+.qa-ar.met{background:radial-gradient(circle at 10% 15%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 70% 8%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 40% 40%,#fff 0 1px,transparent 2px),radial-gradient(circle at 88% 50%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 25% 65%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 20%,#ffe9a8 0 30px,transparent 31px),linear-gradient(#070b2a,#251452 75%,#3a2a12 75%,#2a1d0a)}
+.qa-ar.ufo{background:radial-gradient(circle at 20% 20%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 60% 12%,#fff 0 1px,transparent 2px),radial-gradient(circle at 80% 45%,#fff 0 1.5px,transparent 2px),linear-gradient(#141b3d,#4a2a6e 65%,#c0567a 85%,#2c1640 85%)}
+.qa-ar.boss{background:radial-gradient(circle at 50% 110%,#ff7a18 0 90px,transparent 160px),linear-gradient(#1a0606,#4a0e0e 70%,#7a1d0a)}
+.qa-t{position:absolute;left:0;top:0;will-change:transform;min-height:48px;min-width:58px;max-width:min(74%,320px);padding:8px 14px;border:0;border-radius:18px;color:#fff;font-weight:800;font-size:16px;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.55);box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:crosshair;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--tc,#ef5b3c)}
+.qa-t .p{font-size:26px;line-height:1;text-shadow:none}
+.qa-t:focus-visible{outline:4px solid #f6c445;outline-offset:3px}
+.qa-ar.bal .qa-t{border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55) 0 12%,transparent 30%),var(--tc);padding:14px 16px 16px;min-height:64px}
+.qa-ar.bal .qa-t::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:rgba(60,60,60,.55)}
+.qa-ar.fish .qa-t{border-radius:28px 60px 60px 28px;background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 50%),var(--tc)}
+.qa-ar.fish .qa-t::before{content:"";position:absolute;left:-16px;top:50%;margin-top:-13px;border:13px solid transparent;border-right:17px solid var(--tc);border-left:0}
+.qa-ar.fish .qa-t.fl{border-radius:60px 28px 28px 60px}.qa-ar.fish .qa-t.fl::before{left:auto;right:-16px;border-right:0;border-left:17px solid var(--tc)}
+.qa-ar.met .qa-t{background:radial-gradient(circle at 30% 30%,#a0785a,#5a3a22 70%);border-radius:40% 55% 45% 60%/55% 45% 60% 45%;box-shadow:0 0 0 3px rgba(255,140,40,.55),0 -14px 22px rgba(255,120,20,.65)}
+.qa-ar.ufo .qa-t{background:linear-gradient(#cfd8e3,#7b8794);color:#10202c;text-shadow:none;border-radius:999px;box-shadow:0 6px 0 #4b5563,0 10px 22px rgba(120,255,200,.45)}
+.qa-ar.ufo .qa-t::before{content:"";position:absolute;left:50%;top:-12px;width:40px;height:20px;margin-left:-20px;border-radius:20px 20px 0 0;background:rgba(130,220,255,.75)}
+.qa-ar.boss .qa-t{background:radial-gradient(circle at 30% 30%,#c58bff,#6a1fb8 70%);box-shadow:0 0 18px rgba(200,120,255,.8);border-radius:22px}
+.qa-t.hit{animation:qaPop .35s ease-out forwards;pointer-events:none}
+.qa-t.bad{animation:qaFall .8s ease-in forwards;pointer-events:none;filter:grayscale(1) brightness(.7)}
+.qa-t.glow{box-shadow:0 0 0 4px #fff,0 0 26px 8px #1f9d55!important;animation:qaBlink .5s ease-in-out 4 alternate}
+.qa-t.out{transition:opacity .4s;opacity:0;pointer-events:none}
+@keyframes qaPop{to{transform:var(--tf) scale(1.8);opacity:0}}
+@keyframes qaFall{0%{transform:var(--tf) rotate(0)}20%{transform:var(--tf) rotate(-12deg)}100%{transform:var(--tf) translateY(420px) rotate(40deg);opacity:0}}
+@keyframes qaBlink{to{filter:brightness(1.35)}}
+.qa-gun{position:absolute;left:50%;bottom:0;width:86px;height:64px;margin-left:-43px;pointer-events:none}
+.qa-gun .bar{position:absolute;left:50%;bottom:22px;width:18px;height:52px;margin-left:-9px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#3b4650,#9aa8b4,#3b4650);transform-origin:50% 100%;transition:transform .12s}
+.qa-gun .base{position:absolute;left:0;bottom:0;width:86px;height:40px;border-radius:44px 44px 10px 10px;background:linear-gradient(#f6c445,#d99a1e);box-shadow:inset 0 -5px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:24px}
+.qa-bul{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#fff,#ffe066 45%,#ff8c00);box-shadow:0 0 12px 4px rgba(255,200,0,.8);pointer-events:none}
+.qa-pt{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none}
+.qa-sc{position:absolute;left:0;top:0;font-weight:900;font-size:24px;color:#fff;text-shadow:0 2px 4px #000;pointer-events:none;transform:translate(-50%,-50%)}
+.qa-boss{position:absolute;right:10px;top:8px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}.qa-boss .b{font-size:46px;line-height:1;transition:transform .2s}.qa-boss .b.ow{animation:qaShake .4s}
+.qa-boss .hp{width:84px;height:9px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}.qa-boss .hp i{display:block;height:100%;background:#ff3b3b;transition:width .3s}
+.qa-flash{position:absolute;inset:0;background:rgba(214,69,69,.45);pointer-events:none;animation:qaFl .45s forwards}@keyframes qaFl{to{opacity:0}}
+@keyframes qaShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.qa-ban{position:absolute;left:8px;right:8px;top:8px;z-index:5;direction:rtl;background:var(--bg,#fff);color:var(--ink,#10202c);border-radius:18px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;gap:8px;justify-items:center;font-weight:700;max-height:calc(100% - 16px);overflow:auto}
+.qa-ban .ans{color:#1f9d55;font-weight:900}
+.qa-ban .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.qa-go{background:#1f9d55;color:#fff;font-weight:800;padding:10px 22px}
+.qa-pause{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#fff;font-size:24px;font-weight:900;direction:rtl}
+.qa-map{display:grid;gap:10px;width:100%;max-width:560px}
+.qa-lv{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;text-align:start;padding:10px 14px;border-radius:20px;color:#fff;font-weight:800;min-height:64px}
+.qa-lv .ic{font-size:38px;line-height:1;text-align:center}.qa-lv small{display:block;font-weight:600;opacity:.9;font-size:14px}.qa-lv .st{font-size:18px;white-space:nowrap}
+.qa-lv[disabled]{filter:grayscale(.9);opacity:.6}
+.qa-lv:not([disabled]):hover{transform:translateY(-2px)}
+.qa-lv.l1{background:linear-gradient(135deg,#2a9df4,#5ec4ff)}.qa-lv.l2{background:linear-gradient(135deg,#0a5f97,#1fa2d6)}.qa-lv.l3{background:linear-gradient(135deg,#251452,#6a3fb0)}.qa-lv.l4{background:linear-gradient(135deg,#4a2a6e,#c0567a)}.qa-lv.l5{background:linear-gradient(135deg,#7a1d0a,#d64545)}
+.qa-big{font-size:64px;line-height:1.1}.qa-stars{font-size:40px;letter-spacing:4px}.qa-stars i{font-style:normal;display:inline-block;animation:qaIn .5s backwards}.qa-stars i.off{filter:grayscale(1);opacity:.35}
+@keyframes qaIn{from{transform:scale(0) rotate(-90deg)}}
+.qa-help{margin:0;color:var(--soft,#5b6b77);font-size:15px}
+@media(max-width:480px){.qa-ar{border-radius:16px}.qa-hud{gap:4px}.qa-hud .pill{padding:2px 8px;font-size:15px}.qa-hud .h{font-size:17px;letter-spacing:0}.qa-hud button{padding:4px 8px;min-width:44px}.qa-t{font-size:15px;padding:7px 11px}.qa-q{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.qa-t.glow{animation:none}}
+`;
+const LV=[
+ {name:"سماء البالونات",ic:"🎈",th:"bal",mv:"rise",sp:24,wob:10,time:0,need:5,help:"البالونات تطير ببطء. بلا وقت محدد."},
+ {name:"بحر الأسماك",ic:"🐠",th:"fish",mv:"swim",sp:40,wob:7,time:30,need:6,help:"الأسماك تسبح يمينًا ويسارًا. انتبه للوقت ⏱"},
+ {name:"مطر النيازك",ic:"☄️",th:"met",mv:"fall",sp:46,wob:6,time:26,need:6,swap:6,help:"النيازك تسقط وتبدّل أماكنها!"},
+ {name:"غزو الأطباق الطائرة",ic:"🛸",th:"ufo",mv:"zig",sp:62,wob:14,time:22,need:7,swap:4.5,help:"أطباق سريعة تغيّر اتجاهها فجأة."},
+ {name:"معركة الزعيم",ic:"🐉",th:"boss",mv:"zig",sp:78,wob:18,time:20,need:8,swap:3.5,boss:1,help:"كل إجابة صحيحة تضرب التنين. اهزمه!"}
+];
+const COLORS=["#ef5b3c","#1c7ed6","#2b8a3e","#a35bd6","#f08c00","#c2255c","#0e7c86","#5c7cfa"];
+let CUR=null,actx=null;
+function inject(){if(document.getElementById("qa-css"))return;const s=document.createElement("style");s.id="qa-css";s.textContent=CSS;document.head.appendChild(s)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function ld(id){try{return JSON.parse(localStorage.getItem(id))||{u:1,s:[],hi:0}}catch(e){return{u:1,s:[],hi:0}}}
+function sv(id,d){try{localStorage.setItem(id,JSON.stringify(d))}catch(e){}}
+/* مؤثرات صوتية بالـ WebAudio */
+function tone(f,t0,d,type,v,f2){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type=type||"sine";o.connect(g);g.connect(actx.destination);const t=actx.currentTime+t0;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function noise(t0,d,v){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const n=actx.sampleRate*d|0,b=actx.createBuffer(1,n,actx.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=actx.createBufferSource(),g=actx.createGain();s.buffer=b;g.gain.value=v||.12;s.connect(g);g.connect(actx.destination);s.start(actx.currentTime+t0)}catch(e){}}
+const FX={shoot:()=>tone(900,0,.14,"square",.04,180),boom:()=>{noise(0,.35,.16);tone(140,0,.3,"sine",.1,50)},ok:()=>[659,784,1047].forEach((f,i)=>tone(f,.05+i*.08,.14,"triangle",.08)),
+ bad:()=>{tone(300,0,.2,"sawtooth",.05,120);noise(0,.15,.06)},heart:()=>[440,330,220].forEach((f,i)=>tone(f,i*.12,.16,"square",.04)),tick:()=>tone(1200,0,.05,"square",.03),
+ level:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.18,"triangle",.09)),over:()=>[392,349,330,262].forEach((f,i)=>tone(f,i*.2,.28,"triangle",.08)),
+ roar:()=>{tone(110,0,.5,"sawtooth",.07,70);noise(0,.4,.08)},combo:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.06,.12,"square",.04))};
+function fx(k){if(CUR&&CUR.cfg.fxOn&&!CUR.cfg.fxOn())return;try{FX[k]()}catch(e){}}
+
+/* ===== خريطة المستويات ===== */
+function open(host,cfg){inject();stop();const G={host,cfg,st:ld(cfg.id)};CUR=G;mapView(G)}
+function stop(){if(CUR){CUR.alive=false;cancelAnimationFrame(CUR.raf);clearInterval(CUR.tm)}}
+const NUM=(G,n)=>G.cfg.num?G.cfg.num(n):String(n);
+function starsTxt(n){return"⭐".repeat(n)+'<span style="filter:grayscale(1);opacity:.35">'+"⭐".repeat(3-n)+"</span>"}
+function mapView(G){stop();const{host,cfg,st}=G;CUR=G;G.alive=false;
+ host.innerHTML=`<div class="qa"><div class="qa-big">🎯</div><h3 style="margin:0;font-size:22px">صيّاد الإجابات${cfg.title?": "+cfg.title:""}</h3>
+ <p class="qa-help">اضغط على الإجابة الصحيحة وهي تتحرك ليطلق المدفع عليها 🎯 معك ٣ قلوب ❤️ وكل خطأ يأخذ قلبًا، ولك محاولة أخرى في نفس السؤال.${st.hi?` · أعلى نقاط: <b>${NUM(G,st.hi)}</b>`:""}</p>
+ <div class="qa-map">${LV.map((L,i)=>{const lock=i+1>st.u,s=st.s[i]||0;return`<button class="qa-lv l${i+1}" data-lv="${i}" ${lock?"disabled":""}><span class="ic">${lock?"🔒":L.ic}</span><span>المستوى ${NUM(G,i+1)}: ${L.name}<small>${L.help}</small></span><span class="st">${s?starsTxt(s):lock?"":"▶"}</span></button>`}).join("")}</div></div>`;
+ host.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{fx("shoot");play(G,+b.dataset.lv)})}
+
+/* ===== اللعب ===== */
+function play(G,li){stop();const L=LV[li],{host,cfg}=G;CUR=G;
+ Object.assign(G,{li,L,hearts:3,score:G.keepScore||0,hits:0,combo:0,q:null,alive:true,paused:false,busy:false,T:[],last:0,swapT:0,bossHp:L.need});G.keepScore=0;
+ host.innerHTML=`<div class="qa"><div class="qa-hud"><span class="h" id="qaH">${"<i>❤️</i>".repeat(3)}</span><span class="pill">${L.ic} ${NUM(G,li+1)}/${NUM(G,5)}</span><span class="pill">🏅 <b id="qaS">${NUM(G,G.score)}</b></span><span class="pill" id="qaC" hidden></span><button id="qaP" aria-label="إيقاف مؤقت">⏸</button><button id="qaX" aria-label="خريطة المستويات">🗺️</button></div>
+ <div class="qa-dots" id="qaD">${L.boss?"":`${"<i></i>".repeat(L.need)}`}</div>${L.time?'<div class="qa-fuse"><i id="qaF"></i></div>':""}
+ <div class="qa-q" id="qaQ"></div>
+ <div class="qa-ar ${L.th}" id="qaA">${L.boss?'<div class="qa-boss"><span class="b" id="qaB">🐉</span><span class="hp"><i id="qaHP" style="width:100%"></i></span></div>':""}<div class="qa-gun"><div class="bar" id="qaG"></div><div class="base">${cfg.mascot||"🎯"}</div></div></div></div>`;
+ G.ar=host.querySelector("#qaA");G.gun=host.querySelector("#qaG");
+ host.querySelector("#qaP").onclick=()=>pause(G,!G.paused);
+ host.querySelector("#qaX").onclick=()=>{cfg.stop&&cfg.stop();mapView(G)};
+ if(L.boss)setTimeout(()=>fx("roar"),300);
+ try{host.querySelector(".qa").scrollIntoView({block:"start"})}catch(e){}
+ nextQ(G);G.last=performance.now();G.raf=requestAnimationFrame(t=>loop(G,t));
+ G.tm=setInterval(()=>tick(G),250)}
+function pause(G,p){if(!G.alive||G.paused===p)return;G.paused=p;if(p)G.pAt=performance.now();else if(G.pAt){G.qEnd+=performance.now()-G.pAt;G.pAt=0}const old=G.ar.querySelector(".qa-pause");if(old)old.remove();
+ if(p){G.ar.insertAdjacentHTML("beforeend",'<div class="qa-pause">⏸ اللعبة متوقفة<button class="qa-go" id="qaR">▶ تابع اللعب</button></div>');G.ar.querySelector("#qaR").onclick=()=>pause(G,false);G.cfg.stop&&G.cfg.stop()}
+ G.last=performance.now()}
+function tick(G){if(!G.alive)return;if(!document.body.contains(G.host)){stop();return}
+ if(document.hidden&&!G.paused)pause(G,true);
+ if(G.paused||G.busy||!G.L.time||!G.q)return;
+ const left=G.qEnd-performance.now(),f=G.host.querySelector("#qaF");if(f)f.style.transform=`scaleX(${Math.max(0,left/(G.qT))})`;
+ if(left<5000&&left>0){const s=Math.ceil(left/1000);if(s!==G.lastS){G.lastS=s;fx("tick")}}
+ if(left<=0)timeUp(G)}
+function nextQ(G){if(!G.alive)return;const{cfg,L}=G;G.T.forEach(t=>t.el.remove());G.T=[];G.busy=false;G.tries=0;G.lastS=0;
+ let q;for(let k=0;k<6;k++){q=cfg.next();if(q&&q.o&&q.o.length>=2)break}G.q=q;
+ const qq=G.host.querySelector("#qaQ");qq.innerHTML=`<span>${q.q}</span>${q.say?'<button class="qa-say" id="qaSay" aria-label="استمع للسؤال">🔊</button>':""}`;
+ if(q.say){qq.querySelector("#qaSay").onclick=()=>q.say();if(!cfg.auto||cfg.auto())q.say()}
+ G.ar.style.height="";fitH(G);const W=G.ar.clientWidth,H0=G.ar.clientHeight,ord=shuffle(q.o.map((_,i)=>i));
+ ord.forEach((oi,k)=>{const el=document.createElement("button");el.className="qa-t";el.innerHTML=`<span dir="auto">${q.o[oi]}</span>`;el.style.setProperty("--tc",COLORS[(k+G.li*2)%COLORS.length]);el.setAttribute("aria-label","الخيار "+(k+1));
+  G.ar.appendChild(el);const t={el,oi,k,w:el.offsetWidth,h:el.offsetHeight,ph:rnd(0,6.28),dead:false};el.onclick=()=>shoot(G,t);G.T.push(t)});
+ layout(G,W,H0);
+ G.qT=(L.time||0)*1000*(cfg.timeK||1)+(q.extra||0)*1000;G.qEnd=performance.now()+G.qT;const f=G.host.querySelector("#qaF");if(f)f.style.transform="scaleX(1)"}
+/* ارتفاع الساحة حسب الشاشة (لا تختفي تحت الشريط السفلي) */
+function fitH(G){const top=G.ar.getBoundingClientRect().top,nav=document.querySelector(".bnav"),nh=nav&&getComputedStyle(nav).display!=="none"&&getComputedStyle(nav).position==="fixed"?nav.offsetHeight:0;
+ const av=innerHeight-Math.max(0,top)-nh-10;G.ar.style.setProperty("--qah",Math.round(Math.max(320,Math.min(480,av)))+"px")}
+/* توزيع الأهداف: أعمدة للأشكال القصيرة في مستويات الصعود والسقوط، وصفوف لغيرها */
+function layout(G,W,H){const T=G.T,n=T.length,L=G.L,top=L.boss?64:10,bot=H-78;
+ const maxW=Math.max(...T.map(t=>t.w)),colW=W/n;
+ G.cols=(L.mv==="rise"||L.mv==="fall")&&maxW<=colW-6;
+ if(!G.cols){const need=T.reduce((s,t)=>s+t.h+12,0)+top+86;if(need>H){G.ar.style.height=need+"px";H=need}}
+ const bot2=H-78,band=(bot2-top)/n,order=shuffle(T.map((_,i)=>i));
+ T.forEach((t,i)=>{const sp=L.sp*rnd(.8,1.2)*(W<500?.8:1);
+  if(G.cols){t.x0=colW*(i+.5);t.x=t.x0;t.y=L.mv==="rise"?bot2-rnd(0,band*1.5)-i*35:top+rnd(0,40)+i*30;t.vy=(L.mv==="rise"?-1:1)*sp*.7}
+  else{t.lane=order[i];t.y0=t.yt=top+band*(t.lane+.5);t.y=t.y0;t.x=rnd(t.w/2+4,Math.max(t.w/2+5,W-t.w/2-4));t.vx=(Math.random()<.5?-1:1)*sp;t.wrap=L.mv==="swim"&&t.w<W*.5}
+  if(t.w>W*.62)t.vx=(t.vx||0)*.5});
+ G.top=top;G.bot=bot2;G.band=band}
+function loop(G,now){if(!G.alive)return;if(!document.body.contains(G.host)){stop();return}
+ G.raf=requestAnimationFrame(t=>loop(G,t));let dt=Math.min(.05,(now-G.last)/1000);G.last=now;if(G.paused)return;
+ const W=G.ar.clientWidth,H=G.ar.clientHeight,L=G.L,tt=now/1000;
+ if(L.swap&&!G.cols&&!G.busy){G.swapT+=dt;if(G.swapT>L.swap){G.swapT=0;const a=G.T.filter(t=>!t.dead);if(a.length>1){const[x,y]=shuffle(a);[x.lane,y.lane]=[y.lane,x.lane];x.yt=G.top+G.band*(x.lane+.5);y.yt=G.top+G.band*(y.lane+.5)}}}
+ for(const t of G.T){if(t.dead||t.frozen)continue;
+  if(G.cols){t.y+=t.vy*dt;const hh=t.h/2;if(t.vy<0&&t.y<-hh)t.y=G.bot+hh;if(t.vy>0&&t.y>G.bot+hh)t.y=G.top-hh;t.x=t.x0+Math.sin(tt*1.6+t.ph)*L.wob}
+  else{if(L.mv==="zig"&&Math.random()<dt*.8)t.vx=Math.sign(-t.vx||1)*L.sp*rnd(.7,1.3)*(W<500?.8:1)*(t.w>W*.62?.5:1);
+   t.x+=t.vx*dt;const hw=t.w/2;
+   if(t.wrap){if(t.vx>0&&t.x-hw>W)t.x=-hw;if(t.vx<0&&t.x+hw<0)t.x=W+hw}
+   else{if(t.x-hw<4){t.x=hw+4;t.vx=Math.abs(t.vx)}if(t.x+hw>W-4){t.x=W-hw-4;t.vx=-Math.abs(t.vx)}}
+   t.y0+=(t.yt-t.y0)*Math.min(1,dt*3);const room=Math.max(0,(G.band-t.h)/2-2);t.y=t.y0+Math.sin(tt*2+t.ph)*Math.min(L.wob,room);
+   if(L.th==="fish")t.el.classList.toggle("fl",t.vx<0)}
+  const tf=`translate(${(t.x-t.w/2).toFixed(1)}px,${(t.y-t.h/2).toFixed(1)}px)`;t.el.style.transform=tf;t.el.style.setProperty("--tf",tf)}}
+/* إطلاق القذيفة */
+function shoot(G,t){if(!G.alive||G.paused||G.busy||t.dead||t.frozen||G.flying)return;
+ const W=G.ar.clientWidth,H=G.ar.clientHeight,mx=W/2,my=H-62,dx=t.x-mx,dy=t.y-my,ang=Math.atan2(dx,-dy);
+ G.gun.style.transform=`rotate(${ang}rad)`;fx("shoot");t.frozen=true;G.flying=true;
+ const b=document.createElement("div");b.className="qa-bul";G.ar.appendChild(b);const dist=Math.hypot(dx,dy),d=Math.max(160,dist/1.4);
+ const anim=b.animate([{transform:`translate(${mx}px,${my}px)`},{transform:`translate(${t.x}px,${t.y}px)`}],{duration:d,easing:"ease-in"});
+ anim.onfinish=()=>{b.remove();G.flying=false;if(G.alive)hit(G,t)}}
+function burst(G,x,y,n,cols){if(matchMedia("(prefers-reduced-motion: reduce)").matches)n=Math.min(n,4);
+ for(let i=0;i<n;i++){const p=document.createElement("div");p.className="qa-pt";p.style.background=cols[i%cols.length];G.ar.appendChild(p);const a=rnd(0,6.28),r=rnd(30,90);
+  p.animate([{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r}px) scale(.2)`,opacity:0}],{duration:rnd(450,800),easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>p.remove()}}
+function floatTxt(G,x,y,txt,col){const s=document.createElement("div");s.className="qa-sc";s.textContent=txt;if(col)s.style.color=col;G.ar.appendChild(s);
+ s.animate([{transform:`translate(${x}px,${y}px) translate(-50%,-50%) scale(.6)`,opacity:1},{transform:`translate(${x}px,${y-60}px) translate(-50%,-50%) scale(1.2)`,opacity:0}],{duration:1000}).onfinish=()=>s.remove()}
+function setHearts(G){const h=G.host.querySelector("#qaH");if(h)h.querySelectorAll("i").forEach((e,i)=>e.classList.toggle("lost",i>=G.hearts))}
+function hit(G,t){const{cfg,q,L}=G,ok=t.oi===q.a;
+ if(ok){t.dead=true;t.el.classList.add("hit");fx("boom");setTimeout(()=>fx("ok"),120);burst(G,t.x,t.y,18,["#ffe066","#ff8c00","#fff","#1f9d55","#5ec4ff"]);
+  const first=G.tries===0;G.combo=first?G.combo+1:0;
+  const left=L.time?Math.max(0,Math.ceil((G.qEnd-performance.now())/1000)):0,pts=(first?10*(G.li+1):5)+(G.combo>=2?G.combo*5:0)+left;
+  G.score+=pts;floatTxt(G,t.x,t.y,"+"+NUM(G,pts),"#ffe066");G.host.querySelector("#qaS").textContent=NUM(G,G.score);
+  const c=G.host.querySelector("#qaC");if(G.combo>=2){c.hidden=false;c.textContent="🔥 "+NUM(G,G.combo)}else c.hidden=true;
+  if(G.combo>=3)setTimeout(()=>fx("combo"),300);
+  if(first)cfg.result&&cfg.result(q,true);
+  G.hits++;const dots=G.host.querySelectorAll("#qaD i");if(dots[G.hits-1])dots[G.hits-1].classList.add("on");
+  if(L.boss){const B=G.host.querySelector("#qaB"),hp=G.host.querySelector("#qaHP");G.bossHp--;if(hp)hp.style.width=(G.bossHp/L.need*100)+"%";if(B){B.classList.remove("ow");void B.offsetWidth;B.classList.add("ow")}
+   const bx=G.ar.clientWidth-52,by=34,l=document.createElement("div");l.className="qa-bul";G.ar.appendChild(l);l.animate([{transform:`translate(${t.x}px,${t.y}px)`},{transform:`translate(${bx}px,${by}px)`}],{duration:260}).onfinish=()=>{l.remove();burst(G,bx,by,12,["#ff3b3b","#ffe066","#fff"]);fx("boom")}}
+  G.busy=true;G.T.forEach(o=>{if(o!==t){o.dead=true;o.el.classList.add("out")}});
+  const p=cfg.cheer&&cfg.cheer(G.combo>=3&&G.combo%2===1?"combo":"ok",q);
+  waitCheer(p,first?900:700).then(()=>{if(!G.alive)return;if(G.hits>=L.need)return levelDone(G);nextQ(G)})}
+ else{t.dead=true;t.el.classList.add("bad");fx("bad");burst(G,t.x,t.y,8,["#888","#555","#d64545"]);G.combo=0;const c=G.host.querySelector("#qaC");if(c)c.hidden=true;
+  if(G.tries===0)cfg.result&&cfg.result(q,false);G.tries++;loseHeart(G);
+  if(!G.alive||G.hearts<=0)return;
+  cfg.cheer&&cfg.cheer("no",q);
+  const rest=G.T.filter(o=>!o.dead);if(rest.length<=1)reveal(G)}}
+function waitCheer(p,min){const t0=Date.now();return Promise.race([Promise.resolve(p).catch(()=>{}),new Promise(r=>setTimeout(r,3500))]).then(()=>new Promise(r=>setTimeout(r,Math.max(0,min-(Date.now()-t0)))))}
+function loseHeart(G){G.hearts--;setHearts(G);fx("heart");const f=document.createElement("div");f.className="qa-flash";G.ar.appendChild(f);setTimeout(()=>f.remove(),500);
+ if(G.L.boss){const B=G.host.querySelector("#qaB");if(B){fx("roar")}}
+ if(G.hearts<=0){G.busy=true;setTimeout(()=>gameOver(G),900)}}
+function timeUp(G){if(G.busy)return;fx("bad");if(G.tries===0)G.cfg.result&&G.cfg.result(G.q,false);G.combo=0;G.tries++;loseHeart(G);if(G.hearts>0)reveal(G,"⏱ انتهى الوقت!")}
+/* إظهار الإجابة الصحيحة والشرح ثم المتابعة */
+function reveal(G,head){const{q,cfg}=G;G.busy=true;const c=G.T.find(t=>t.oi===q.a);if(c){c.frozen=true;c.el.classList.add("glow")}
+ G.T.forEach(t=>{if(t!==c&&!t.dead){t.dead=true;t.el.classList.add("out")}});
+ G.ar.insertAdjacentHTML("beforeend",`<div class="qa-ban" id="qaBan">${head?`<div>${head}</div>`:""}<div>الإجابة الصحيحة: <span class="ans" dir="auto">${q.o[q.a]}</span></div>${q.why?`<div style="font-weight:600">💡 ${q.why}</div>`:""}<div class="row">${q.whySay?'<button class="qa-say" id="qaWs" style="background:#0e5a8a;color:#fff">🔊 استمع للشرح</button>':""}<button class="qa-go" id="qaN">متابعة ▶</button></div></div>`);
+ const ws=G.ar.querySelector("#qaWs");if(ws)ws.onclick=()=>q.whySay();
+ G.ar.querySelector("#qaN").onclick=()=>{cfg.stop&&cfg.stop();const b=G.ar.querySelector("#qaBan");b&&b.remove();nextQ(G)};
+ G.ar.querySelector("#qaN").focus({preventScroll:true})}
+function endScreen(G,html,btns){stop();G.alive=false;cfgStop(G);G.host.innerHTML=`<div class="qa">${html}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${btns.map(([id,t,c])=>`<button class="${c||"qa-go"}" id="${id}">${t}</button>`).join("")}</div></div>`}
+const cfgStop=G=>{};
+function levelDone(G){const{st,cfg,li,L}=G,stars=G.hearts;st.s[li]=Math.max(st.s[li]||0,stars);if(li+2>st.u)st.u=Math.min(5,li+2);st.hi=Math.max(st.hi||0,G.score);sv(cfg.id,st);
+ cfg.onStars&&cfg.onStars(stars);fx("level");const last=li===4;
+ endScreen(G,`<div class="qa-big">${last?"🏆":L.ic}</div><h3 style="margin:0;font-size:24px">${last?"هزمت التنين! أنت بطل "+(cfg.hero||"الوحدة"):"أحسنت! أنهيت المستوى "+NUM(G,li+1)}</h3>
+  <div class="qa-stars">${[0,1,2].map(i=>`<i class="${i<stars?"":"off"}" style="animation-delay:${.2+i*.25}s">⭐</i>`).join("")}</div><p style="margin:0;font-weight:800">النقاط: ${NUM(G,G.score)} · القلوب الباقية: ${NUM(G,G.hearts)}</p>`,
+  [...(last?[]:[["qaNx","▶ المستوى التالي"]]),["qaAg","🔁 أعد المستوى","ghost"],["qaMp","🗺️ المستويات","ghost"]]);
+ cfg.cheer&&cfg.cheer(stars===3?"top":"mid");
+ confettiOn(G);
+ const h=G.host;if(!last)h.querySelector("#qaNx").onclick=()=>{G.keepScore=G.score;play(G,li+1)};h.querySelector("#qaAg").onclick=()=>play(G,li);h.querySelector("#qaMp").onclick=()=>mapView(G)}
+function confettiOn(G){const h=G.host.querySelector(".qa");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.style.position="relative";
+ for(let i=0;i<40;i++){const p=document.createElement("i");p.style.cssText=`position:absolute;left:${rnd(5,95)}%;top:0;width:8px;height:12px;background:${COLORS[i%8]};pointer-events:none;border-radius:2px`;h.appendChild(p);
+  p.animate([{transform:"translateY(-20px) rotate(0)",opacity:1},{transform:`translateY(${rnd(200,380)}px) rotate(${rnd(200,720)}deg)`,opacity:0}],{duration:rnd(1200,2200),delay:rnd(0,400)}).onfinish=()=>p.remove()}}
+function gameOver(G){const{st,cfg,li}=G;st.hi=Math.max(st.hi||0,G.score);sv(cfg.id,st);fx("over");
+ endScreen(G,`<div class="qa-big">💔</div><h3 style="margin:0;font-size:24px">انتهت القلوب!</h3><p style="margin:0;font-weight:800">وصلت إلى ${NUM(G,G.hits)} من ${NUM(G,G.L.need)} في المستوى ${NUM(G,li+1)} · النقاط: ${NUM(G,G.score)}</p><p class="qa-help">لا بأس، كل محاولة تجعلك أقوى. جرّب مرة أخرى!</p>`,
+  [["qaAg","🔁 حاول مرة أخرى"],["qaMp","🗺️ المستويات","ghost"]]);
+ cfg.cheer&&cfg.cheer("low");
+ G.host.querySelector("#qaAg").onclick=()=>play(G,li);G.host.querySelector("#qaMp").onclick=()=>mapView(G)}
+document.addEventListener("keydown",e=>{const G=CUR;if(!G||!G.alive||!document.body.contains(G.host))return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key===" "||e.key==="p"){e.preventDefault();pause(G,!G.paused);return}
+ const d="١٢٣٤٥٦".indexOf(e.key)>-1?"١٢٣٤٥٦".indexOf(e.key)+1:+e.key;if(d>=1&&d<=6){const t=G.T.filter(x=>!x.dead).sort((a,b)=>a.y-b.y||a.x-b.x)[d-1];if(t){e.preventDefault();shoot(G,t)}}});
+window.GAME={open,stop,LEVELS:LV,cur:()=>CUR};
+})();
+</script>
+</head>
+<body>
+<header><div class="bar">
+<h1>إنجليزي الصف الخامس <small>الترم الأول 2026/2027 · اسمع، شاهد، العب، واكتب</small></h1>
+<div class="stat" id="stats"></div>
+<button id="vbtn" style="background:rgba(255,255,255,.16);color:#fff">🎙️ الأصوات والمؤثرات</button>
+
+</div></header>
+<main id="app"><p>جارٍ التحميل…</p></main>
+<footer><span id="sync">التقدم محفوظ على هذا الجهاز</span><span>المحتوى مبني على كتاب الوزارة المصري الجديد للصف الخامس، الترم الأول، المقرر في 2026/2027 (نفس وحدات طبعة 2025/2026). بعض جمل التدريب والفوازير من إعدادنا.</span><button class="ghost" id="aboutB">ℹ️ حول التطبيق</button><button class="ghost" id="reset">مسح التقدم</button></footer>
+<nav class="bnav" aria-label="التنقل"><button data-go="home" id="bnh"><span>🏠</span>الرئيسية</button><button data-go="review" id="bnr"><span>⭐</span>مراجعة اليوم</button><button id="bnset"><span>⚙️</span>الإعدادات</button></nav>
+<div id="toast" role="status"></div>
+<dialog id="vdlg" aria-label="اختيار الصوت" style="max-width:520px;width:94vw;max-height:92vh;overflow:auto"><h3 style="margin:0 0 6px;outline:none" tabindex="-1" autofocus>الأصوات والمؤثرات</h3><div class="vrow" style="flex-wrap:wrap;gap:8px;margin-bottom:10px"><b style="flex-basis:100%">اسم الطالب (يظهر ويُنطق في عبارات التشجيع)</b><input id="nmA" aria-label="اسم الطالب بالعربي" placeholder="الاسم بالعربي" style="flex:1 1 130px;min-width:0;font-size:16px;min-height:44px"><input id="nmE" class="en" aria-label="Name in English" placeholder="Name in English" style="flex:1 1 130px;min-width:0;font-size:16px;min-height:44px"><button class="go" id="nmSave">حفظ</button></div><div id="tog" style="display:grid;gap:8px;margin-bottom:10px"></div><p style="margin:0 0 8px;color:var(--soft);font-size:15px">✓ كل الأصوات الإنجليزية والعربية مسجّلة داخل التطبيق، ولا تحتاج أي صوت مثبّت على الهاتف.</p><div class="row" style="justify-content:start;margin-bottom:10px"><button class="go" id="atest">🔊 جرّب الصوت</button></div><p style="margin:0 0 10px;color:var(--soft);font-size:15px">لا تسمع شيئًا؟ ارفع صوت الوسائط من أزرار الهاتف، وأوقف الوضع الصامت أو سمّاعة البلوتوث.</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><b>سرعة الإنجليزي:</b><span id="spd" class="row" style="justify-content:start"></span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><b>سرعة العربي:</b><span id="spda" class="row" style="justify-content:start"></span></div><div class="row" style="margin-top:12px"><button class="ghost" id="aboutB2">ℹ️ حول التطبيق</button><button class="go" id="vclose">تم</button></div></dialog>
+<dialog id="dlg"><p>هل تريد مسح كل التقدم والنجوم؟ لا يمكن التراجع.</p><div class="row"><button class="again" id="yes">نعم، امسح</button><button class="ghost" id="no">إلغاء</button></div></dialog>
+
+<script src="audio/index-w1.js"></script>
+<script>
+{
+/* ===== المحتوى: كلمة|معنى|صورة|مثال ===== لا تغيّر الكلمة الإنجليزية لعنصر موجود: هي مفتاح حفظ التقدم */
+const UNITS=[
+{n:1,en:"Food, Nature, and Culture",ar:"الطعام والطبيعة والثقافة",pic:"🌴",c:"#1f8a70",
+w:`Nile|نهر النيل|🏞️|The Nile is a long river.
+crocodile|تمساح|🐊|The crocodile lives in the Nile.
+hunt|يصطاد|🏹|Crocodiles hunt fish.
+water weeds|حشائش الماء|🌿|Fish eat water weeds.
+insects|حشرات|🐞|Lizards eat insects.
+desert|صحراء|🏜️|It is hot in the desert.
+snake|ثعبان|🐍|Snakes never eat plants.
+lizard|سحلية|🦎|Lizards are sometimes dangerous.
+trunk|جذع الشجرة|🪵|The tree has a big trunk.
+crown|تاج الشجرة / تاج|👑|The boy made a crown from leaves.
+branch|غصن|🌳|The boy swung from the branch.
+shade|ظل|⛱️|We sit in the shade of the tree.
+care for|يعتني بـ|🤲|We should care for trees.
+selfish|أناني|😤|Don't be selfish. Share with others.
+recipe|وصفة طعام|📝|This is my recipe for koshari.
+flyer|نشرة إعلانية|📄|I made a flyer for my restaurant.
+always|دائمًا|100%|I always eat breakfast.
+usually|عادةً|90%|I usually walk to school.
+often|غالبًا|70%|I often play football.
+sometimes|أحيانًا|50%|I sometimes eat fish.
+rarely|نادرًا|10%|I rarely drink soda.
+never|أبدًا (لا … أبدًا)|0%|Snakes never eat plants.`,
+s:`Snakes never eat plants.|الثعابين لا تأكل النباتات أبدًا.
+Lizards are sometimes dangerous.|السحالي خطيرة أحيانًا.
+Crocodiles live in the Nile.|تعيش التماسيح في نهر النيل.
+Crocodiles hunt fish and birds.|تصطاد التماسيح الأسماك والطيور.
+The tree gives the boy shade.|الشجرة تعطي الولد ظلًا.
+I always eat breakfast with my family.|أتناول الفطور دائمًا مع عائلتي.
+First, wash the tomatoes.|أولًا، اغسل الطماطم.
+Koshari is my favorite Egyptian food.|الكشري هو طعامي المصري المفضل.
+We should care for trees.|يجب أن نعتني بالأشجار.`,
+g:["ظروف التكرار (Adverbs of frequency)",["always دائمًا · usually عادةً · often غالبًا · sometimes أحيانًا · rarely نادرًا · never أبدًا","تأتي قبل الفعل العادي: Snakes never eat plants.","وتأتي بعد فعل الكينونة am/is/are: Lizards are sometimes dangerous.","كلمات الترتيب في الوصفة: First, Then, Next, Finally"]]},
+{n:2,en:"My Healthy Body",ar:"جسمي السليم",pic:"💪",c:"#d6503a",
+w:`fit|لائق بدنيًا|🏃|Sports keep us fit.
+mental health|الصحة النفسية|🧠|Sports are good for mental health.
+stressed|متوتر|😰|I feel stressed before exams.
+lungs|الرئتان|🫁|We breathe with our lungs.
+muscles|العضلات|💪|Exercise makes our muscles strong.
+organ|عضو (في الجسم)|🫀|The heart is an organ.
+heart|القلب|❤️|The heart pumps blood.
+blood|الدم|🩸|Blood carries oxygen.
+vessels|الأوعية الدموية|🔴|Blood moves in vessels.
+fist|قبضة اليد|✊|Your heart is the size of your fist.
+oxygen|الأكسجين|🌬️|We need oxygen to live.
+nutrients|العناصر الغذائية|🥗|Food gives us nutrients.
+vitamins|الفيتامينات|🍊|Oranges have vitamins.
+soda|مشروب غازي|🥤|Soda is bad for your teeth.
+football|كرة القدم|⚽|I play football with my friends.
+habit|عادة|🪥|Brushing my teeth is a good habit.
+banana|موزة|🍌|I eat a banana every day.
+egg|بيضة|🥚|I eat an egg for breakfast.`,
+s:`I eat a banana every day.|آكل موزة كل يوم.
+I eat an egg for breakfast.|آكل بيضة على الفطور.
+Do you have any water?|هل لديك أي ماء؟
+I have some apples.|لدي بعض التفاح.
+I don't have any milk.|ليس لدي أي حليب.
+Sports keep our bodies fit.|الرياضة تحافظ على لياقة أجسامنا.
+The heart pumps blood around the body.|يضخ القلب الدم في أنحاء الجسم.
+Your heart is about the size of your fist.|قلبك تقريبًا في حجم قبضة يدك.
+Soda is bad for your health.|المشروبات الغازية مضرة بصحتك.`,
+g:["a / an و some / any",["a قبل الكلمة التي تبدأ بصوت ساكن: a banana","an قبل الكلمة التي تبدأ بصوت متحرك: an egg, an apple","some في الجمل المثبتة: I have some apples.","any في النفي والسؤال: I don't have any milk. · Do you have any water?","الأسماء المعدودة (apple) وغير المعدودة (water, milk)"]]},
+{n:3,en:"When Nature Changes",ar:"عندما تتغير الطبيعة",pic:"⛈️",c:"#3b5bdb",
+w:`storm|عاصفة|🌬️|The storm was very strong.
+flood|فيضان|🌊|The Nile flood came every year.
+drought|جفاف|🏜️|There was no rain. It was a drought.
+wildfire|حريق غابات|🔥|The wildfire spread quickly.
+heatwave|موجة حارة|🥵|It was a heatwave last summer.
+thunderstorm|عاصفة رعدية|⛈️|There was a thunderstorm at night.
+sandstorm|عاصفة رملية|🌪️|The sandstorm closed the roads.
+Khamsin|رياح الخماسين|💨|The Khamsin wind is hot and dusty.
+safely|بأمان|🦺|Stay at home safely.
+peaceful|هادئ ومسالم|🕊️|The village was peaceful.
+leaped|قفز|🦘|The frog leaped into the pond.
+pond|بركة ماء|🪷|Two frogs lived in a pond.
+well|بئر|🪣|The frogs looked into the well.
+flies|ذباب|🪰|Frogs eat flies.
+damaged|تضرر / تلف|🏚️|The storm damaged the house.
+spread|انتشر|📢|The fire spread fast.
+planet|كوكب|🌍|We must protect our planet.
+stuck|عالق|🪤|The frog was stuck in the well.`,
+s:`In Ancient Egypt, the Nile River flooded every year.|في مصر القديمة، كان نهر النيل يفيض كل عام.
+Were there sandstorms in the past?|هل كانت هناك عواصف رملية في الماضي؟
+Yes, there were.|نعم، كانت هناك.
+It didn't rain yesterday.|لم تمطر أمس.
+The weather was not hot.|لم يكن الطقس حارًا.
+What did you do yesterday?|ماذا فعلت أمس؟
+I played football with my friends.|لعبت كرة القدم مع أصدقائي.
+The frogs leaped into the pond.|قفزت الضفادع في البركة.
+The wildfire spread quickly.|انتشر حريق الغابات بسرعة.`,
+g:["الماضي البسيط (Past simple)",["الإثبات: الفعل + ed غالبًا: The Nile flooded every year.","النفي: didn't + الفعل في المصدر: It didn't rain.","مع فعل الكينونة: was / were و was not / were not","السؤال: Did you …? · Were there …? · What did you do?"]]},
+{n:4,en:"My Community",ar:"مجتمعي",pic:"🏘️",c:"#a35bd6",
+w:`restaurant|مطعم|🍽️|We eat at a restaurant on Friday.
+coffee shop|مقهى|☕|My father meets his friends at the coffee shop.
+bakery|مخبز|🥖|We buy bread from the bakery.
+supermarket|سوبر ماركت|🛒|We buy food at the supermarket.
+club|نادي|🏊|I swim at the club.
+theme park|مدينة ملاهي|🎢|The theme park is fun.
+field|حقل|🌾|The farmer works in the field.
+cottage|كوخ / بيت ريفي صغير|🏡|My grandma lives in a cottage.
+community center|مركز مجتمعي|🏢|We learn drawing at the community center.
+barn|حظيرة|🐄|The cows sleep in the barn.
+main square|الميدان الرئيسي|⛲|There is a market in the main square.
+village|قرية|🏘️|Life in my village is quiet.
+modern|حديث / عصري|🏙️|The new capital is a modern city.
+technology|تكنولوجيا|💻|We use technology every day.
+crowding|زحام|👥|The new city has no crowding.
+bridge|جسر / كوبري|🌉|We crossed the bridge.`,
+s:`I get up at 6 a.m. every day.|أستيقظ الساعة 6 صباحًا كل يوم.
+My birthday is on June 8th.|عيد ميلادي يوم 8 يونيو.
+We go to the club on Friday.|نذهب إلى النادي يوم الجمعة.
+We have lunch at noon.|نتناول الغداء عند الظهر.
+I visit my grandparents in the summer.|أزور جدي وجدتي في الصيف.
+The bakery opens in the morning.|يفتح المخبز في الصباح.
+The cows sleep in the barn.|تنام الأبقار في الحظيرة.
+The New Administrative Capital is a modern city.|العاصمة الإدارية الجديدة مدينة حديثة.`,
+g:["حروف الجر مع الوقت in / on / at",["at مع الساعة: at 6 a.m. · at noon · at night","on مع الأيام والتواريخ: on Friday · on June 8th","in مع الشهور والسنوات والفصول وأجزاء اليوم: in May · in 2015 · in the summer · in the morning"]]},
+{n:5,en:"Our World, Our Resources",ar:"عالمنا ومواردنا",pic:"💎",c:"#c78a00",
+w:`sunlight|ضوء الشمس|☀️|Plants need sunlight.
+water|ماء|💧|Water is important for life.
+soil|التربة|🌱|The Nile soil is fertile.
+fossil fuel|الوقود الأحفوري|⛽|Oil is a fossil fuel.
+minerals|المعادن|🪨|Egypt has many minerals.
+wind|الرياح|🌬️|Wind can make electricity.
+natural resources|الموارد الطبيعية|🌎|We must save natural resources.
+cotton|القطن|☁️|Egyptian cotton is famous.
+electricity|الكهرباء|⚡|We use electricity at home.
+fertile|خصبة|🌿|The land is fertile.
+cargo|شحنة / بضائع|🚢|The ship carries cargo.
+digger|حفّارة|🚜|The little digger worked hard.
+give up|يستسلم|🏳️|Never give up!
+cheerfully|بمرح|😊|She worked cheerfully.
+path|طريق / ممر|🛤️|The digger made a path.
+thick|سميك|📚|The wall is thick.
+load|حِمل / يحمّل|📦|The truck carried a heavy load.
+copper|النحاس|🥉|Copper is used in wires.
+gold|الذهب|🥇|Gold is cheaper than diamond.
+diamond|الألماس|💎|Diamond is more valuable than gold.
+non-renewable|غير متجدد|🛢️|Oil is non-renewable.`,
+s:`Gold is cheaper than diamond.|الذهب أرخص من الألماس.
+Diamond is more valuable than gold.|الألماس أغلى قيمة من الذهب.
+This test is worse than the last one.|هذا الاختبار أسوأ من الاختبار السابق.
+The Nile soil is very fertile.|تربة النيل خصبة جدًا.
+Egypt has many natural resources.|تمتلك مصر موارد طبيعية كثيرة.
+Wind can make electricity.|تستطيع الرياح إنتاج الكهرباء.
+Fossil fuels are non-renewable.|الوقود الأحفوري غير متجدد.
+The little digger never gave up.|لم تستسلم الحفّارة الصغيرة أبدًا.`,
+g:["المقارنة (Comparative adjectives)",["الصفة القصيرة + er + than: cheap ← cheaper than","الصفة المنتهية بـ y تتحول إلى i: easy ← easier than","الصفة الطويلة: more / less + الصفة + than: more valuable than","شواذ: good ← better · bad ← worse","البادئات: dis (dislike) · mis (misunderstand) · bi (bicycle)"]]},
+{n:6,en:"The Talking Earth",ar:"قصة: الأرض المتكلمة",pic:"🦉",c:"#2b8a9e",
+w:`canoe|قارب كانو|🛶|Billie paddled her canoe.
+swamp|مستنقع|🐸|The canoe went into the swamp.
+alligator|تمساح أمريكي|🐊|An alligator swam near the canoe.
+owl|بومة|🦉|The owl lives in the tree.
+hoot|نعيق البومة|🌙|I heard the owl hoot at night.
+shell|صدفة / درع السلحفاة|🐚|The turtle hid in its shell.
+splash|يرش / رشة ماء|💦|The fish made a splash.
+native|أصلي (من سكان البلد الأصليين)|🪶|Billie is a native girl.
+tribe|قبيلة|⛺|Billie lived with her tribe.
+elders|كبار القبيلة|👴|The elders are wise.
+shelter|مأوى|🏕️|She built a shelter.
+survive|ينجو / يبقى حيًا|🔦|She learned to survive in the wild.
+attack|يهاجم|⚔️|The animal did not attack her.
+struggle|يكافح|🧗|She had to struggle in the storm.
+wisdom|حكمة|📜|The elders have wisdom.
+disappointed|محبط / خائب الأمل|😞|She was disappointed.
+the wild|البرية|🌲|Animals live in the wild.
+pack|يحزم|🎒|Pack your bag for the trip.`,
+s:`Billie Wind lived with her tribe.|عاشت بيلي ويند مع قبيلتها.
+The elders said that the Earth could talk.|قال كبار القبيلة إن الأرض تستطيع أن تتكلم.
+Billie went into the swamp in her canoe.|ذهبت بيلي إلى المستنقع بقاربها.
+The owl hooted at night.|نعقت البومة في الليل.
+The turtles hid in their shells.|اختبأت السلاحف في أصدافها.
+She built a shelter to survive.|بنت مأوى لكي تنجو.
+The alligator did not attack her.|لم يهاجمها التمساح.
+The Earth talked through the sounds of the wind.|تكلمت الأرض من خلال أصوات الرياح.`,
+g:["قصة The Talking Earth",["بيلي ويند فتاة من السكان الأصليين لا تصدق أن الأرض تتكلم.","تذهب وحدها بقاربها إلى مستنقعات الإيفرجليدز وتتعلم كيف تنجو في البرية.","تكتشف أن الأرض «تتكلم» بأصوات الرياح والحيوانات.","القصة مكتوبة بالماضي البسيط: lived, went, built, hid"]]}
+];
+/* ===== إضافات 2026/2027: كلمات وجمل من كتاب الوزارة + فوازير «من أنا؟» (هدف|لغز|ترجمة) =====
+   الهدف في الفوازير يجب أن يطابق كلمة إنجليزية موجودة في نفس الوحدة */
+const EXTRA={
+1:{w:`fish|سمكة|🐟|Crocodiles hunt fish.
+birds|طيور|🐦|Birds live near the Nile.
+camel|جمل|🐪|Camels live in the desert, too.
+rat|فأر|🐀|Snakes eat rats.
+plants|نباتات|🪴|Snakes never eat plants.
+rock|صخرة|🪨|The lizard rests on a rock.
+rice|أرز|🍚|Koshari has rice and lentils.
+lentils|عدس|🫘|I like lentil soup.
+pasta|مكرونة|🍝|Boil the pasta in water.
+chickpeas|حمص|🥙|Put chickpeas on the koshari.
+onions|بصل|🧅|Fry the onions until they are brown.
+garlic|ثوم|🧄|Add some garlic to the sauce.
+vinegar|خل|🍶|Mix the garlic with vinegar.
+spices|توابل|🧂|Add some spices.
+oil|زيت|🫒|Fry the onions in oil.
+tomato sauce|صلصة طماطم|🍅|Pour the tomato sauce on top.
+pot|حلة / قِدر|🍲|Cook the rice in a pot.
+bowl|سلطانية / طبق عميق|🥣|Put the koshari in a bowl.
+ingredients|مكونات|🧺|These are the ingredients.
+boil|يغلي|♨️|Boil the water first.
+fry|يقلي|🍳|Fry the onions.
+cut|يقطع|🔪|Cut the tomatoes.
+mix|يخلط|🥄|Mix the rice and lentils.
+pour|يصب|🫗|Pour the sauce.
+delicious|لذيذ|😋|Koshari is delicious.
+spicy|حار (الطعم)|🌶️|The sauce is spicy.
+apple|تفاحة|🍎|The tree gave Tom apples.
+climb|يتسلق|🧗|Tom climbed the tree.
+swim|يسبح|🏊|Crocodiles swim fast.
+hide|يختبئ|🙈|Lizards hide under rocks.
+protect|يحمي|🛡️|We must protect the river.
+scary|مخيف|👻|Crocodiles look scary.`,
+s:`Camels live in the desert, too.|الجمال تعيش في الصحراء أيضًا.
+We must protect the river.|يجب أن نحمي النهر.
+Crocodiles are the kings of the Nile.|التماسيح ملوك النيل.
+Tom never thought about the tree's feelings.|لم يفكر توم أبدًا في مشاعر الشجرة.
+Fry the onions until they are brown.|اقلِ البصل حتى يصبح بنيًا.`,
+r:`crocodile|I am long and green. I live in the Nile. I have big teeth. Who am I?|أنا طويل وأخضر، أعيش في النيل، ولي أسنان كبيرة. من أنا؟
+camel|I live in the desert. I can walk for many days without water. Who am I?|أعيش في الصحراء، وأستطيع المشي أيامًا كثيرة بدون ماء. من أنا؟
+snake|I have no legs. I never eat plants. Who am I?|ليس لي أرجل، ولا آكل النباتات أبدًا. من أنا؟
+shade|The tree makes me on a hot day. You sit in me to feel cool. What am I?|الشجرة تصنعني في اليوم الحار، وتجلس فيّ لتشعر بالبرودة. ما أنا؟
+recipe|I tell you how to cook a dish, step by step. What am I?|أخبرك كيف تطبخ طبقًا خطوة بخطوة. ما أنا؟
+onions|You cry when you cut me. What am I?|تبكي عندما تقطعني. ما أنا؟`},
+2:{w:`bones|العظام|🦴|Milk makes your bones strong.
+sleep|ينام / النوم|😴|Children need ten hours of sleep.
+exercise|التمرين الرياضي|🏋️|Exercise makes you strong.
+swimming|السباحة|🏊|Swimming is my favorite sport.
+weight|الوزن|⚖️|Exercise helps you lose weight.
+fruit|فاكهة|🍇|I eat fruit every day.
+vegetables|خضروات|🥦|Vegetables give us vitamins.
+carrots|جزر|🥕|Carrots are good for your eyes.
+chips|شيبسي / بطاطس مقلية|🍟|Chips are not healthy.
+burgers|برجر|🍔|I rarely eat burgers.
+sweets|حلويات|🍬|Too many sweets are bad for your teeth.
+watermelon|بطيخ|🍉|I eat watermelon in summer.
+milk|حليب|🥛|I drink milk every morning.
+cheese|جبن|🧀|I have some cheese.
+orange juice|عصير برتقال|🧃|Do you have any orange juice?
+teeth|الأسنان|🦷|Brush your teeth twice a day.
+soap|صابون|🧼|Wash your hands with soap.
+doctor|طبيب|👨‍⚕️|The doctor helps sick people.
+nurse|ممرضة|👩‍⚕️|The nurse works in the hospital.
+hospital|مستشفى|🏥|My uncle works in a hospital.
+medicine|دواء|💊|Take your medicine.
+patient|مريض|🤒|The patient is in the hospital.
+paramedic|مسعف|🚑|The paramedic came quickly.
+stethoscope|سماعة الطبيب|🩺|The doctor uses a stethoscope.
+breathe|يتنفس|😮‍💨|We breathe with our lungs.
+healthy|صحي|🍏|Fruit is healthy food.
+tired|متعب|🥱|I feel tired after football.
+heroes|أبطال|🦸|Doctors are our heroes.`,
+s:`Sports help us stay healthy.|الرياضة تساعدنا على البقاء بصحة جيدة.
+Exercise makes your bones stronger.|التمرين يجعل عظامك أقوى.
+I drink water instead of soda.|أشرب الماء بدلًا من المشروبات الغازية.
+I eat more fruits and vegetables.|آكل فواكه وخضروات أكثر.
+Healthcare workers are our everyday heroes.|العاملون في الرعاية الصحية هم أبطالنا كل يوم.`,
+r:`heart|I am an organ. I pump blood all day and all night. Who am I?|أنا عضو في الجسم، أضخ الدم طوال الليل والنهار. من أنا؟
+lungs|There are two of us. We help you breathe. What are we?|نحن اثنتان، ونساعدك على التنفس. ما نحن؟
+soda|I am sweet and full of bubbles, but I am bad for your teeth. What am I?|أنا حلو ومليء بالفقاعات، لكني مضر لأسنانك. ما أنا؟
+doctor|I work in a hospital. I help sick people. Who am I?|أعمل في المستشفى وأساعد المرضى. من أنا؟
+bones|I am hard and white. I hold up your body. What am I?|أنا صلب وأبيض، وأحمل جسمك. ما أنا؟
+teeth|You brush us two times a day. What are we?|تنظفنا بالفرشاة مرتين في اليوم. ما نحن؟`},
+3:{w:`lightning|البرق|⚡|Lightning lit up the sky.
+weather|الطقس|🌤️|The weather is nice today.
+rain|المطر|🌧️|There was no rain last summer.
+sun|الشمس|☀️|The sun was very hot.
+crops|المحاصيل|🌽|The drought damaged the crops.
+farmers|المزارعون|👨‍🌾|The farmers needed water.
+mountains|الجبال|⛰️|It snowed on the mountains.
+forest|الغابة|🌲|The wildfire burned the forest.
+streets|الشوارع|🛣️|Water covered the streets.
+cars|السيارات|🚗|Many cars got stuck.
+frog|ضفدع|🐸|The frog lived in a pond.
+canal|قناة / ترعة|🚣|The farmers built a canal.
+mud bricks|الطوب اللبن|🧱|They built houses with mud bricks.
+hat|قبعة|👒|Wear a hat in a heatwave.
+cool drinks|مشروبات باردة|🧊|Have cool drinks in a heatwave.
+dust|الغبار|🌫️|The sandstorm brought dust.
+summer|الصيف|🏖️|One summer, the weather became very hot.
+afraid|خائف|😨|The frogs were afraid.
+worried|قلق|😟|The farmers were worried.
+deep|عميق|🕳️|The well was very deep.
+search|يبحث|🔎|The frogs searched for water.
+catch|يمسك / يصطاد|🫴|Frogs catch flies.
+burn|يحترق / يحرق|🕯️|Fire can burn trees.
+build|يبني|🏗️|They built strong houses.
+dry|جاف|🍂|The pond was dry.`,
+s:`One summer, the weather became extremely hot.|في أحد فصول الصيف، أصبح الطقس حارًا جدًا.
+The water covered the streets.|غطّت المياه الشوارع.
+Many cars got stuck.|علقت سيارات كثيرة.
+Droughts happened when there was not enough rain.|حدث الجفاف عندما لم يكن هناك مطر كافٍ.
+The Ancient Egyptians found smart ways to survive.|وجد المصريون القدماء طرقًا ذكية للبقاء.`,
+r:`drought|I come when there is no rain for a long time. What am I?|آتي عندما لا تمطر لوقت طويل. ما أنا؟
+flood|I come when there is too much water. I cover the streets. What am I?|آتي عندما يكثر الماء جدًا، وأغطي الشوارع. ما أنا؟
+sandstorm|I am a strong wind full of sand. What am I?|أنا ريح قوية مليئة بالرمل. ما أنا؟
+frog|I am green. I live in a pond. I eat flies. Who am I?|أنا أخضر، أعيش في بركة، وآكل الذباب. من أنا؟
+lightning|I am a bright light in the sky in a thunderstorm. What am I?|أنا ضوء ساطع في السماء أثناء العاصفة الرعدية. ما أنا؟
+well|I am a deep hole with water at the bottom. What am I?|أنا حفرة عميقة في قاعها ماء. ما أنا؟`},
+4:{w:`neighborhood|الحي|🏠|My neighborhood is quiet.
+city|مدينة|🌆|Cairo is a big city.
+park|حديقة عامة|🌳|We play in the park.
+groceries|مشتريات البقالة|🛍️|We buy groceries every week.
+cake|كعكة / كيك|🎂|The bakery sells cakes.
+rides|ألعاب الملاهي|🎠|The theme park has fun rides.
+video games|ألعاب الفيديو|🎮|I play video games at the club.
+market|سوق|🏪|My mother goes to the market.
+farmer|مزارع|🧑‍🌾|The farmer works in the field.
+sheep|خروف|🐑|The sheep are in the barn.
+chicken|دجاجة|🐔|The chicken lays eggs.
+waiter|نادل (جرسون)|🤵|The waiter brings our food.
+hill|تل|🏔️|The village has quiet hills.
+tower|برج|🗼|The Iconic Tower is very tall.
+floor|طابق|🏬|The tower has 80 floors.
+airport|مطار|✈️|The new capital has an airport.
+office|مكتب|🗄️|My father works in an office.
+road|طريق|🛣️|The roads are wide.
+capital|عاصمة|🏛️|Cairo is the capital of Egypt.
+morning|الصباح|🌅|I go to school in the morning.
+night|الليل|🌙|I sleep at night.
+weekend|عطلة نهاية الأسبوع|📅|We visit our grandma on the weekend.
+winter|الشتاء|⛄|It is cold in winter.
+multiply|يضرب (في الرياضيات)|✖️|Multiply 5 by 3.
+total|المجموع|🧮|What is the total?
+busy|مزدحم / مشغول|🚦|The main square is busy.
+quiet|هادئ|🤫|My village is quiet.`,
+s:`I live in a small village.|أعيش في قرية صغيرة.
+The main square is the busiest place.|الميدان الرئيسي هو أكثر الأماكن ازدحامًا.
+Farmers work in the fields every morning.|يعمل المزارعون في الحقول كل صباح.
+I like going to the club with my friends.|أحب الذهاب إلى النادي مع أصدقائي.
+The Iconic Tower has 80 floors.|البرج الأيقوني به 80 طابقًا.`,
+r:`bakery|You buy bread and cakes from me. What am I?|تشتري مني الخبز والكعك. ما أنا؟
+barn|Cows and sheep sleep in me on a farm. What am I?|تنام فيّ الأبقار والخراف في المزرعة. ما أنا؟
+theme park|I have fun rides and games. What am I?|عندي ألعاب ممتعة ومراجيح. ما أنا؟
+supermarket|You buy food and groceries from me. What am I?|تشتري مني الطعام والبقالة. ما أنا؟
+bridge|I help cars and people cross the river. What am I?|أساعد السيارات والناس على عبور النهر. ما أنا؟
+airport|Planes take off and land here. What am I?|تقلع الطائرات وتهبط هنا. ما أنا؟`},
+5:{w:`iron|الحديد|🔩|We make bridges from iron.
+metal|فلز / معدن|⚙️|Gold is a metal.
+coin|عملة معدنية|🪙|This coin is made of copper.
+ring|خاتم|💍|She has a gold ring.
+wire|سلك|🔌|Copper is used in wires.
+pipe|ماسورة|🚰|Water moves in pipes.
+tool|أداة|🔧|A hammer is a tool.
+miner|عامل منجم|⛏️|The miner works under the ground.
+jewelry|مجوهرات|📿|People make jewelry from gold.
+natural gas|الغاز الطبيعي|🔥|Egypt has natural gas.
+wheat|القمح|🍞|We make bread from wheat.
+ocean|المحيط|🌏|The ship crossed the ocean.
+shore|الشاطئ|🏖️|The ship was near the shore.
+mud|الطين|🟤|The ship got stuck in the mud.
+machine|آلة|🤖|The digger is a machine.
+heavy|ثقيل|🏋️|The load was very heavy.
+proud|فخور|😌|The little digger was proud.
+pull|يسحب|🪢|The digger pulled the ship.
+float|يطفو|🛟|The ship floated again.
+crystal|بلورة|🔮|Diamond is a crystal.
+precious|ثمين|👑|Gold is a precious metal.
+strong|قوي|💪|Copper is a strong metal.
+fan|مروحة|🪭|The fan uses electricity.
+charger|شاحن|🔋|My tablet needs a charger.
+tablet|جهاز لوحي (تابلت)|📱|I study on my tablet.
+cheaper|أرخص|🏷️|Gold is cheaper than diamond.
+more valuable|أغلى قيمة|💰|Diamond is more valuable than gold.`,
+s:`The Nile is the most important water resource in Egypt.|النيل هو أهم مصدر للمياه في مصر.
+Copper is a strong metal.|النحاس معدن قوي.
+We use copper for wires and pipes.|نستخدم النحاس في الأسلاك والمواسير.
+Minerals take millions of years to form.|تحتاج المعادن إلى ملايين السنين لتتكوّن.
+Size doesn't matter.|الحجم لا يهم.`,
+r:`sunlight|I come from the sun. Plants need me to grow. What am I?|آتي من الشمس، والنباتات تحتاجني لتنمو. ما أنا؟
+gold|I am a yellow, shiny metal. People make rings from me. What am I?|أنا فلز أصفر لامع، يصنع الناس مني الخواتم. ما أنا؟
+cotton|I am soft and white. Egypt is famous for me. What am I?|أنا ناعم وأبيض، ومصر مشهورة بي. ما أنا؟
+digger|I am a machine. I dig holes in the ground. What am I?|أنا آلة أحفر الحفر في الأرض. ما أنا؟
+copper|I am a metal. We use me for wires and pipes. What am I?|أنا فلز نستخدمه في الأسلاك والمواسير. ما أنا؟
+wind|You can't see me, but you can feel me. I can make electricity. What am I?|لا تراني لكن تشعر بي، وأستطيع إنتاج الكهرباء. ما أنا؟`},
+6:{w:`Earth|الأرض (كوكبنا)|🌍|The Earth can talk.
+turtles|سلاحف|🐢|The turtles hid in their shells.
+birds|طيور|🐦|The birds sang in the trees.
+fire|نار|🔥|Billie made a fire.
+fish|سمكة|🐟|Billie caught a fish.
+danger|خطر|⚠️|The turtles hid when danger was near.
+nature|الطبيعة|🍃|Everything in nature is connected.
+balance|توازن|⚖️|We must keep the balance of nature.
+sounds|أصوات|🔊|The swamp was full of sounds.
+journey|رحلة|🧭|Billie's journey was long.
+scientist|عالِم|🔬|Billie wanted to be a scientist.
+dream|حلم / يحلم|💭|Billie had a dream.
+believe|يصدّق / يؤمن|🙏|Billie didn't believe the elders.
+listen|يستمع|👂|Listen to the sounds of nature.
+afraid|خائف|😨|Billie felt afraid.
+muddy|موحل|🥾|The swamp was muddy.
+strange|غريب|❓|She heard strange sounds.
+wise|حكيم|🧓|The elders are wise.
+teach|يعلّم|👩‍🏫|The animals had something to teach.
+connected|مترابط|🔗|Everything in nature is connected.
+warn|يحذّر|📣|The animals warn us of danger.
+hippos|أفراس النهر|🦛|Hippos live in rivers.
+free|حر|🕊️|The birds are free.`,
+s:`Billie Wind was a young Native American girl.|كانت بيلي ويند فتاة صغيرة من الأمريكيين الأصليين.
+She packed her canoe.|حزمت قاربها.
+The swamp was full of strange sounds.|كان المستنقع مليئًا بأصوات غريبة.
+She felt afraid.|شعرت بالخوف.
+Everything in nature is connected.|كل شيء في الطبيعة مترابط.`,
+r:`owl|I sleep in the day. I say "hoot" at night. Who am I?|أنام في النهار، وأقول «هووت» في الليل. من أنا؟
+canoe|I am a small boat. You paddle me. What am I?|أنا قارب صغير تجدّف به. ما أنا؟
+turtles|We carry our homes on our backs. We hide in our shells. Who are we?|نحمل بيوتنا على ظهورنا ونختبئ في أصدافنا. من نحن؟
+alligator|I look like a crocodile. I live in the swamp. Who am I?|أشبه التمساح، وأعيش في المستنقع. من أنا؟
+shelter|I keep you safe from rain and wind. What am I?|أحميك من المطر والرياح. ما أنا؟
+elders|We are old and wise. We tell stories to the tribe. Who are we?|نحن كبار وحكماء، نحكي القصص للقبيلة. من نحن؟`}
+};
+/* ===== دروس الكتاب: نصوص مبسّطة مبنية على دروس كتاب الوزارة (ليست نسخًا حرفيًا) =====
+   t: سطر لكل مقطع «إنجليزي|عربي»، وسطر فارغ بين الفقرات.
+   x: تمارين «نوع|السؤال|ترجمته|خيار1;خيار2;…|رقم الصحيح من 0|شرح الحل». الأنواع: tf صح/خطأ، mc اختيار.
+   id الدرس مفتاح حفظ التقدم: لا تغيّره. */
+const LESSONS=[
+{u:1,id:"u1l1",en:"Life Along the Nile",ar:"الحياة على ضفاف النيل",t:`Ahmed and Laila are on a boat on the Nile.|أحمد وليلى على متن قارب في النيل.
+Ahmed asks, "What do the animals of the Nile eat?"|يسأل أحمد: «ماذا تأكل حيوانات النيل؟»
+Laila says, "Small fish eat water weeds."|تقول ليلى: «الأسماك الصغيرة تأكل حشائش الماء.»
+"Birds eat fish and insects, and big fish eat smaller fish."|«الطيور تأكل الأسماك والحشرات، والأسماك الكبيرة تأكل الأسماك الأصغر.»
+
+Crocodiles hunt fish, birds, and sometimes bigger animals.|التماسيح تصطاد الأسماك والطيور، وأحيانًا حيوانات أكبر.
+No animal hunts the crocodile. It is the king of the Nile!|لا يوجد حيوان يصطاد التمساح. إنه ملك النيل!
+Every animal plays an important role in the river.|كل حيوان له دور مهم في النهر.
+That's why we must protect the Nile.|لهذا يجب أن نحمي النيل.`,
+x:`tf|Small fish eat water weeds.|الأسماك الصغيرة تأكل حشائش الماء.|True;False|0|صحيح: الأسماك الصغيرة تأكل حشائش الماء.
+tf|Crocodiles are hunted by many animals.|حيوانات كثيرة تصطاد التماسيح.|True;False|1|خطأ: لا يوجد حيوان يصطاد التمساح.
+mc|Birds eat fish and ___.|الطيور تأكل الأسماك و___.|insects;rocks;bread|0|الطيور تأكل الأسماك والحشرات (insects).
+mc|We must ___ the Nile.|يجب أن ___ النيل.|protect;hunt;eat|0|يجب أن نحمي (protect) النيل.`},
+{u:1,id:"u1l2",en:"Food in the Hot Desert",ar:"الطعام في الصحراء الحارة",t:`The desert is very hot and dry.|الصحراء حارة وجافة جدًا.
+But many animals live there.|لكن حيوانات كثيرة تعيش هناك.
+Snakes often eat small animals, like rats.|الثعابين غالبًا تأكل حيوانات صغيرة مثل الفئران.
+Snakes never eat plants.|الثعابين لا تأكل النباتات أبدًا.
+
+Camels usually eat grass and desert plants.|الجمال عادةً تأكل العشب ونباتات الصحراء.
+Lizards get their energy from insects.|السحالي تحصل على طاقتها من الحشرات.
+Some animals hide under rocks during the hot day.|بعض الحيوانات تختبئ تحت الصخور أثناء النهار الحار.
+Owls come out at night to find food.|البوم يخرج في الليل ليبحث عن الطعام.`,
+x:`mc|Snakes often eat small animals, like ___.|الثعابين غالبًا تأكل حيوانات صغيرة مثل ___.|rats;grass;camels|0|مثل الفئران (rats).
+mc|Camels ___ eat grass. (90%)|الجمال ___ تأكل العشب. (90%)|usually;never;rarely|0|90% تعني usually (عادةً).
+tf|Snakes sometimes eat plants.|الثعابين أحيانًا تأكل النباتات.|True;False|1|خطأ: الثعابين لا تأكل النباتات أبدًا (never).
+mc|Owls come out at ___.|البوم يخرج في ___.|night;noon;morning|0|البوم يخرج في الليل (night).`},
+{u:1,id:"u1l3",en:"Story Time: The Giving Tree",ar:"وقت القصة: الشجرة المعطاءة",t:`Tom was a little boy. He loved a big apple tree.|كان توم ولدًا صغيرًا، وكان يحب شجرة تفاح كبيرة.
+He climbed its trunk and ate its apples.|كان يتسلق جذعها ويأكل تفاحها.
+He made a crown from its leaves and slept in its shade.|صنع تاجًا من أوراقها ونام في ظلها.
+
+Tom grew up. He took the apples, the branches, and the wood.|كبر توم. أخذ التفاح والأغصان والخشب.
+But he never thought about the tree's feelings or needs.|لكنه لم يفكر أبدًا في مشاعر الشجرة أو احتياجاتها.
+The tree became old and weak.|أصبحت الشجرة عجوزًا وضعيفة.
+
+One day, Tom came back and saw the weak tree.|في يوم من الأيام، عاد توم ورأى الشجرة الضعيفة.
+He realized that he was selfish.|أدرك أنه كان أنانيًا.
+He started to care for the tree, and they became good friends again.|بدأ يعتني بالشجرة، وأصبحا صديقين من جديد.`,
+x:`tf|The apple tree gave the boy everything.|أعطت شجرة التفاح الولدَ كل شيء.|True;False|0|صحيح: الشجرة أعطته التفاح والظل والأغصان.
+mc|The queen wore a shiny gold ___.|ارتدت الملكة ___ ذهبيًا لامعًا.|crown;shade;branch|0|التاج = crown.
+mc|Tom was ___ because he only took from the tree.|كان توم ___ لأنه كان يأخذ من الشجرة فقط.|selfish;kind;tired|0|أناني = selfish.
+mc|What is the lesson of the story?|ما الدرس المستفاد من القصة؟|We should care for those who help us.;Trees are very big.;Apples are sweet.|0|يجب أن نعتني بمن يساعدوننا.`},
+{u:1,id:"u1l4",en:"My Favorite Egyptian Food",ar:"طعامي المصري المفضل",t:`My favorite Egyptian food is koshari.|طعامي المصري المفضل هو الكشري.
+The ingredients are rice, lentils, pasta, chickpeas, onions, and tomato sauce.|المكونات هي الأرز والعدس والمكرونة والحمص والبصل وصلصة الطماطم.
+
+First, cook the rice and lentils in a pot.|أولًا، اطبخ الأرز والعدس في حلة.
+Then, boil the pasta in water.|ثم اسلق المكرونة في الماء.
+Next, fry the onions in oil until they are brown.|بعد ذلك، اقلِ البصل في الزيت حتى يصبح بنيًا.
+Finally, put everything in a bowl and pour the sauce on top.|أخيرًا، ضع كل شيء في سلطانية وصب الصلصة فوقها.
+It is delicious!|إنه لذيذ!`,
+x:`mc|___, cook the rice and lentils.|___، اطبخ الأرز والعدس.|First;Finally;Then|0|أول خطوة تبدأ بـ First (أولًا).
+mc|Fry the onions in ___.|اقلِ البصل في ___.|oil;water;milk|0|في الزيت (oil).
+tf|Koshari has rice and lentils.|الكشري فيه أرز وعدس.|True;False|0|صحيح.
+mc|The last step starts with "___".|آخر خطوة تبدأ بكلمة «___».|Finally;First;Next|0|Finally = أخيرًا.`},
+{u:2,id:"u2l1",en:"Sports for Better Health",ar:"الرياضة من أجل صحة أفضل",t:`Mazen asks his mom, "Why are sports important?"|يسأل مازن أمه: «لماذا الرياضة مهمة؟»
+Mom says, "Sports make your heart, muscles, and lungs stronger."|تقول الأم: «الرياضة تجعل قلبك وعضلاتك ورئتيك أقوى.»
+"They give you more energy."|«وتعطيك طاقة أكثر.»
+
+"Exercise helps you lose weight and makes your bones stronger."|«التمرين يساعدك على إنقاص الوزن ويجعل عظامك أقوى.»
+"Sports are good for your mental health, too. They reduce stress."|«الرياضة مفيدة لصحتك النفسية أيضًا، فهي تقلل التوتر.»
+Mazen smiles and says, "Let's go for a walk now!"|يبتسم مازن ويقول: «هيا نتمشى الآن!»`,
+x:`tf|Sports make our lungs weaker.|الرياضة تجعل رئتينا أضعف.|True;False|1|خطأ: الرياضة تجعل الرئتين أقوى.
+mc|Sports ___ stress.|الرياضة ___ التوتر.|reduce;increase;make|0|reduce = تقلل.
+mc|Exercise makes your ___ stronger.|التمرين يجعل ___ أقوى.|bones;soda;chips|0|العظام = bones.
+mc|At the end, Mazen and his mom go for a ___.|في النهاية، يذهب مازن وأمه في ___.|walk;swim;sleep|0|نزهة مشي (walk).`},
+{u:2,id:"u2l2",en:"My Habits: Then and Now",ar:"عاداتي: زمان والآن",t:`My name is Adam.|اسمي آدم.
+In the past, I slept late and watched TV all day.|في الماضي، كنت أنام متأخرًا وأشاهد التلفاز طوال اليوم.
+I ate chips and burgers, and I drank a lot of soda.|كنت آكل الشيبسي والبرجر، وأشرب الكثير من المشروبات الغازية.
+
+Now, I sleep early and exercise every morning.|الآن، أنام مبكرًا وأتمرن كل صباح.
+I play football with my friends.|ألعب كرة القدم مع أصدقائي.
+I eat more fruits and vegetables, and I drink water instead of soda.|آكل فواكه وخضروات أكثر، وأشرب الماء بدلًا من المشروبات الغازية.
+My family grills or bakes our food, and we eat dinner early.|عائلتي تشوي طعامنا أو تخبزه، ونتناول العشاء مبكرًا.`,
+x:`tf|Adam exercised a lot in the past.|كان آدم يتمرن كثيرًا في الماضي.|True;False|1|خطأ: في الماضي كان يشاهد التلفاز طوال اليوم.
+mc|Fruits and vegetables give us ___.|الفواكه والخضروات تعطينا ___.|vitamins;soda;stress|0|فيتامينات = vitamins.
+mc|I eat ___ apple every day.|آكل ___ تفاحة كل يوم.|an;a;some|0|an قبل الصوت المتحرك: an apple.
+mc|Do you have ___ milk?|هل عندك ___ حليب؟|any;a;an|0|any في السؤال.`},
+{u:2,id:"u2l3",en:"Heart and Blood",ar:"القلب والدم",t:`The heart is an important organ.|القلب عضو مهم.
+It is about the size of your fist.|حجمه تقريبًا بحجم قبضة يدك.
+It pumps blood around the body all day and all night.|يضخ الدم في أنحاء الجسم طوال الليل والنهار.
+
+Blood moves in tubes called vessels.|يتحرك الدم في أنابيب تسمى الأوعية الدموية.
+It carries oxygen and nutrients to all parts of the body.|ينقل الأكسجين والعناصر الغذائية إلى كل أجزاء الجسم.
+It also takes away waste.|ويأخذ الفضلات بعيدًا أيضًا.
+Good food, sleep, water, and exercise keep your heart healthy.|الطعام الجيد والنوم والماء والتمرين تحافظ على صحة قلبك.`,
+x:`mc|The heart is about the size of your ___.|القلب تقريبًا بحجم ___.|fist;head;foot|0|قبضة اليد = fist.
+mc|Blood carries ___ to the body.|الدم ينقل ___ إلى الجسم.|oxygen;soda;sand|0|الأكسجين = oxygen.
+tf|Blood moves in vessels.|الدم يتحرك في الأوعية الدموية.|True;False|0|صحيح.
+tf|Sleep is bad for the heart.|النوم مضر للقلب.|True;False|1|خطأ: النوم يحافظ على صحة القلب.`},
+{u:2,id:"u2l4",en:"Life Savers in Action",ar:"منقذو الحياة في العمل",t:`Healthcare workers help us every day.|العاملون في الرعاية الصحية يساعدوننا كل يوم.
+Doctors diagnose illnesses and give us medicine.|الأطباء يشخّصون الأمراض ويعطوننا الدواء.
+Nurses care for patients in the hospital.|الممرضات يعتنين بالمرضى في المستشفى.
+
+Pharmacists give us the right medicine.|الصيادلة يعطوننا الدواء المناسب.
+Paramedics help people on the spot in an emergency.|المسعفون يساعدون الناس في مكان الحادث وقت الطوارئ.
+Many of them work around the clock.|كثير منهم يعملون ليلًا ونهارًا.
+Let's thank them. They are our everyday heroes!|هيا نشكرهم، فهم أبطالنا كل يوم!`,
+x:`mc|"Work around the clock" means to work ___.|عبارة «Work around the clock» تعني العمل ___.|day and night;one hour;only on Friday|0|ليلًا ونهارًا (day and night).
+mc|___ help people on the spot in an emergency.|___ يساعدون الناس في مكان الحادث وقت الطوارئ.|Paramedics;Farmers;Waiters|0|المسعفون = Paramedics.
+tf|Pharmacists give us medicine.|الصيادلة يعطوننا الدواء.|True;False|0|صحيح.
+mc|Healthcare workers are our everyday ___.|العاملون في الرعاية الصحية هم ___ كل يوم.|heroes;patients;teachers|0|أبطالنا = heroes.`},
+{u:3,id:"u3l1",en:"Weather Wonders and Warnings",ar:"عجائب الطقس وتحذيراته",t:`Mazen tells Dina about a flood in his uncle's city.|يحكي مازن لدينا عن فيضان في مدينة عمه.
+The water covered the streets, and many cars got stuck.|غطّت المياه الشوارع وعلقت سيارات كثيرة.
+The flood damaged his uncle's home.|أتلف الفيضان بيت عمه.
+
+Dina says, "In China, there was a long drought. There was no rain for months."|تقول دينا: «في الصين حدث جفاف طويل، ولم تمطر لشهور.»
+Mazen says, "In the USA, a big wildfire spread quickly and burned many trees."|يقول مازن: «في أمريكا، انتشر حريق غابات كبير بسرعة وأحرق أشجارًا كثيرة.»
+They agree that we must stay safe and listen to weather warnings.|يتفقان على أنه يجب أن نبقى بأمان ونستمع إلى تحذيرات الطقس.`,
+x:`mc|A lot of trees burned down in a ___.|احترقت أشجار كثيرة في ___.|wildfire;drought;flood|0|حريق الغابات = wildfire.
+mc|A ___ is a long time with no rain.|___ هو وقت طويل بلا مطر.|drought;flood;storm|0|الجفاف = drought.
+tf|The flood damaged Mazen's uncle's home.|أتلف الفيضان بيت عم مازن.|True;False|0|صحيح.
+mc|A storm with lightning and thunder is a ___.|العاصفة التي فيها برق ورعد هي ___.|thunderstorm;sandstorm;heatwave|0|العاصفة الرعدية = thunderstorm.`},
+{u:3,id:"u3l2",en:"Extreme Weather in Ancient Egypt",ar:"الطقس القاسي في مصر القديمة",t:`In Ancient Egypt, the Nile River flooded every year.|في مصر القديمة، كان نهر النيل يفيض كل عام.
+The floods brought water and rich soil to the land.|كانت الفيضانات تجلب الماء والتربة الغنية إلى الأرض.
+But sometimes, big floods damaged the farms.|لكن أحيانًا كانت الفيضانات الكبيرة تتلف المزارع.
+The Egyptians built canals and basins to control the water.|بنى المصريون القنوات والأحواض للتحكم في المياه.
+
+Droughts happened when there was not enough rain.|حدث الجفاف عندما لم يكن هناك مطر كافٍ.
+The Egyptians used irrigation to bring water to their crops.|استخدم المصريون الري لإيصال الماء إلى محاصيلهم.
+Hot sandstorms, called Khamsin, brought sand and dust.|العواصف الرملية الحارة، المسماة الخماسين، كانت تجلب الرمل والغبار.
+People stayed indoors and built homes with thick mud bricks.|كان الناس يبقون في البيوت ويبنون منازلهم بطوب لبن سميك.`,
+x:`mc|The floods brought water and ___ to the land.|جلبت الفيضانات الماء و___ إلى الأرض.|rich soil;sand;fire|0|التربة الغنية = rich soil.
+mc|What did Egyptians use to bring water during droughts?|ماذا استخدم المصريون لجلب الماء وقت الجفاف؟|irrigation;cars;mud bricks|0|الري = irrigation.
+tf|The Egyptians didn't build canals.|المصريون لم يبنوا قنوات.|True;False|1|خطأ: بنوا القنوات والأحواض.
+mc|They ___ modern machines. (not have)|هم ___ آلات حديثة. (لم يملكوا)|didn't have;don't had;not have|0|النفي في الماضي: didn't + have.`},
+{u:3,id:"u3l3",en:"Story Time: The Two Frogs",ar:"وقت القصة: الضفدعان",t:`Once, there were two frogs who lived in a pond.|ذات مرة، كان هناك ضفدعان يعيشان في بركة.
+They swam all day and caught flies.|كانا يسبحان طوال اليوم ويصطادان الذباب.
+
+One summer, the weather became extremely hot.|في أحد فصول الصيف، أصبح الطقس حارًا جدًا.
+The pond dried up, so the frogs searched for a new home.|جفت البركة، فبحث الضفدعان عن بيت جديد.
+They found a deep well with cool water.|وجدا بئرًا عميقة فيها ماء بارد.
+
+The first frog wanted to leap into the well.|أراد الضفدع الأول أن يقفز في البئر.
+The second frog said, "Wait! If the well dries up, we will get stuck."|قال الضفدع الثاني: «انتظر! إذا جفت البئر سنعلق فيها.»
+So they kept searching, and they found a safe, peaceful pond.|فاستمرا في البحث، ووجدا بركة آمنة وهادئة.`,
+x:`tf|The two frogs had a lot of fun catching fish.|استمتع الضفدعان كثيرًا باصطياد الأسماك.|True;False|1|خطأ: كانا يصطادان الذباب.
+mc|The pond dried up because the weather was ___.|جفت البركة لأن الطقس كان ___.|hot;cold;rainy|0|حار = hot.
+mc|The frogs found a deep ___.|وجد الضفدعان ___ عميقة.|well;house;tree|0|بئر = well.
+mc|What is the lesson of the story?|ما الدرس المستفاد من القصة؟|Think before you act.;Frogs love flies.;Wells are deep.|0|فكّر قبل أن تتصرف.`},
+{u:4,id:"u4l1",en:"Places in Our Community",ar:"أماكن في مجتمعنا",t:`Tamer and Adel talk about their favorite places.|يتحدث تامر وعادل عن أماكنهما المفضلة.
+Adel goes to the club to play sports and meet his friends.|يذهب عادل إلى النادي ليلعب الرياضة ويقابل أصدقاءه.
+He also likes the coffee shop near his house.|ويحب أيضًا المقهى القريب من بيته.
+
+Tamer buys groceries from the supermarket.|يشتري تامر البقالة من السوبر ماركت.
+He sometimes eats dinner at a restaurant with his family.|أحيانًا يتناول العشاء في مطعم مع عائلته.
+They decide to go to the bakery together on Friday.|يقرران الذهاب معًا إلى المخبز يوم الجمعة.`,
+x:`mc|We buy bread from the ___.|نشتري الخبز من ___.|bakery;club;theme park|0|المخبز = bakery.
+mc|A place for play is the ___.|مكان للعب هو ___.|theme park;bakery;supermarket|0|مدينة الملاهي = theme park.
+tf|Adel goes to the club to play sports.|يذهب عادل إلى النادي ليلعب الرياضة.|True;False|0|صحيح.
+mc|They will go to the bakery ___ Friday.|سيذهبان إلى المخبز ___ الجمعة.|on;in;at|0|on مع أيام الأسبوع.`},
+{u:4,id:"u4l2",en:"Life in My Village",ar:"الحياة في قريتي",t:`I live in a small village with green fields, tall trees, and quiet hills.|أعيش في قرية صغيرة فيها حقول خضراء وأشجار طويلة وتلال هادئة.
+Every morning, I hear birds singing and see farmers working in the fields.|كل صباح، أسمع الطيور تغني وأرى المزارعين يعملون في الحقول.
+People live in small cottages.|يعيش الناس في بيوت ريفية صغيرة.
+
+The main square is the busiest place. It has a market.|الميدان الرئيسي هو أكثر الأماكن ازدحامًا، وفيه سوق.
+Cows and sheep sleep in the barn.|تنام الأبقار والخراف في الحظيرة.
+In the evening, children play games at the community center.|في المساء، يلعب الأطفال في المركز المجتمعي.`,
+x:`mc|What is the busiest part of the village?|ما أكثر أماكن القرية ازدحامًا؟|the main square;the barn;the field|0|الميدان الرئيسي.
+mc|Cows sleep in the ___.|تنام الأبقار في ___.|barn;bakery;club|0|الحظيرة = barn.
+mc|I get up ___ 6 a.m.|أستيقظ ___ الساعة 6 صباحًا.|at;on;in|0|at مع الساعة.
+mc|Children play ___ the evening.|يلعب الأطفال ___ المساء.|in;on;at|0|in the evening.`},
+{u:4,id:"u4l3",en:"Multiply It with Words!",ar:"اضرب بالكلمات!",t:`A farmer has 4 boxes of apples.|لدى مزارع 4 صناديق من التفاح.
+There are 32 apples in each box.|في كل صندوق 32 تفاحة.
+How many apples are there in total?|كم تفاحة يوجد في المجموع؟
+
+First, multiply the ones: 4 times 2 equals 8.|أولًا، اضرب الآحاد: 4 في 2 يساوي 8.
+Then, multiply the tens: 4 times 3 equals 12.|ثم اضرب العشرات: 4 في 3 يساوي 12.
+The answer is 128 apples.|الإجابة هي 128 تفاحة.`,
+x:`mc|22 × 3 = ___|22 × 3 = ___|66;56;25|0|22 × 3 = 66.
+mc|"In total" means ___.|«In total» تعني ___.|all together;only one;nothing|0|المجموع كله (all together).
+mc|4 times 2 equals ___.|4 في 2 يساوي ___.|eight;six;two|0|8 = eight.
+tf|There are 32 apples in each box.|في كل صندوق 32 تفاحة.|True;False|0|صحيح.`},
+{u:4,id:"u4l4",en:"The New Administrative Capital",ar:"العاصمة الإدارية الجديدة",t:`I live in the New Administrative Capital.|أعيش في العاصمة الإدارية الجديدة.
+It is about 45 kilometers east of Cairo.|تقع على بعد حوالي 45 كيلومترًا شرق القاهرة.
+It is a smart, modern city with green areas and wide roads.|إنها مدينة ذكية وحديثة فيها مساحات خضراء وطرق واسعة.
+
+Many government offices are there.|توجد بها مكاتب حكومية كثيرة.
+The Iconic Tower is the tallest building in Africa.|البرج الأيقوني هو أطول مبنى في أفريقيا.
+It is 385 meters high and has 80 floors.|ارتفاعه 385 مترًا وبه 80 طابقًا.
+The city uses technology to help people and reduce crowding.|تستخدم المدينة التكنولوجيا لمساعدة الناس وتقليل الزحام.`,
+x:`mc|Where is the New Administrative Capital?|أين تقع العاصمة الإدارية الجديدة؟|east of Cairo;in Aswan;near Alexandria|0|شرق القاهرة.
+mc|The Iconic Tower has ___ floors.|البرج الأيقوني به ___ طابقًا.|80;45;385|0|80 طابقًا.
+tf|The Iconic Tower is the tallest building in Africa.|البرج الأيقوني أطول مبنى في أفريقيا.|True;False|0|صحيح.
+mc|The city is smart and ___.|المدينة ذكية و___.|modern;old;small|0|حديثة = modern.`},
+{u:5,id:"u5l1",en:"The Gifts of Nature",ar:"هدايا الطبيعة",t:`Mr. Hani asks his class, "What are natural resources?"|يسأل الأستاذ هاني فصله: «ما هي الموارد الطبيعية؟»
+Mona says, "They are gifts from nature, like water, sunlight, and wind."|تقول منى: «هي هدايا من الطبيعة، مثل الماء وضوء الشمس والرياح.»
+Omar says, "The Nile gives us water, and its land is fertile."|يقول عمر: «النيل يعطينا الماء، وأرضه خصبة.»
+
+"We grow cotton and wheat in the fertile soil."|«نزرع القطن والقمح في التربة الخصبة.»
+"Oil and natural gas are fossil fuels. They give us energy."|«البترول والغاز الطبيعي وقود أحفوري يعطينا الطاقة.»
+"There are minerals like gold and iron in our deserts."|«توجد معادن مثل الذهب والحديد في صحارينا.»
+Mr. Hani says, "Great! We must use our resources wisely."|يقول الأستاذ هاني: «رائع! يجب أن نستخدم مواردنا بحكمة.»`,
+x:`mc|Egypt's land along the Nile is ___, so we can grow food.|أرض مصر على ضفاف النيل ___، لذلك نزرع الطعام.|fertile;dry;cold|0|خصبة = fertile.
+mc|Oil is a ___.|البترول ___.|fossil fuel;mineral;wind|0|وقود أحفوري = fossil fuel.
+tf|There is gold in Egypt's deserts.|يوجد ذهب في صحاري مصر.|True;False|0|صحيح.
+mc|Wind can make ___.|الرياح يمكنها إنتاج ___.|electricity;cotton;soil|0|الكهرباء = electricity.`},
+{u:5,id:"u5l2",en:"Metals and Minerals in Our World",ar:"الفلزات والمعادن في عالمنا",t:`Gold is soft and shiny. People use it to make jewelry.|الذهب ناعم ولامع، ويستخدمه الناس في صنع المجوهرات.
+Diamond is rarer and more valuable than gold.|الألماس أندر وأغلى قيمة من الذهب.
+Copper is strong and cheaper than gold.|النحاس قوي وأرخص من الذهب.
+We use copper for wires, pipes, and tools.|نستخدم النحاس في الأسلاك والمواسير والأدوات.
+
+Iron is very strong. We use it to make cars and ships.|الحديد قوي جدًا، ونستخدمه في صنع السيارات والسفن.
+Minerals are non-renewable.|المعادن غير متجددة.
+They take millions of years to form, so we must save them.|تحتاج ملايين السنين لتتكون، لذلك يجب أن نحافظ عليها.`,
+x:`tf|Iron is weak and breaks easily.|الحديد ضعيف وينكسر بسهولة.|True;False|1|خطأ: الحديد قوي جدًا.
+mc|Diamond is ___ than gold.|الألماس ___ من الذهب.|more valuable;cheaper;softer|0|أغلى قيمة = more valuable.
+mc|The orange tree is ___ than the apple tree. (tall)|شجرة البرتقال ___ من شجرة التفاح. (طويل)|taller;more tall;tallest|0|الصفة القصيرة + er: taller.
+mc|Minerals are ___.|المعادن ___.|non-renewable;renewable;soft|0|غير متجددة = non-renewable.`},
+{u:5,id:"u5l3",en:"Story Time: Just Watch!",ar:"وقت القصة: فقط شاهدوا!",t:`A big ship was carrying cargo across the sea.|كانت سفينة كبيرة تحمل بضائع عبر البحر.
+Near the shore, it got stuck in thick mud.|بالقرب من الشاطئ، علقت في طين سميك.
+Big machines came to pull the ship, but they failed and gave up.|جاءت آلات كبيرة لتسحب السفينة، لكنها فشلت واستسلمت.
+
+Then a little digger came and said cheerfully, "Just watch!"|ثم جاءت حفّارة صغيرة وقالت بمرح: «فقط شاهدوا!»
+Everybody laughed, but the digger worked hard.|ضحك الجميع، لكن الحفّارة عملت بجد.
+It dug a path in the mud, and the ship floated again.|حفرت ممرًا في الطين، فطفت السفينة من جديد.
+The ship said, "Thank you!" The digger said, "Size doesn't matter."|قالت السفينة: «شكرًا!» وقالت الحفّارة: «الحجم لا يهم.»`,
+x:`tf|The digger was bigger than the ship.|كانت الحفّارة أكبر من السفينة.|True;False|1|خطأ: الحفّارة كانت صغيرة.
+mc|Why did the big ship get stuck?|لماذا علقت السفينة الكبيرة؟|It got stuck in thick mud.;It had no cargo.;It was too small.|0|علقت في طين سميك.
+mc|The digger made a ___ in the mud.|صنعت الحفّارة ___ في الطين.|path;crown;cake|0|ممر = path.
+mc|What is the lesson of the story?|ما الدرس المستفاد من القصة؟|Size doesn't matter.;Big is always better.;Never help others.|0|الحجم لا يهم، المهم أن نساعد الآخرين.`},
+{u:5,id:"u5l4",en:"Writing: Who Am I?",ar:"الكتابة: من أنا؟",t:`I am yellow and shiny.|أنا أصفر ولامع.
+People find me under the ground in the Eastern Desert.|يجدني الناس تحت الأرض في الصحراء الشرقية.
+People make rings, coins, and jewelry from me.|يصنع الناس مني الخواتم والعملات والمجوهرات.
+I am treasured because I am valuable.|أنا عزيز وثمين لأن قيمتي عالية.
+Who am I? I am gold!|من أنا؟ أنا الذهب!`,
+x:`mc|Gold is ___ and shiny.|الذهب ___ ولامع.|yellow;green;black|0|أصفر = yellow.
+mc|Where do people find gold in Egypt?|أين يجد الناس الذهب في مصر؟|in the Eastern Desert;in the Nile;in the sky|0|في الصحراء الشرقية.
+tf|People make rings from gold.|يصنع الناس الخواتم من الذهب.|True;False|0|صحيح.`},
+{u:6,id:"u6l1",en:"The Talking Earth (1): Billie's Question",ar:"الأرض المتكلمة (1): سؤال بيلي",t:`Billie Wind was a young Native American girl who lived in Florida.|كانت بيلي ويند فتاة صغيرة من الأمريكيين الأصليين تعيش في فلوريدا.
+She loved science and wanted to be a scientist.|كانت تحب العلوم وتريد أن تصبح عالِمة.
+The elders of her tribe said, "The Earth can talk."|قال كبار قبيلتها: «الأرض تستطيع أن تتكلم.»
+Billie didn't believe them.|لم تصدقهم بيلي.
+
+So the elders sent her to the Everglades to listen.|فأرسلها الكبار إلى الإيفرجليدز لتستمع.
+She packed her canoe and went into the swamp.|حزمت قاربها وذهبت إلى المستنقع.`,
+x:`tf|Billie believed the elders at first.|صدّقت بيلي الكبار في البداية.|True;False|1|خطأ: لم تصدقهم في البداية.
+mc|Billie wanted to be a ___.|أرادت بيلي أن تصبح ___.|scientist;doctor;farmer|0|عالِمة = scientist.
+mc|She went into the swamp in her ___.|ذهبت إلى المستنقع في ___.|canoe;car;plane|0|قاربها = canoe.`},
+{u:6,id:"u6l2",en:"The Talking Earth (2): Alone in the Swamp",ar:"الأرض المتكلمة (2): وحيدة في المستنقع",t:`The swamp was full of strange sounds, and she felt afraid.|كان المستنقع مليئًا بأصوات غريبة، وشعرت بالخوف.
+Alligators swam near her canoe, and owls hooted at night.|كانت التماسيح تسبح قرب قاربها، والبوم ينعق في الليل.
+A storm came, and she had to struggle to survive.|جاءت عاصفة، واضطرت أن تكافح لتنجو.
+
+She built a shelter and made a fire.|بنت مأوى وأشعلت نارًا.
+She caught fish for food.|اصطادت السمك لتأكل.
+She watched the turtles. They hid in their shells when danger was near.|راقبت السلاحف؛ كانت تختبئ في أصدافها عندما يقترب الخطر.`,
+x:`mc|The turtles hid in their ___.|اختبأت السلاحف في ___.|shells;canoes;trees|0|أصدافها = shells.
+tf|The swamp was quiet.|كان المستنقع هادئًا.|True;False|1|خطأ: كان مليئًا بأصوات غريبة.
+mc|She built a ___.|بنت ___.|shelter;tower;bakery|0|مأوى = shelter.`},
+{u:6,id:"u6l3",en:"The Talking Earth (3): The Earth Talks",ar:"الأرض المتكلمة (3): الأرض تتكلم",t:`Billie listened carefully to the wind, the water, and the animals.|استمعت بيلي جيدًا إلى الرياح والماء والحيوانات.
+The animals warned her of danger.|حذّرتها الحيوانات من الخطر.
+She realized that the Earth did talk, not with words, but with sounds.|أدركت أن الأرض تتكلم فعلًا، ليس بالكلمات بل بالأصوات.
+
+Everything in nature is connected.|كل شيء في الطبيعة مترابط.
+If people don't take care of nature, the balance will be broken.|إذا لم يعتنِ الناس بالطبيعة، سيختل التوازن.
+Billie went home, full of wisdom.|عادت بيلي إلى بيتها مليئة بالحكمة.`,
+x:`mc|The Earth talked with ___.|تكلمت الأرض بـ ___.|sounds;letters;phones|0|بالأصوات = sounds.
+tf|Everything in nature is connected.|كل شيء في الطبيعة مترابط.|True;False|0|صحيح.
+mc|If we don't take care of nature, the ___ will be broken.|إذا لم نعتنِ بالطبيعة، سيختل ___.|balance;canoe;shelter|0|التوازن = balance.`}
+];
+/* ===== تدريب الامتحان: أسئلة من إعدادنا (ليست من امتحانات سابقة)، بصيغة تمارين الدروس نفسها، والنتيجة تحت ex:exam:<الوحدة> ===== */
+const parseEx=x=>x.trim().split("\n").map(l=>{const[k,q,qa,o,a,e]=l.split("|");return{k,q,qa,o:o.split(";"),a:+a,e}});
+const MODELS=[];
+const EXAM={
+1:`mc|Fish ___ eat water weeds. They like them every day.|الأسماك ___ تأكل حشائش الماء. إنها تحبها كل يوم.|always;never;rarely|0|always = دائمًا، لأنها تأكلها كل يوم.
+mc|Lizards are ___ dangerous. (50%)|السحالي ___ خطيرة. (50%)|sometimes;always;never|0|50% تعني sometimes (أحيانًا).
+mc|I ___ drink soda. I drink it once a year.|أنا ___ أشرب المياه الغازية. أشربها مرة في السنة.|rarely;usually;always|0|rarely = نادرًا.
+mc|She usually ___ to school.|هي عادةً ___ إلى المدرسة.|walks;walk;walking|0|مع She نضيف s للفعل: walks.
+mc|We sit in the ___ of the tree on a hot day.|نجلس في ___ الشجرة في اليوم الحار.|shade;trunk;recipe|0|الظل = shade.
+mc|A ___ tells you how to cook food.|___ تخبرك كيف تطبخ الطعام.|recipe;flyer;crown|0|وصفة الطعام = recipe.
+mc|Snakes ___ plants.|الثعابين ___ النباتات.|never eat;eat never;never eats|0|كلمة never تأتي قبل الفعل، والفعل بدون s مع الجمع.
+mc|Lizards eat ___.|السحالي تأكل ___.|insects;stones;trees|0|الحشرات = insects.
+tf|A crocodile lives in the Nile.|يعيش التمساح في نهر النيل.|True;False|0|صحيح: التماسيح تعيش في النيل.
+tf|A selfish boy shares his food with others.|الولد الأناني يشارك طعامه مع الآخرين.|True;False|1|خطأ: الأناني selfish لا يشارك الآخرين.
+mc|Which sentence is correct?|أي جملة صحيحة؟|They are always happy.;They always are happy.;Always they happy are.|0|تأتي always بعد فعل الكينونة are.
+mc|First, wash the tomatoes. ___, cut them.|أولًا، اغسل الطماطم. ___، قطّعها.|Then;Never;Often|0|Then = ثم، وتأتي بعد First.`,
+2:`mc|I eat ___ egg for breakfast.|آكل ___ بيضة على الفطور.|an;a;any|0|an قبل الصوت المتحرك: an egg.
+mc|She has ___ banana in her bag.|معها ___ موزة في حقيبتها.|a;an;any|0|a قبل الصوت الساكن: a banana.
+mc|I don't have ___ milk.|ليس عندي ___ حليب.|any;some;a|0|any تأتي في النفي.
+mc|We have ___ apples in the kitchen.|عندنا ___ تفاح في المطبخ.|some;any;an|0|some تأتي في الجملة المثبتة.
+mc|The ___ pumps blood around the body.|___ يضخ الدم في أنحاء الجسم.|heart;hand;hair|0|القلب = heart.
+mc|We breathe with our ___.|نحن نتنفس عن طريق ___.|lungs;bones;muscles|0|الرئتان = lungs.
+mc|Water is ___ noun. We can't count it.|كلمة Water اسم ___. لا يمكننا عدّه.|an uncountable;a countable;a plural|0|الماء اسم غير معدود = uncountable.
+mc|Adam drinks water ___ soda.|يشرب آدم الماء ___ المياه الغازية.|instead of;because;next to|0|instead of = بدلًا من.
+tf|Exercise makes our muscles stronger.|التمرين يجعل عضلاتنا أقوى.|True;False|0|صحيح: التمرين يقوّي العضلات.
+tf|Soda is good for your health.|المياه الغازية مفيدة لصحتك.|True;False|1|خطأ: المياه الغازية مضرة بالصحة.
+mc|___ work in the hospital and care for patients.|___ يعملون في المستشفى ويعتنون بالمرضى.|Nurses;Farmers;Pilots|0|الممرضات = Nurses.
+mc|Which question is correct?|أي سؤال صحيح؟|Do you have any apples?;Do you has any apples?;Does you have an apples?|0|مع you نستخدم Do، وفي السؤال نستخدم any.`,
+3:`mc|It ___ yesterday, so we stayed at home.|___ أمس، فبقينا في البيت.|rained;rains;raining|0|yesterday تدل على الماضي: rained.
+mc|We ___ go to school last Friday.|نحن ___ نذهب إلى المدرسة يوم الجمعة الماضي.|didn't;don't;aren't|0|النفي في الماضي: didn't + المصدر.
+mc|What did you ___ yesterday?|ماذا ___ أمس؟|do;did;does|0|بعد did يأتي الفعل في المصدر: do.
+mc|The weather ___ hot last summer.|___ الطقس حارًا الصيف الماضي.|was;were;is|0|was مع المفرد في الماضي.
+mc|There ___ two frogs in the pond.|___ ضفدعان في البركة.|were;was;is|0|were مع الجمع في الماضي.
+mc|A ___ is a storm with a lot of sand.|___ هي عاصفة فيها رمال كثيرة.|sandstorm;flood;heatwave|0|العاصفة الرملية = sandstorm.
+mc|A ___ happens when water covers the land.|يحدث ___ عندما تغطي المياه الأرض.|flood;drought;wildfire|0|الفيضان = flood.
+mc|The frog ___ into the water.|الضفدع ___ في الماء.|leaped;leap;leaping|0|leaped = قفز، في الماضي.
+tf|A drought is a time with a lot of rain.|الجفاف هو وقت فيه مطر كثير.|True;False|1|خطأ: الجفاف وقت بلا مطر.
+tf|The Khamsin is a hot, sandy wind.|الخماسين رياح حارة محملة بالرمال.|True;False|0|صحيح: رياح الخماسين حارة ورملية.
+mc|___ there sandstorms in the past?|___ هناك عواصف رملية في الماضي؟|Were;Was;Did|0|Were مع الجمع: sandstorms.
+mc|Which sentence is in the past?|أي جملة في الماضي؟|The Nile flooded every year.;The Nile is long.;I live near the Nile.|0|flooded فعل ماضٍ ينتهي بـ ed.`,
+4:`mc|My birthday is ___ May.|عيد ميلادي ___ مايو.|in;on;at|0|in مع الشهور.
+mc|We visit our grandma ___ Friday.|نزور جدتنا ___ الجمعة.|on;in;at|0|on مع أيام الأسبوع.
+mc|The film starts ___ 7 o'clock.|يبدأ الفيلم ___ الساعة 7.|at;in;on|0|at مع الساعة.
+mc|We have lunch ___ noon.|نتناول الغداء ___ الظهر.|at;on;in|0|نقول at noon.
+mc|The party is ___ June 8th.|الحفلة ___ 8 يونيو.|on;in;at|0|on مع التاريخ الكامل.
+mc|It is hot ___ the summer.|الجو حار ___ الصيف.|in;at;on|0|in مع الفصول.
+mc|You can eat dinner at a ___.|يمكنك أن تتناول العشاء في ___.|restaurant;barn;bridge|0|المطعم = restaurant.
+mc|Farmers grow food in the ___.|يزرع المزارعون الطعام في ___.|field;club;theme park|0|الحقل = field.
+mc|A ___ is a small house in the village.|___ هو بيت صغير في القرية.|cottage;tower;supermarket|0|البيت الريفي الصغير = cottage.
+tf|We cross the river on a bridge.|نعبر النهر على جسر.|True;False|0|صحيح: bridge = جسر.
+tf|The New Administrative Capital is an old city.|العاصمة الإدارية الجديدة مدينة قديمة.|True;False|1|خطأ: إنها مدينة حديثة (modern).
+mc|There are 5 boxes with 20 oranges in each box. How many oranges are there in total?|يوجد 5 صناديق، في كل صندوق 20 برتقالة. كم برتقالة في المجموع؟|100;25;15|0|5 × 20 = 100.`,
+5:`mc|Gold is ___ than diamond. (cheap)|الذهب ___ من الألماس. (رخيص)|cheaper;cheapest;more cheap|0|الصفة القصيرة + er: cheaper than.
+mc|This box is ___ than that one. (heavy)|هذا الصندوق ___ من ذاك. (ثقيل)|heavier;heavyer;more heavy|0|الصفة المنتهية بـ y تتحول إلى ier: heavier.
+mc|My new book is ___ than my old one. (good)|كتابي الجديد ___ من كتابي القديم. (جيد)|better;gooder;more good|0|good صفة شاذة: better.
+mc|Gold is ___ than copper. (valuable)|الذهب ___ من النحاس. (ثمين)|more valuable;valuabler;most valuable|0|الصفة الطويلة: more valuable than.
+mc|Today's weather is ___ than yesterday's. (bad)|طقس اليوم ___ من طقس أمس. (سيئ)|worse;badder;more bad|0|bad صفة شاذة: worse.
+mc|We use ___ to make wires.|نستخدم ___ في صنع الأسلاك.|copper;cotton;soil|0|النحاس = copper.
+mc|We make clothes from ___.|نصنع الملابس من ___.|cotton;iron;oil|0|القطن = cotton.
+mc|Sunlight and wind are natural ___.|ضوء الشمس والرياح ___ طبيعية.|resources;machines;buildings|0|موارد طبيعية = natural resources.
+tf|Fossil fuels are renewable.|الوقود الأحفوري متجدد.|True;False|1|خطأ: الوقود الأحفوري غير متجدد (non-renewable).
+tf|Plants grow well in fertile soil.|تنمو النباتات جيدًا في التربة الخصبة.|True;False|0|صحيح: fertile = خصبة.
+mc|The opposite of "like" is ___.|عكس كلمة like هو ___.|dislike;mislike;bilike|0|البادئة dis تعطي عكس المعنى: dislike.
+mc|The little digger never ___ up.|الحفّارة الصغيرة لم ___ أبدًا.|gave;grew;woke|0|gave up = استسلم، في الماضي.`,
+6:`mc|Billie Wind ___ in Florida with her tribe.|___ بيلي ويند في فلوريدا مع قبيلتها.|lived;lives in;living|0|القصة في الماضي: lived.
+mc|A ___ is a small, light boat.|___ هو قارب صغير وخفيف.|canoe;shell;shelter|0|قارب كانو = canoe.
+mc|A ___ is a wet place with a lot of water and plants.|___ مكان رطب فيه ماء ونباتات كثيرة.|swamp;desert;bakery|0|المستنقع = swamp.
+mc|The ___ hooted at night.|___ نعقت في الليل.|owl;turtle;fish|0|البومة = owl.
+mc|She ___ a shelter from the storm.|هي ___ مأوى من العاصفة.|built;build;building|0|built ماضي الفعل build.
+mc|The turtles ___ in their shells.|السلاحف ___ في أصدافها.|hid;hide;hiding|0|hid ماضي الفعل hide.
+mc|The old people of the tribe are the ___.|كبار السن في القبيلة هم ___.|elders;insects;farmers|0|كبار القبيلة = elders.
+mc|Billie made a fire and caught ___ for food.|أشعلت بيلي نارًا واصطادت ___ لتأكل.|fish;owls;turtles|0|السمك = fish.
+tf|The elders said that the Earth could talk.|قال كبار القبيلة إن الأرض تستطيع أن تتكلم.|True;False|0|صحيح: هكذا قال كبار القبيلة.
+tf|The alligator attacked Billie.|هاجم التمساح الأمريكي بيلي.|True;False|1|خطأ: التمساح لم يهاجمها.
+mc|At the end, Billie learned to ___ to nature.|في النهاية، تعلمت بيلي أن ___ إلى الطبيعة.|listen;shout;run|0|تستمع = listen.
+mc|"To survive" means to ___.|عبارة To survive تعني أن ___.|stay alive;get lost;fall asleep|0|survive = ينجو ويبقى حيًا.`};
+for(const L of LESSONS){L.paras=L.t.trim().split(/\n\s*\n/).map(p=>p.trim().split("\n").map(l=>{const[en,ar]=l.split("|");return{en,ar}}));
+ L.segs=L.paras.flatMap((p,pi)=>p.map((s,si)=>({...s,pi,si})));
+ L.ex=parseEx(L.x)}
+const MODX=MODELS.map(([id,t,s,x])=>{const ex=[];let ps=null;for(const l of x.split("\n")){if(l[0]==="@"){ps=l[1]==="0"?null:{k:l[1],t:l.slice(3)};continue}const q=parseEx(l)[0];if(ps){q.ps=ps;ps=null}ex.push(q)}return{id:"exam:"+id,mid:id,t,s,ex}});
+for(const u of UNITS)u.exam={id:"exam:u"+u.n,ex:parseEx(EXAM[u.n])};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+for(const u of UNITS){
+ const x=EXTRA[u.n]||{},uniq=a=>a.filter((o,i)=>a.findIndex(q=>q.id===o.id)===i);
+ u.words=uniq((u.w.trim()+"\n"+(x.w||"")).trim().split("\n").map(l=>{const[en,ar,p,ex]=l.split("|");return{id:"u"+u.n+":"+slug(en),en,ar,p,ex,u:u.n,k:"w"}}));
+ u.sents=uniq((u.s.trim()+"\n"+(x.s||"")).trim().split("\n").map(l=>{const[en,ar]=l.split("|");return{id:"u"+u.n+"s:"+slug(en),en,ar,u:u.n,k:"s"}}));
+ u.riddles=(x.r||"").trim().split("\n").filter(Boolean).map(l=>{const[t,en,ar]=l.split("|");return{en,ar,it:u.words.find(w=>w.en===t)}}).filter(r=>r.it);
+}
+const ALL=UNITS.flatMap(u=>[...u.words,...u.sents]);
+
+/* عبارات التشجيع: {n} = اسم الطالب بالإنجليزي، {a} = بالعربي. تُسجَّل صوتيًا بالاسم الافتراضي وبدون اسم (المولّد يقرأ CHEER). */
+const DEF_NAME={ar:"بطل",en:"Champ"};
+const CHEER={ok:[["Great job, {n}!","أحسنت يا {a}!"],["Super, {n}!","أنت رائع يا {a}!"],["Excellent, {n}!","ممتاز يا {a}!"],["Well done, {n}!","برافو يا {a}!"],["Amazing, {n}!","مدهش يا {a}!"],["You're a star, {n}!","أنت نجم يا {a}!"],["Keep it up, {n}!","استمر يا {a}!"],["I'm proud of you, {n}!","أنا فخور بك يا {a}!"]],
+ no:[["Try again, {n}!","حاول مرة أخرى يا {a}!"],["Don't give up, {n}!","لا تستسلم يا {a}!"],["Almost, {n}!","قرّبت يا {a}!"],["You can do it, {n}!","تقدر تعملها يا {a}!"]],
+ combo:[["Wow, {n}! You're on fire!","واو يا {a}! أنت رائع اليوم!"]],
+ top:[["Fantastic work, {n}!","عمل رائع يا {a}!"]],mid:[["Good work, {n}! Keep going.","أحسنت يا {a}! استمر."]],low:[["Keep practicing, {n}! You will get better.","استمر في التدريب يا {a}، ستتحسن!"]],
+ hi:[["Hello, {n}! Let's learn English.","أهلًا يا {a}! هيا نتعلم الإنجليزية."]]};
+const fillC=(t,lang,nm)=>lang==="en"?(nm?t.replace("{n}",nm):t.replace(", {n}","")):(nm?t.replace("{a}",nm):t.replace(" يا {a}",""));
+/* ===== أدوات ===== */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const dayStr=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)};
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const sayBtns=(t,both=true)=>`<div class="row"><button class="say" data-say="${esc(t)}">${ICON}استمع</button>${both?`<button class="say slow" data-say="${esc(t)}" data-slow="1">${ICON}ببطء</button>`:""}</div>`;
+
+/* ===== الصوت ===== */
+let tts=null;
+let ttsStarted=false;
+try{window.claude?.use?.("tts")?.then(t=>{tts=t;try{t&&t.onState(({state})=>{if(state==="speaking")ttsStarted=true})}catch(e){}}).catch(()=>{})}catch(e){}
+/* صوت المتصفح مع حماية: إن لم يبدأ الصوت خلال 2.5 ث أو حدث خطأ، نجرب صوتًا محليًا ثم الصوت الافتراضي للجهاز.
+   الأصوات الأونلاين (Google/Natural) قد تصمت دون خطأ، فتُعلَّم «معطلة» لبقية الجلسة. */
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const badV=new Set(lsGet("eng5t1.badv",[]));let okV=lsGet("eng5t1.okv","");let webGen=0;
+function webSay(text,rate,voice){
+ const s=window.speechSynthesis;if(!s){toast("الصوت غير متاح على هذا الجهاز");return}
+ const all=bVoices().filter(v=>!badV.has(v.name));
+ const isLoc=v=>v.localService!==false;
+ const first=voice&&!badV.has(voice.name)?voice:(all.find(v=>v.name===okV)||all[0]);
+ const chain=[];if(first)chain.push(first);
+ const loc=all.find(v=>isLoc(v)&&v!==first);if(loc)chain.push(loc);
+ chain.push(null);
+ const g=++webGen;let k=0;
+ const next=()=>{if(g!==webGen)return;const v=chain[k++];let busy=false;try{busy=s.speaking||s.pending;if(busy)s.cancel()}catch(e){}
+  const go=()=>{if(g!==webGen)return;
+   const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;if(v){u.voice=v;u.lang=v.lang}
+   let started=false;
+   const fail=()=>{if(g!==webGen||started)return;clearTimeout(dog);if(v){badV.add(v.name);lsSet("eng5t1.badv",[...badV])}if(k<chain.length)next();else toast("تعذّر تشغيل الصوت. تأكد من صوت الجهاز وجرّب متصفح Edge أو Chrome")};
+   const dog=setTimeout(fail,1500);
+   u.onstart=()=>{started=true;clearTimeout(dog);if(v&&!voice&&okV!==v.name){okV=v.name;lsSet("eng5t1.okv",okV)}};
+   u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;started=false;fail()};
+   try{s.resume()}catch(e){}s.speak(u)};
+  busy?setTimeout(go,30):go()};
+ next();
+}
+/* اختيار الصوت: auto | mix | c:<صوت Claude> | b:<اسم صوت المتصفح> — يُحفظ على هذا الجهاز */
+const VK="eng5t1.voice";/* الصوت المسجّل هو الوحيد المعروض منذ 2026-12-22 حتى يعمل على كل هاتف؛ اختيار قديم لصوت جهاز يُتجاهل */let VSEL="auto";
+const CV=[["buttery","صوت ناعم"],["airy","صوت خفيف"],["glassy","صوت صافٍ"],["rounded","صوت دافئ"]];
+const ACC={US:"أمريكي",GB:"بريطاني",AU:"أسترالي",IN:"هندي",CA:"كندي",IE:"أيرلندي",ZA:"جنوب أفريقي",NZ:"نيوزيلندي"};
+/* ترتيب أصوات المتصفح من الأوضح: الأصوات الطبيعية/الأونلاين أولًا، ثم الأمريكي ثم البريطاني */
+function vScore(v){const n=v.name,l=v.lang.replace("_","-");let q=0;
+ if(/natural|neural|online|premium|enhanced/i.test(n))q+=50;if(/^Google (US|UK) English/i.test(n))q+=45;
+ if(/Samantha|Alex|Ava|Allison|Aria|Jenny|Guy|Libby|Sonia|Daniel|Karen/i.test(n))q+=15;
+ if(/^en-US/i.test(l))q+=20;else if(/^en-GB/i.test(l))q+=14;else if(/^en-(AU|CA|IE|NZ)/i.test(l))q+=5;
+ if(/espeak|compact|novelty|whisper|bad news|bells|bubbles|cellos|zarvox|trinoids|jester|organ|superstar|boing|albert|hysterical|wobble|grandpa|grandma|eddy|flo|reed|rocko|sandy|shelley|fred|junior|ralph|kathy|good news/i.test(n))q-=60;
+ if(v.localService===false)q+=5;return q}
+const bVoices=()=>{try{return(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}};
+const goodB=()=>bVoices().filter(v=>vScore(v)>=35);
+function voiceList(){const L=AK.size?[["auto","الصوت المسجّل (الأوضح)","نطق مسجّل مسبقًا بأصوات عصبية واضحة للإنجليزي والعربي · فوري"],["mix","أصوات متنوعة","أصوات الجهاز أو Claude بالتناوب"]]:tts?[["auto","صوت Claude (الأوضح نطقًا)","نطق بشري سليم للإنجليزي والعربي · يبدأ بعد ثانية تقريبًا"],["mix","أصوات Claude متنوعة","يتغير الصوت مع كل نطق"]]:[["auto","تلقائي (الأوضح)","أوضح صوت طبيعي موجود على جهازك"],["mix","أصوات متنوعة","يتغير الصوت مع كل كلمة"]];
+ if(tts)for(const[k,t]of CV)L.push(["c:"+k,t,"صوت Claude"]);
+ for(const v of bVoices()){const sc=vScore(v);if(sc<0||badV.has(v.name))continue;const a=(v.lang.split(/[-_]/)[1]||"").toUpperCase();L.push(["b:"+v.name,v.name,(sc>=35?"⭐ واضح · ":"")+"لهجة "+(ACC[a]||v.lang)+(v.localService===false?" · صوت طبيعي أونلاين":" · من جهازك")])}
+ return L}
+let mixI=0;let SPD=+lsGet("eng5t1.spd",1)||1;let SPDA=+lsGet("eng5t1.spda",SPD)||1;
+const SPDS=[[0.8,"بطيئة"],[1,"عادية"],[1.15,"سريعة"],[1.3,"أسرع"]];
+/* صوت Claude هو الأساسي  ما لم يختر الطالب صوت جهاز بعينه.
+   إن لم يتوفر (النسخة المحلية مثلًا) أو رفض الطلب، نرجع لأصوات الجهاز فورًا */
+const useClaude=()=>!!tts&&!VSEL.startsWith("b:")&&claudeFails<3;
+const claudeVoice=()=>VSEL.startsWith("c:")?VSEL.slice(2):(VSEL==="mix"?CV[mixI++%CV.length][0]:undefined);
+/* حماية: إن لم يبدأ صوت Claude خلال 3.5 ث نعتبره فشل ونرجع لصوت الجهاز؛ وحد أقصى للانتظار حتى لا يتوقف القارئ أبدًا */
+async function claudeSay(text,lang,rate){const o={language:lang,rate:Math.min(1.5,Math.max(0.7,rate))};const v=claudeVoice();if(v)o.voice=v;
+ ttsStarted=false;let t1,t2;
+ const guard=new Promise(r=>{t1=setTimeout(()=>{if(!ttsStarted){try{tts&&tts.stop()}catch(e){}r(false)}},3500);t2=setTimeout(()=>r(true),5000+text.length*180)});
+ const run=tts.speak(text,o).then(()=>true,e=>{if(e&&e.code==="not_granted")tts=null;return!!(e&&(e.code==="viewer_stopped"||e.code==="busy"))});
+ const ok=await Promise.race([run,guard]);clearTimeout(t1);clearTimeout(t2);if(!ok)claudeFails++;else if(ttsStarted)claudeFails=0;return ok}
+let claudeFails=0;
+async function sayWith(id,text,slow){
+ if(useRec(false)&&id==="auto"&&(slow&&await playFile("slow~"+text,"en",SPD)||await playFile(text,"en",(slow?0.75:1)*SPD)))return;
+ if(useClaude()&&!id.startsWith("b:")){if(await claudeSay(text,"en",(slow?0.7:1)*SPD))return}
+ if(id==="mix"){let G=bVoices().filter(v=>!badV.has(v.name)&&vScore(v)>=0);const G2=G.filter(v=>vScore(v)>=35);if(G2.length>1)G=G2;const L=G.slice(0,6).map(v=>["b:"+v.name]);id=L.length?L[mixI++%L.length][0]:"auto"}
+ if(id.startsWith("b:")){const v=bVoices().find(v=>v.name===id.slice(2));if(v){webSay(text,(slow?0.7:1)*SPD,v);return}id="auto"}
+ const noWeb=!window.speechSynthesis||!bVoices().length;
+ if(tts&&(id.startsWith("c:")||(id==="auto"&&noWeb))){const o={language:"en",rate:Math.min(1.5,Math.max(0.7,(slow?0.7:1)*SPD))};if(id.startsWith("c:"))o.voice=id.slice(2);
+  try{await tts.speak(text,o);return}catch(e){if(e&&e.code==="not_granted")tts=null;if(e&&e.code==="viewer_stopped")return}}
+ webSay(text,(slow?0.7:1)*SPD);
+}
+const say=(text,slow)=>sayWith(VSEL,text,slow);
+/* ===== الصوت المسجّل مسبقًا (Google Cloud TTS) — الأولوية الأولى =====
+   الملفات في audio/<key>.mp3 وقائمتها في audio/index.js (يولّدها tools/gen_audio.mjs).
+   audioKey يجب أن تطابق الدالة في tools/gen_audio.mjs حرفيًا. إن لم يوجد ملف ننتقل للأصوات الأخرى فورًا */
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+ h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const audioKey=(lang,text)=>lang+"-"+cyrb53(lang+"|"+String(text).trim());
+const useRec=()=>AK.size>0;
+/* ===== مشغّل التسجيلات (يعمل على الهاتف بلا أصوات مثبّتة) =====
+   الهاتف (خصوصًا iOS) لا يسمح بالتشغيل إلا من داخل اللمسة نفسها. لذلك: أول لمسة «تفتح» عنصر الصوت بمقطع صامت،
+   ثم يُستخدم العنصر نفسه لكل المقاطع. وإن رفض الهاتف نجرب WebAudio. فشل الشبكة لا يُلغي المقطع، بل يُعاد تحميله. */
+const AK=new Set(window.AUDIO_KEYS||[]);const AUD=new Audio();AUD.preload="auto";let audRes=null,audNode=null,audTimer=0;
+const SILENT="data:audio/mpeg;base64,//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";let audOpen=false;
+function audCtx(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume().catch(()=>{})}catch(e){}return actx}
+function openAudio(){audCtx();if(audOpen||audRes)return;try{AUD.src=SILENT;AUD.onplaying=()=>{audOpen=true};const p=AUD.play();if(p)p.then(()=>{audOpen=true},e=>{if(e&&e.name==="AbortError")audOpen=true})}catch(e){}}
+for(const t of["touchend","pointerup","click","keydown"])document.addEventListener(t,openAudio,{capture:true,passive:true});
+function stopFile(){clearTimeout(audTimer);try{AUD.pause()}catch(e){}if(audNode){try{audNode.onended=null;audNode.stop()}catch(e){}audNode=null}if(audRes){const r=audRes;audRes=null;r(true)}}
+const AP=window.AUDIO_PACK||null,packOK=!!AP,LOCAL=location.protocol==="file:",packURL=n=>"audio/"+(window.AUDIO_PRE||"p")+n+".mp3";const PC=new Map(),BU=new Map();
+/* حزمة كاملة في الذاكرة (آخر 8 حزم فقط) */
+/* فتح الملف من الجهاز مباشرة (file://): المتصفح يمنع fetch، فتأتي الحزم من audio/L<نسخة>-<n>.js (يولّدها tools/mklocal.py، كل 4 حزم في ملف) */
+const LPK=new Map();
+function localPack(n){const g=n>>2;let p=LPK.get(g);if(!p){p=new Promise((y,x)=>{const s=document.createElement("script");s.src="audio/L"+(window.AUDIO_PRE||"p")+g+".js";s.onload=()=>{s.remove();const o=window.LP;window.LP=null;o?y(o):x(0)};s.onerror=()=>{s.remove();x(0)};document.head.append(s)});
+ LPK.set(g,p);p.catch(()=>LPK.delete(g));while(LPK.size>3)LPK.delete(LPK.keys().next().value)}
+ return p.then(o=>{const b=atob(o[n]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer})}
+function loadPack(n){let p=PC.get(n);if(p){PC.delete(n);PC.set(n,p);return p}
+ p=LOCAL?localPack(n):(async()=>{for(let i=0;;i++){try{const r=await fetch(packURL(n));if(!r.ok)throw 0;return await r.arrayBuffer()}catch(x){if(i>=2)throw x;await new Promise(r=>setTimeout(r,600*(i+1)))}}})();
+ PC.set(n,p);p.catch(()=>PC.delete(n));while(PC.size>8)PC.delete(PC.keys().next().value);return p}
+/* تحميل مسبق لتسجيلات الشاشة المفتوحة حتى يبدأ الصوت فورًا */
+async function warmKeys(keys){if(!packOK)return;const L=[...new Set(keys.filter(k=>AP[k]).map(k=>AP[k][0]))].slice(0,4);for(const n of L){try{await loadPack(n)}catch(e){return}}}
+async function clipBytes(k){const e=AP[k],n=e[0],a=e[1],b=a+e[2];
+ if(!LOCAL&&!PC.has(n)){try{const r=await fetch(packURL(n),{headers:{Range:"bytes="+a+"-"+(b-1)}});
+  if(r.status===206){const u=await r.arrayBuffer();if(u.byteLength===e[2])return u}
+  else if(r.ok){const all=await r.arrayBuffer();PC.set(n,Promise.resolve(all));return all.slice(a,b)}}catch(x){}}
+ const all=await loadPack(n);if(all.byteLength<b)throw 0;return all.slice(a,b)}
+async function clipURL(k){if(BU.has(k))return BU.get(k);if(!packOK||!AP[k])return "audio/"+k+".mp3";
+ const u=URL.createObjectURL(new Blob([await clipBytes(k)],{type:"audio/mpeg"}));BU.set(k,u);
+ if(BU.size>60){const o=BU.keys().next().value;URL.revokeObjectURL(BU.get(o));BU.delete(o)}return u}
+let audMsg=0;const audFail=m=>{if(Date.now()-audMsg>8000){audMsg=Date.now();toast(m)}};
+function playKey(k,rate){if(!AK.has(k))return Promise.resolve(false);
+ return new Promise(async res=>{stopFile();try{speechSynthesis.cancel()}catch(e){}audRes=res;rate=Math.min(2,Math.max(.5,rate||1));
+  const mine=()=>audRes===res,end=ok=>{if(mine()){clearTimeout(audTimer);audRes=null;res(ok)}};
+  let src;try{src=await clipURL(k)}catch(e){if(mine())audFail("تعذّر تحميل الصوت. "+(LOCAL?"تأكد أن مجلد audio بجانب الملف":"تأكد من الإنترنت")+" ثم اضغط زر الاستماع");return end(false)}
+  if(!mine())return;
+  const guard=()=>{const s=AP&&AP[k]?AP[k][2]/6000:60;clearTimeout(audTimer);audTimer=setTimeout(()=>{if(mine()){try{AUD.pause()}catch(e){}end(true)}},s/rate*1000+6000)};
+  AUD.onended=()=>{if(AUD.ended)end(true)};AUD.onerror=()=>{if(AUD.error)end(false)};
+  AUD.src=src;try{AUD.preservesPitch=true}catch(e){}AUD.defaultPlaybackRate=AUD.playbackRate=rate;
+  try{await AUD.play();audOpen=true;guard()}
+  catch(x){if(!mine())return;audOpen=false;
+   try{const c=audCtx();if(c.state!=="running")await Promise.race([c.resume(),new Promise(r=>setTimeout(r,500))]);if(c.state!=="running"||!packOK)throw x;
+    const buf=await new Promise(async(y,n)=>c.decodeAudioData(await clipBytes(k),y,n));if(!mine())return;
+    const s=audNode=c.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(c.destination);s.onended=()=>{audNode=null;end(true)};s.start();guard()}
+   catch(y){if(mine()){audFail("🔊 اضغط زر الاستماع لتشغيل الصوت");end(true)}}}})}
+function playFile(text,lang,rate){return playKey(audioKey(lang,text),rate)}
+const warm=list=>warmKeys(list.map(([l,t])=>audioKey(l,t)));
+const warmUnit=u=>warm([...u.words,...u.sents].flatMap(x=>[["en",x.en],...(x.ex?[["en",x.ex]]:[])]));
+function drawVoices(){
+ {const n=NM(),a=$("nmA"),e=$("nmE");if(a&&document.activeElement!==a&&document.activeElement!==e){a.value=n.ar;e.value=n.en||""}
+  $("nmSave").onclick=()=>{const ar=a.value.trim(),en=e.value.trim().replace(/[^A-Za-z' -]/g,"");if(!ar){toast("اكتب اسم الطالب");return}
+   lsSet("eng5t1.name",{ar,en});toast("أهلًا يا "+ar+"!");render();sayCheer(CHEER.hi[0],true)}}
+ $("tog").innerHTML=[["fx","المؤثرات الصوتية (تصفيق، نجاح، احتفال)",FX],["lt","نطق الحروف أثناء الكتابة",LTR],["ch","عبارات التشجيع المنطوقة باسم الطالب",CH]].map(([k,t,v])=>`<div class="vrow${v?" on":""}"><span><b>${t}</b></span><button class="${v?"know":"ghost"}" data-tog="${k}">${v?"مُفعّل ✓":"متوقف"}</button></div>`).join("");
+ $("tog").querySelectorAll("[data-tog]").forEach(b=>b.onclick=()=>{if(b.dataset.tog==="fx"){FX=!FX;lsSet("eng5t1.fx",FX);sfx("ok")}else if(b.dataset.tog==="ch"){CH=!CH;lsSet("eng5t1.ch",CH);if(CH)sayCheer(CHEER.ok[0],true)}else{LTR=!LTR;lsSet("eng5t1.lt",LTR);letterFx("a")}drawVoices()});
+ $("spd").innerHTML=SPDS.map(([r,t])=>`<button class="${r===SPD?"know":"ghost"}" data-spd="${r}">${t}</button>`).join("");
+ $("spd").querySelectorAll("[data-spd]").forEach(b=>b.onclick=()=>{SPD=+b.dataset.spd;lsSet("eng5t1.spd",SPD);drawVoices();sayWith(VSEL,"Hello! I am your English teacher.")});
+ $("spda").innerHTML=SPDS.map(([r,t])=>`<button class="${r===SPDA?"know":"ghost"}" data-spda="${r}">${t}</button>`).join("");
+ $("spda").querySelectorAll("[data-spda]").forEach(b=>b.onclick=()=>{SPDA=+b.dataset.spda;lsSet("eng5t1.spda",SPDA);drawVoices();speakP("مرحبًا، أنا صوت الترجمة العربية.",true)});
+ $("atest").onclick=()=>sayCheer(CHEER.hi[0],true)}
+let actx=null;
+/* المؤثرات الصوتية (WebAudio، بلا ملفات) — eng5t1.fx ، ونطق الحروف أثناء الكتابة — eng5t1.lt */
+let FX=lsGet("eng5t1.fx",true),LTR=lsGet("eng5t1.lt",true),CH=lsGet("eng5t1.ch",true);
+const NM=()=>{const n=lsGet("eng5t1.name",null);return n&&n.ar?n:DEF_NAME};
+const cheerTxt=(p,lang)=>fillC(p[lang==="en"?0:1],lang,NM()[lang]);
+const cheerBub=p=>cheerTxt(p,"en")+"|"+cheerTxt(p,"ar");
+let CT=0;
+/* ينطق العبارة بالاسم إن كانت مسجّلة، وإلا ينطقها مسجّلة بدون اسم (الاسم يظهر مكتوبًا). */
+function cheerSpeak(p,lang){const full=cheerTxt(p,lang);if(!useRec(lang==="ar")||AK.has(audioKey(lang,full)))return full;return fillC(p[lang==="en"?0:1],lang,"")}
+async function sayCheer(p,both){const t=++CT;if(!CH)return true;await speakP(cheerSpeak(p,"en"));if(t!==CT)return false;if(both){await speakP(cheerSpeak(p,"ar"),true);if(t!==CT)return false}return true}
+function tone(f,t0,d,type,v,f2){actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type=type||"sine";o.connect(g);g.connect(actx.destination);
+ const t=actx.currentTime+t0;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}
+const SFX={ok:()=>{tone(523,0,.12,"triangle");tone(659,.09,.12,"triangle");tone(784,.18,.28,"triangle")},
+ no:()=>{tone(220,0,.18,"sawtooth",.05);tone(160,.15,.3,"sawtooth",.05)},
+ combo:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.07,.16,"square",.05)),
+ win:()=>[[523,0],[523,.15],[523,.3],[659,.45],[784,.7],[659,.95],[784,1.1],[1047,1.3]].forEach(([f,t],i,a)=>tone(f,t,i===a.length-1?.7:.2,"triangle",.1)),
+ key:()=>tone(1700,0,.035,"square",.025),del:()=>tone(600,0,.06,"square",.03,300),
+ flip:()=>tone(300,0,.18,"sine",.06,900),found:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.06,.14,"sine",.08))};
+function sfx(k){if(!FX)return;try{SFX[k]()}catch(e){}}
+const beep=ok=>sfx(ok?"ok":"no");
+function letterFx(c){sfx("key");if(LTR&&/^[a-z]$/i.test(c||"")){if(useRec(false)){const L=c.toUpperCase();playFile(L,"en",SPD).then(ok=>{if(!ok)webSay(L,SPD,enVoice())});return}if(useClaude()){claudeSay(c.toUpperCase(),"en",SPD);return}const v=enVoice();webSay(c.toUpperCase(),SPD,v)}}
+function confetti(n){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas");c.className="conf";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d");
+ const cols=["#f6c445","#ef5b3c","#1f9d55","#3b5bdb","#a35bd6","#2b8a9e"];
+ const P=Array.from({length:n||80},()=>({x:W/2+(Math.random()-.5)*W*.4,y:H*.5,vx:(Math.random()-.5)*13,vy:-Math.random()*13-5,s:Math.random()*8+6,c:cols[Math.random()*6|0],r:Math.random()*6,vr:(Math.random()-.5)*.3}));
+ let t=0;(function f(){x.clearRect(0,0,W,H);for(const p of P){p.vy+=.38;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++t<100)requestAnimationFrame(f);else c.remove()})()}
+const OKP=["Great job!|أحسنت","Super!|رائع","Excellent!|ممتاز","Well done!|برافو","Amazing!|مدهش","You're a star!|أنت نجم"],NOP=["Try again!|حاول مرة أخرى","Don't give up!|لا تستسلم","Almost!|قرّبت","You can do it!|تقدر تعملها"];
+const bubHTML=t=>{const[a,b]=t.split("|");return`<span class="en">${esc(a)}</span> ${esc(b||"")}`};
+const pickOne=a=>a[Math.random()*a.length|0];
+
+/* ===== التقدم والحفظ ===== */
+const LS="eng5t1.v1";
+const blank=()=>({v:1,p:{},stars:0,streak:0,day:"",at:0});
+let S=blank();
+try{const r=JSON.parse(localStorage.getItem(LS)||"null");if(r&&r.v===1)S=Object.assign(blank(),r)}catch(e){}
+let ref=null,writing=false,dirty=false,timer=0;
+function save(){S.at=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(timer);timer=setTimeout(push,1500)}
+async function push(){if(!ref||writing||!dirty)return;writing=true;dirty=false;
+ try{await ref.set(JSON.parse(JSON.stringify(S)));$("sync").textContent="التقدم محفوظ على حسابك ✓"}catch(e){$("sync").textContent="تعذّر الحفظ على الحساب، التقدم محفوظ على هذا الجهاز"}
+ writing=false;if(dirty)push()}
+function merge(a,b){const o=blank();o.p={...a.p};for(const[k,v]of Object.entries(b.p||{})){const x=o.p[k];if(!x||(v.n||0)>(x.n||0))o.p[k]=v}
+ o.stars=Math.max(a.stars||0,b.stars||0);const nw=(a.at||0)>=(b.at||0)?a:b;o.streak=nw.streak||0;o.day=nw.day||"";o.at=Math.max(a.at||0,b.at||0);return o}
+(async()=>{try{
+ if(!window.claude?.use)return;
+ const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+ if(!db||!user)return;const id=await user.id();if(!id)return;
+ ref=db.doc("data/users/"+id+"/state");
+ const snap=await ref.get();
+ if(snap.exists){S=merge(S,snap.data());try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render()}
+ else if(snap.metadata&&snap.metadata.fromCache)return;
+ $("sync").textContent="التقدم محفوظ على حسابك ✓";dirty=true;push();
+}catch(e){}})();
+
+const P=id=>S.p[id]||{b:0,n:0,c:0,t:0};
+const GAP=[0,1,2,4,7,14];
+function mark(item,ok){
+ const p={...P(item.id)};p.n++;if(ok){p.c++;p.b=Math.min(5,p.b+1);S.stars++}else p.b=Math.max(0,p.b-2);p.t=Date.now();S.p[item.id]=p;
+ const today=dayStr();if(S.day!==today){const y=new Date();y.setDate(y.getDate()-1);S.streak=S.day===dayStr(y)?S.streak+1:1;S.day=today}
+ save();stats();
+}
+const due=it=>{const p=P(it.id);return p.n===0||Date.now()-p.t>=GAP[p.b]*864e5-36e5};
+const mastered=it=>P(it.id).b>=4;
+function pickW(pool,k=1,avoid){const w=pool.filter(x=>x!==avoid).map(x=>({x,r:Math.random()*(7-P(x.id).b)}));return w.sort((a,b)=>b.r-a.r).slice(0,k).map(o=>o.x)}
+
+/* ===== الواجهة ===== */
+let view={name:"home"},sess=null;
+function stats(){const m=ALL.filter(mastered).length;
+ $("stats").innerHTML=`<span class="chip">⭐ <b>${S.stars}</b> نجمة</span><span class="chip">🔥 <b>${S.streak}</b> يوم متتالي</span><span class="chip">✅ <b>${m}</b> من ${ALL.length} محفوظة</span>`}
+function render(){stats();CT++;const a=$("app");
+ if(view.name==="home")return home(a);
+ if(view.name==="unit"){const wu=UNITS.find(u=>u.n===view.u);if(wu)warmUnit(wu);return unit(a)}
+ if(view.name==="review")return runSess(a);
+ if(view.name==="rgame")return gameReview(a);
+ if(view.name==="fullexam")return examsPage(a);
+}
+function home(a){
+ const d=ALL.filter(due).filter(x=>P(x.id).n>0).length;
+ a.innerHTML=`<section class="hero"><div><p style="margin:0 0 4px;font-weight:800;font-size:20px">👋 أهلًا يا ${esc(NM().ar)}! ${NM().en?` <span class="en">Hello, ${esc(NM().en)}!</span>`:""}</p><h2>تعلّم والعب: ${ALL.filter(x=>x.k==="w").length} كلمة و${ALL.filter(x=>x.k==="s").length} جملة</h2>
+ <p class="desc">اقرأ دروس الكتاب واسمعها مع الترجمة، اسمع النطق، شاهد الصورة، حُلّ الفوازير، رتّب الحروف، وابحث عن الكلمات المخفية. التطبيق يتذكر ما حفظته ويعيد عليك ما نسيته.</p>
+ <button class="big" data-go="review">ابدأ مراجعة اليوم</button> <button class="ghost" data-go="rgame" style="border-color:#2a1d00;margin-top:6px">🎮 لعبة المراجعة</button>${d?`<p style="margin:10px 0 0">لديك ${d} كلمة وجملة تحتاج مراجعة اليوم.</p>`:""}</div>
+ <div class="heroart" aria-hidden="true">🐊🌴📚<span class="en">Hello! Let's learn English.</span></div></section>
+ <button class="lesc pastc" data-go="fullexam"><span class="pic">📋</span><span class="tt">امتحان شامل<small>20 سؤالًا تتغير كل مرة</small></span><span aria-hidden="true">←</span></button>
+ <h3 class="sec">الوحدات</h3><div class="units">${UNITS.map(u=>{const it=[...u.words,...u.sents],m=it.filter(mastered).length,pc=Math.round(m/it.length*100);
+ return `<button class="unit" style="--c:${u.c}" data-unit="${u.n}"><span class="pic">${u.pic}</span><span class="t">الوحدة ${u.n}: ${esc(u.ar)}</span><span class="en">${esc(u.en)}</span>
+ <span class="prog"><i style="width:${pc}%"></i></span><small>${u.words.length} كلمة · ${u.sents.length} جملة · حفظت ${pc}%</small></button>`}).join("")}</div>`;
+}
+const MODES=[["lessons","📖 دروس الكتاب"],["game","🎮 العب"],["learn","🃏 تعلّم الكلمات"],["listen","👂 اسمع واختر"],["spell","⌨️ اكتب الكلمة"],["meaning","🔤 اختر المعنى"],["build","🧱 رتّب الجملة"],["riddle","🧩 فوازير"],["letters","🔠 ألغاز الحروف"],["search","🔍 ابحث عن الكلمات"],["sents","📝 الجمل والقاعدة"],["exam","📋 امتحان تدريبي"]];
+function unit(a){const u=UNITS[view.u-1];
+ a.innerHTML=`<div class="top"><button class="ghost" data-go="home">→ الرئيسية</button><h2>الوحدة ${u.n}: ${esc(u.ar)} <span class="en" style="font-size:17px;color:var(--soft)">${esc(u.en)}</span></h2></div>
+ <div class="tabs" role="group" style="--tc:4">${MODES.map(([k,t])=>{const[i,...r]=t.split(" ");return`<button data-mode="${k}" aria-pressed="${view.mode===k}"><span class="ti">${i}</span><span class="tl">${r.join(" ")}</span></button>`}).join("")}</div><div class="stage" id="stage"></div>`;
+ const st=$("stage");
+ if(view.mode==="learn")return learn(st,u);
+ if(view.mode==="sents")return sentsView(st,u);
+ if(view.mode==="search")return searchGame(st,u);
+ if(view.mode==="exam")return examView(st,u.exam,"امتحان تدريبي على الوحدة "+u.n);
+ if(view.mode==="game")return gameView(st,u);
+ if(view.mode==="lessons"){const L=LESSONS.find(l=>l.id===view.les&&l.u===u.n);return L?lessonView(st,L):lessonsList(st,u)}
+ if(!sess||sess.key!==u.n+view.mode)sess=newSess(u.n+view.mode,i=>{const k=view.mode;
+  if(k==="build")return{k,it:pickW(u.sents)[0],pool:u.sents};
+  if(k==="riddle"){const r=pickW(u.riddles.map(r=>r.it))[0],rd=u.riddles.find(x=>x.it===r);return{k,it:r,pool:u.words,r:rd}}
+  if(k==="letters"){const sc=i%2===0;const pool=u.words.filter(w=>/[a-z]/i.test(w.en)&&(!sc||w.en.replace(/[^a-z]/gi,"").length<=10));return{k:sc?"scramble":"missing",it:pickW(pool)[0],pool:u.words}}
+  return{k,it:pickW(u.words)[0],pool:u.words}},view.mode==="riddle"?Math.min(10,u.riddles.length+4):10);
+ runSess(st);
+}
+/* ===== 🎮 لعبة «صيّاد الإجابات» — أسئلة الكلمات والجمل للمحرك المشترك GAME (انظر shared/game-engine.js) ===== */
+const enS=s=>`<span class="en">${esc(s)}</span>`;
+/* صورة الكلمة: الرمز p نفسه مع خلفية من ملف الصور بعد تحميله */
+const PHK=["Nile","crocodile","hunt","water weeds","insects","desert","snake","lizard","trunk","crown","branch","shade","care for","selfish","recipe","flyer","fish","birds","camel","rat","plants","rock","rice","lentils","pasta","chickpeas","onions","garlic","vinegar","spices","oil","tomato sauce","pot","bowl","ingredients","boil","fry","cut","mix","pour","delicious","spicy","apple","climb","swim","hide","protect","scary","fit","mental health","stressed","lungs","muscles","organ","heart","nutrients","vitamins","soda","football","habit","banana","egg","bones","sleep","exercise","swimming","weight","fruit","vegetables","carrots","chips","burgers","sweets","watermelon","milk","cheese","orange juice","teeth","soap","doctor","nurse","hospital","medicine","patient","paramedic","stethoscope","healthy","tired","heroes","storm","flood","drought","wildfire","heatwave","thunderstorm","sandstorm","Khamsin","safely","peaceful","leaped","pond","well","flies","damaged","stuck","lightning","weather","rain","sun","crops","farmers","mountains","forest","streets","cars","frog","canal","mud bricks","hat","cool drinks","dust","summer","afraid","worried","deep","search","catch","burn","build","dry","restaurant","coffee shop","bakery","supermarket","club","theme park","field","cottage","community center","barn","main square","village","modern","technology","crowding","bridge","neighborhood","city","park","groceries","cake","rides","video games","market","farmer","sheep","chicken","waiter","hill","tower","floor","airport","office","road","capital","morning","night","weekend","winter","total","busy","quiet","sunlight","water","soil","fossil fuel","minerals","wind","natural resources","cotton","electricity","fertile","cargo","digger","cheerfully","path","thick","load","copper","gold","diamond","non-renewable","iron","metal","coin","ring","wire","pipe","tool","miner","jewelry","natural gas","wheat","ocean","shore","mud","machine","heavy","proud","pull","float","crystal","precious","strong","fan","charger","tablet","cheaper","more valuable","canoe","swamp","alligator","owl","hoot","shell","splash","native","tribe","elders","shelter","survive","attack","struggle","wisdom","disappointed","the wild","pack","Earth","turtles","fire","danger","nature","balance","sounds","journey","scientist","dream","listen","muddy","strange","wise","teach","connected","warn","hippos","free"],PHI=new Map(PHK.map((k,i)=>[k,i])),PHS={};
+function phLoad(n){if(PHS[n])return;PHS[n]=1;const im=new Image(),u="img/p"+n+".webp";
+ im.onload=()=>{const st=document.createElement("style");st.textContent=`.ph.s${n}{width:var(--ph);height:var(--ph);background:#fff url(${u}) 0 0/400% 400%;font-size:0;border-radius:16%;vertical-align:middle;box-shadow:0 1px 5px rgba(0,0,0,.25)}`;document.head.append(st)};
+ im.onerror=()=>{setTimeout(()=>{PHS[n]=0},4000)};im.src=u}
+const phHTML=x=>{const i=PHI.get(x.en);if(i===undefined)return esc(x.p);const n=i>>4,c=i&3,r=(i>>2)&3;phLoad(n);return`<span class="ph s${n}" style="background-position:${c*100/3}% ${r*100/3}%">${esc(x.p)}</span>`};
+function gEn(u){const W=u.words,r=Math.random(),it=pickW(W)[0],oth=k=>shuffle(W.filter(x=>x!==it&&x.ar!==it.ar&&x.p!==it.p)).slice(0,k),mk=(arr,face)=>{const o=shuffle([it,...arr]);return{o:o.map(face),a:o.indexOf(it)}};
+ const why=`${enS(it.en)} = ${esc(it.ar)}`,base={src:it,why,whySay:()=>say(it.en)};
+ if(r<.22)return{...base,q:`<span class="phq">${phHTML(it)}</span> ما اسمها بالإنجليزية؟`,...mk(oth(3),x=>enS(x.en))};
+ if(r<.44)return{...base,q:"👂 استمع ثم صوّب على الصورة الصحيحة",say:()=>say(it.en),...mk(oth(3),x=>`<span class="p">${phHTML(x)}</span>${esc(x.ar)}`)};
+ if(r<.64)return{...base,q:`<span class="en" style="font-size:24px">${esc(it.en)}</span> ما معناها؟`,say:()=>say(it.en),...mk(oth(3),x=>esc(x.ar))};
+ if(r<.8)return{...base,q:`ما معنى «${esc(it.ar)}» بالإنجليزية؟`,...mk(oth(3),x=>enS(x.en))};
+ if(r<.9&&u.riddles.length){const rd=pickOne(u.riddles),t=rd.it,o=shuffle([t,...shuffle(W.filter(x=>x!==t)).slice(0,3)]);
+  return{src:t,q:`🤔 ${enS(rd.en)}`,say:()=>say(rd.en),o:o.map(x=>`<span class="p">${phHTML(x)}</span>${enS(x.en)}`),a:o.indexOf(t),why:`${enS(t.en)} = ${esc(t.ar)}<br><small>${esc(rd.ar)}</small>`,whySay:()=>say(t.en)}}
+ const s=pickW(u.sents)[0],o=shuffle([s,...shuffle(u.sents.filter(x=>x!==s)).slice(0,2)]);
+ return{src:s,q:`اختر الجملة التي معناها: «${esc(s.ar)}»`,o:o.map(x=>enS(x.en)),a:o.indexOf(s),extra:8,why:`${enS(s.en)}`,whySay:()=>say(s.en)}}
+function gameCfgEn(id,title,gen){return{id:"eng5t1.game."+id,title,mascot:"🐊",
+ next:gen,result:(g,ok)=>mark(g.src,ok),fxOn:()=>FX,stop:stopPlay,
+ cheer:(k,g)=>k==="ok"?say(g.src.en):k==="combo"?say(g.src.en).then(()=>sayCheer(CHEER.combo[0],false)):k==="no"?sayCheer(pickOne(CHEER.no),false):sayCheer(CHEER[k][0],true),
+ onStars:n=>{S.stars+=n;save();stats();toast("⭐ ربحت "+(n===1?"نجمة":n===2?"نجمتين":n+" نجوم")+"!")}}}
+function gameView(st,u){GAME.open(st,gameCfgEn("u"+u.n,"الوحدة "+u.n,()=>gEn(u)))}
+function gameReview(a){a.innerHTML=`<div class="top"><button class="ghost" data-go="home">→ الرئيسية</button><h2>🎮 لعبة المراجعة</h2></div><div class="stage" id="stage"></div>`;
+ const us=UNITS.filter(u=>u.words.some(w=>P(w.id).n>0));GAME.open($("stage"),gameCfgEn("review","مراجعة كل الوحدات",()=>gEn(pickOne(us.length?us:[UNITS[0]]))))}
+
+/* بطاقات التعلم */
+function learn(st,u){const i=view.ci%u.words.length,w=u.words[i],p=P(w.id);
+ st.innerHTML=`<div class="meter" title="البطاقة ${i+1} من ${u.words.length}"><i style="width:${(i+1)/u.words.length*100}%"></i></div>
+ <small>البطاقة ${i+1} من ${u.words.length} · اضغط على البطاقة لترى المعنى</small>
+ <button class="flip" id="card" aria-label="اقلب البطاقة"><div class="pic">${phHTML(w)}</div><div class="word en">${esc(w.en)}</div>
+ <div id="back" ${view.flip?"":"hidden"}><div class="ar">${esc(w.ar)}</div><div class="ex en">${esc(w.ex)}</div></div></button>
+ ${sayBtns(w.en)}${view.flip?`<div class="row"><button class="say slow" data-say="${esc(w.ex)}">${ICON}استمع للمثال</button></div>`:""}
+ <div class="row"><button class="again" data-learn="0">أحتاج مراجعة</button><button class="know" data-learn="1">حفظتها ✓</button></div>
+ <div class="row"><button class="ghost" data-step="-1">السابقة</button><button class="ghost" data-step="1">التالية</button></div>`;
+ $("card").onclick=()=>{sfx("flip");view.flip=!view.flip;render()};
+ if(view.autoSay){view.autoSay=false;say(w.en)}
+}
+function sentsView(st,u){
+ st.innerHTML=`<div class="gram"><h4>قاعدة الوحدة: ${esc(u.g[0])}</h4><ul>${u.g[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div class="list" style="grid-template-columns:1fr">${u.sents.map(s=>`<div><button class="say" data-say="${esc(s.en)}" aria-label="استمع">${ICON}</button><span style="flex:1"><span class="en" style="display:block;font-size:19px">${esc(s.en)}</span>${esc(s.ar)}</span><span class="lvl" style="background:${lvlC(s)}"></span></div>`).join("")}</div>
+ <h4 style="margin:6px 0 0;justify-self:start">كل كلمات الوحدة</h4>
+ <div class="list">${u.words.map(w=>`<div><span class="p">${phHTML(w)}</span><span style="flex:1"><button class="ghost en" style="padding:2px 10px;min-height:36px" data-say="${esc(w.en)}">${esc(w.en)}</button><br>${esc(w.ar)}</span><span class="lvl" title="مستوى الحفظ" style="background:${lvlC(w)}"></span></div>`).join("")}</div>
+ <small>النقطة الملونة: رمادي لم تبدأ · برتقالي تتعلم · أخضر محفوظة</small>`;
+}
+const lvlC=it=>{const p=P(it.id);return p.n===0?"var(--line)":p.b>=4?"var(--ok)":"var(--sand)"};
+
+/* جلسة أسئلة */
+function newSess(key,gen,total=10){return{key,gen,total,i:0,ok:0,q:null,ans:false,combo:0,best:0,bonus:0}}
+function runSess(st){
+ if(view.name==="review"){$("app").innerHTML=`<div class="top"><button class="ghost" data-go="home">→ الرئيسية</button><h2>مراجعة اليوم</h2></div><div class="stage" id="stage"></div>`;st=$("stage")}
+ if(sess.i>=sess.total){const r=sess.ok;if(!sess.done){sess.done=1;sess.endp=r>=8?CHEER.top[0]:r>=5?CHEER.mid[0]:CHEER.low[0];if(r>=Math.ceil(sess.total/2)){sfx("win");confetti(r>=sess.total*.8?180:90)}setTimeout(()=>sayCheer(sess.endp,true),700)}st.innerHTML=`<div class="pic pop">${r>=8?"🏆":r>=5?"🌟":"💪"}</div><div class="ar">${esc(cheerTxt(sess.endp,"ar"))}</div><p class="en" style="margin:0">${esc(cheerTxt(sess.endp,"en"))}</p><p>أجبت ${r} من ${sess.total} إجابة صحيحة وربحت ${r+(sess.bonus||0)} نجمة${sess.best>=3?` · أطول سلسلة: 🔥 ${sess.best}`:""}.</p><div class="row"><button class="go" id="again">جولة جديدة</button><button class="ghost" data-go="home">الرئيسية</button></div>`;
+  $("again").onclick=()=>{sess=newSess(sess.key,sess.gen,sess.total);render()};return}
+ if(!sess.q){sess.q=sess.gen(sess.i);sess.ans=false;sess.tries=0;sess.built=[];sess.auto=true;sess.lt=null}
+ const{k,it,pool}=sess.q;
+ st.innerHTML=`<div class="meter"><i style="width:${sess.i/sess.total*100}%"></i></div><small>السؤال ${sess.i+1} من ${sess.total}</small><div class="mascot"><span class="m" aria-hidden="true">🐊</span><span class="bub" id="bub">${bubHTML(sess.bub||cheerBub([`Let's go, {n}!`,"هيا نبدأ يا {a}!"]))}</span>${(sess.combo||0)>=3?`<span class="combo">🔥 ${sess.combo}</span>`:""}</div><div id="q" style="display:grid;gap:14px;justify-items:center;width:100%"></div><div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div>`;
+ ({listen:qListen,spell:qSpell,meaning:qMeaning,build:qBuild,riddle:qRiddle,scramble:qLetters,missing:qLetters})[k]($("q"),it,pool,sess.q);
+ if(sess.auto){sess.auto=false;if(k==="riddle")say(sess.q.r.en);else if(/listen|spell|meaning/.test(k))say(it.en)}
+}
+function answer(ok,it,msg){if(sess.ans)return;sess.ans=true;mark(it,ok);if(ok)sess.ok++;
+ sess.combo=ok?(sess.combo||0)+1:0;sess.best=Math.max(sess.best||0,sess.combo);
+ if(ok&&sess.combo>=3&&sess.combo%2===1){sfx("combo");confetti(60)}else{beep(ok);if(ok)confetti(30)}
+ if(ok&&sess.combo%5===0){S.stars++;sess.bonus=(sess.bonus||0)+1;save();stats();toast("🔥 "+sess.combo+" إجابات متتالية! +1 نجمة إضافية")}
+ const cp=ok?(sess.combo>=3&&sess.combo%2===1?CHEER.combo[0]:pickOne(CHEER.ok)):pickOne(CHEER.no);sess.bub=cheerBub(cp);const bb=$("bub");if(bb){bb.innerHTML=bubHTML(sess.bub);bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop")}
+ if(!ok){const qq=$("q");qq&&qq.classList.add("shake")}
+ const fb=$("fb");fb.className="fb pop "+(ok?"ok":"no");fb.innerHTML=ok?"إجابة صحيحة! ⭐":"ليست صحيحة. "+(msg?msg[0]+' <span class="en">'+esc(msg[1])+"</span>":"");
+ $("nx").innerHTML=`<button class="go" id="next">التالي ←</button>`;$("next").focus();
+ $("next").onclick=()=>{sess.i++;sess.q=null;render()};
+ if(ok)sayCheer(cp,true);else sayCheer(cp,false).then(go=>{if(go)say(it.en)})}
+function opts(q,it,pool,face){const ch=shuffle([it,...shuffle(pool.filter(x=>x!==it)).slice(0,3)]);
+ q.insertAdjacentHTML("beforeend",`<div class="opts">${ch.map((x,i)=>`<button data-o="${i}">${face(x)}</button>`).join("")}</div>`);
+ q.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(sess.ans)return;const x=ch[+b.dataset.o],ok=x===it;b.classList.add(ok?"right":"wrong");
+  if(!ok)q.querySelector(`[data-o="${ch.indexOf(it)}"]`).classList.add("right");answer(ok,it,["الصحيحة:",it.en])})}
+function qListen(q,it,pool){q.innerHTML=`<div class="ar">استمع ثم اختر الصورة الصحيحة</div>${sayBtns(it.en)}`;opts(q,it,pool,x=>`<span class="p">${phHTML(x)}</span><span>${esc(x.ar)}</span>`)}
+function qMeaning(q,it,pool){q.innerHTML=`<div class="word en">${esc(it.en)}</div>${sayBtns(it.en,false)}<div>ما معنى الكلمة؟</div>`;opts(q,it,pool,x=>`<span>${esc(x.ar)}</span>`)}
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.!?,]+$/,"").replace(/\s+/g," ").trim();
+function qSpell(q,it){q.innerHTML=`<div class="pic">${phHTML(it)}</div><div class="ar">${esc(it.ar)}</div>${sayBtns(it.en)}
+ <form id="f" style="display:grid;gap:10px;justify-items:center;width:100%"><input class="type" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب بالإنجليزية" aria-label="اكتب الكلمة بالإنجليزية">
+ <div class="row"><button type="button" class="ghost" id="hint">تلميح: حرف</button><button class="go">تحقق</button></div><small>عدد الحروف: ${it.en.replace(/ /g,"").length}${it.en.includes(" ")?" (كلمتان)":""}</small></form>`;
+ const inp=$("inp");setTimeout(()=>inp.focus(),50);
+ inp.addEventListener("input",e=>{if(/^delete/.test(e.inputType||""))sfx("del");else letterFx(inp.value.slice(-1))});
+ $("hint").onclick=()=>{const t=it.en;let n=0;const v=inp.value;while(n<v.length&&n<t.length&&v[n].toLowerCase()===t[n].toLowerCase())n++;inp.value=t.slice(0,n+1);sess.tries++;inp.focus()};
+ $("f").onsubmit=e=>{e.preventDefault();if(sess.ans)return;const ok=norm(inp.value)===norm(it.en);
+  if(!ok&&sess.tries<1&&inp.value.trim()){sess.tries++;$("fb").className="fb no";$("fb").textContent="حاول مرة أخرى، استمع جيدًا";beep(false);return}
+  inp.disabled=true;answer(ok,it,["الكلمة الصحيحة:",it.en])}}
+function qBuild(q,it){
+ const toks=it.en.split(" ");if(!sess.order)sess.order=shuffle(toks.map((t,i)=>i));
+ q.innerHTML=`<div class="ar">رتّب الكلمات لتكوّن الجملة</div><div>${esc(it.ar)}</div>${sayBtns(it.en)}
+ <div class="tiles ans" id="ans">${sess.built.map((i,j)=>`<button data-b="${j}">${esc(toks[i])}</button>`).join("")}</div>
+ <div class="tiles">${sess.order.filter(i=>!sess.built.includes(i)).map(i=>`<button data-t="${i}">${esc(toks[i])}</button>`).join("")}</div>
+ <div class="row"><button class="go" id="chk" ${sess.built.length<toks.length||sess.ans?"disabled":""}>تحقق</button></div>`;
+ q.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(sess.ans)return;sess.built.push(+b.dataset.t);qBuild(q,it)});
+ q.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{if(sess.ans)return;sess.built.splice(+b.dataset.b,1);qBuild(q,it)});
+ $("chk").onclick=()=>{const s=sess.built.map(i=>toks[i]).join(" ");answer(s===it.en,it,["الجملة الصحيحة:",it.en]);sess.order=null}
+}
+function qRiddle(q,it,pool,Q){const r=Q.r;
+ q.innerHTML=`<div class="pic">🤔</div><div class="ar">فزّورة: من أنا؟</div><div class="riddle en">${esc(r.en)}</div>${sayBtns(r.en)}
+ <details class="tr"><summary>اعرض الترجمة</summary>${esc(r.ar)}</details>`;
+ opts(q,it,pool,x=>`<span class="p">${phHTML(x)}</span><span class="en">${esc(x.en)}</span>`)}
+function qLetters(q,it,pool,Q){const mode=Q.k,ch=[...it.en];
+ if(!sess.lt){const idx=ch.map((c,i)=>i).filter(i=>/[a-z]/i.test(ch[i]));
+  const bl=mode==="scramble"?idx:shuffle(idx).slice(0,Math.max(1,Math.min(3,Math.round(idx.length/3)))).sort((a,b)=>a-b);
+  const pl=bl.map(i=>ch[i].toLowerCase());
+  if(mode==="missing"){const ab="abcdefghijklmnopqrstuvwxyz";while(pl.length<bl.length+3){const l=ab[Math.random()*26|0];if(!pl.includes(l))pl.push(l)}}
+  let t=shuffle(pl);for(let g=0;mode==="scramble"&&pl.length>1&&t.join("")===pl.join("")&&g<10;g++)t=shuffle(pl);
+  sess.lt={bl,t,fill:[]}}
+ const L=sess.lt;
+ const boxes=ch.map((c,i)=>{const j=L.bl.indexOf(i);if(j<0)return c===" "?'<span class="gap"></span>':`<span class="lb fixed">${esc(c.toLowerCase())}</span>`;const f=L.fill[j];return `<span class="lb${f!=null?" on":""}${j===L.fill.length&&!sess.ans?" cur":""}">${f!=null?esc(L.t[f]):""}</span>`}).join("");
+ q.innerHTML=`<div class="ar">${mode==="scramble"?"رتّب الحروف لتكوّن الكلمة":"أكمل الحروف الناقصة"}</div><div class="pic">${phHTML(it)}</div><div>${esc(it.ar)}</div>${sayBtns(it.en)}
+ <div class="lboxes">${boxes}</div>
+ <div class="tiles">${L.t.map((c,k)=>L.fill.includes(k)?"":`<button data-l="${k}">${esc(c)}</button>`).join("")}</div>
+ <div class="row"><button class="ghost" id="bk" ${L.fill.length&&!sess.ans?"":"disabled"}>⌫ امسح حرفًا</button></div>`;
+ q.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(sess.ans)return;const k=+b.dataset.l;L.fill.push(k);letterFx(L.t[k]);
+  if(L.fill.length===L.bl.length){const w=ch.map((c,i)=>{const j=L.bl.indexOf(i);return j<0?c:L.t[L.fill[j]]}).join("");sess.ans=false;qLetters(q,it,pool,Q);answer(w.toLowerCase()===it.en.toLowerCase(),it,["الكلمة الصحيحة:",it.en]);q.querySelectorAll("[data-l],#bk").forEach(x=>x.disabled=true)}
+  else qLetters(q,it,pool,Q)});
+ $("bk").onclick=()=>{if(sess.ans||!L.fill.length)return;L.fill.pop();sfx("del");qLetters(q,it,pool,Q)}}
+/* لعبة البحث عن الكلمات: شبكة 9×9، الكلمات أفقية (يسار←يمين) أو رأسية (أعلى←أسفل) */
+function searchGame(st,u){const N=9;
+ if(!view.ws||view.ws.u!==u.n){const g=Array(N*N).fill(""),list=[];
+  for(const w of shuffle(u.words.filter(w=>/^[a-z]+$/i.test(w.en)&&w.en.length>=3&&w.en.length<=N))){if(list.length>=6)break;
+   const t=w.en.toLowerCase();for(let a=0;a<60;a++){const d=Math.random()<.5?1:N,len=t.length,r=Math.random()*N|0,c=Math.random()*N|0;
+    if(d===1&&c+len>N||d===N&&r+len>N)continue;const cells=[...t].map((_,k)=>(r*N+c)+k*d);
+    if(cells.every((x,k)=>!g[x]||g[x]===t[k])){cells.forEach((x,k)=>g[x]=t[k]);list.push({it:w,cells,f:false});break}}}
+  const ab="abcdefghijklmnopqrstuvwxyz";for(let i=0;i<g.length;i++)if(!g[i])g[i]=ab[Math.random()*26|0];
+  view.ws={u:u.n,g,list,sel:-1,done:false}}
+ const W=view.ws,fd=new Set(W.list.filter(x=>x.f).flatMap(x=>x.cells));
+ st.innerHTML=`<div class="ar">ابحث عن الكلمات المخفية</div><small>اضغط أول حرف ثم آخر حرف في الكلمة (أفقيًا أو رأسيًا)</small>
+ <div class="wl">${W.list.map(x=>`<span class="${x.f?"fd":""}">${esc(x.it.p)} <span class="en">${esc(x.it.en)}</span></span>`).join("")}</div>
+ <div class="grid">${W.g.map((c,i)=>`<button data-c="${i}" class="${fd.has(i)?"fd":""}${W.sel===i?" sel":""}" aria-label="${c}">${c.toUpperCase()}</button>`).join("")}</div>
+ ${W.done?`<div class="ar pop">🏆 وجدت كل الكلمات!</div>`:""}<div class="row"><button class="go" id="newws">${W.done?"لعبة جديدة":"شبكة جديدة"}</button></div>`;
+ $("newws").onclick=()=>{view.ws=null;render()};
+ st.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=+b.dataset.c;if(W.done)return;
+  if(W.sel<0||W.sel===i){W.sel=W.sel===i?-1:i;sfx("key");return searchGame(st,u)}
+  const a=W.sel,ra=a/N|0,rb=i/N|0;W.sel=-1;let cells=null;
+  if(ra===rb){const lo=Math.min(a,i),hi=Math.max(a,i);cells=[];for(let x=lo;x<=hi;x++)cells.push(x)}
+  else if(a%N===i%N){const lo=Math.min(a,i),hi=Math.max(a,i);cells=[];for(let x=lo;x<=hi;x+=N)cells.push(x)}
+  const hit=cells&&W.list.find(x=>!x.f&&x.cells.length===cells.length&&x.cells.every((c,k)=>c===cells[k]));
+  if(hit){hit.f=true;sfx("found");say(hit.it.en);mark(hit.it,true);if(W.list.every(x=>x.f)){W.done=true;setTimeout(()=>{sfx("win");confetti(180)},400)}else confetti(40)}
+  else sfx("no");
+  searchGame(st,u)})}
+/* ===== قارئ الدروس: قراءة مقطع بمقطع أو الفقرة كاملة، ترجمة صوتية، تكرار ===== */
+const RDK="eng5t1.rd";const RD=Object.assign({mode:"manual",tr:"each",rep:1,showAr:true},lsGet(RDK,{}));
+const saveRD=()=>lsSet(RDK,{mode:RD.mode,tr:RD.tr,rep:RD.rep,showAr:RD.showAr});
+let PT=0,PL={cur:0,playing:false,hl:-1,hlAr:false};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function enVoice(){if(VSEL.startsWith("b:")){const v=bVoices().find(v=>v.name===VSEL.slice(2));if(v&&!badV.has(v.name))return v}
+ const all=bVoices().filter(v=>!badV.has(v.name));return all.find(v=>v.name===okV)||all[0]}
+function aScore(v){const n=v.name;let q=0;if(/natural|neural|online|premium|enhanced/i.test(n))q+=50;if(/google/i.test(n))q+=40;
+ if(/Salma|Shakir|Zariyah|Hamed|Laila|Maged|Tarik|Majed/i.test(n))q+=10;if(/EG/i.test(v.lang))q+=20;else if(/SA/i.test(v.lang))q+=8;if(/espeak/i.test(n))q-=60;return q}
+const arVoices=()=>{try{return(speechSynthesis.getVoices()||[]).filter(v=>/^ar/i.test(v.lang)).sort((a,b)=>aScore(b)-aScore(a))}catch(e){return[]}};
+let ARSEL=lsGet("eng5t1.arv","");
+function arVoice(){const a=arVoices().filter(v=>!badV.has(v.name));return a.find(v=>v.name===ARSEL)||a[0]}
+/* يقرأ نصًا ويعود عند انتهائه. ar=true للعربي: صوت عربي على الجهاز، ثم صوت Claude، وإلا انتظار بقدر طول النص ليقرأه الطالب بعينه */
+async function speakP(text,ar){if(useRec(ar)&&await playFile(text,ar?"ar":"en",ar?SPDA:SPD))return;return speakP0(text,ar)}
+function speakP0(text,ar){const rate=Math.min(1.5,Math.max(0.6,ar?SPDA:SPD));
+ return new Promise(res=>{const s=window.speechSynthesis;
+  if(useClaude()&&(ar?!arVoice():!VSEL.startsWith("b:"))&&claudeFails<3){claudeSay(text,ar?"ar":"en",rate).then(ok=>{if(ok)res();else{const t=tts;tts=null;speakP0(text,ar).then(res);tts=t}});return}
+  let v=ar?arVoice():enVoice();
+  if(!s||!v&&ar){if(ar&&tts){tts.speak(text,{language:"ar",rate:Math.max(.7,rate)}).then(res,res);return}if(ar){$("noar")&&($("noar").hidden=false)}setTimeout(res,ar?Math.min(7000,900+text.length*55):0);return}
+  let tries=0;const go=()=>{
+  const u=new SpeechSynthesisUtterance(text);u.lang=ar?"ar-EG":"en-US";if(v){u.voice=v;u.lang=v.lang}u.rate=rate;
+  let done=false,started=false;const fin=()=>{if(done)return;done=true;clearTimeout(d1);clearTimeout(d2);res()};
+  const retry=()=>{if(done||started)return;clearTimeout(d1);clearTimeout(d2);done=true;
+   if(v&&tries++<2){badV.add(v.name);lsSet("eng5t1.badv",[...badV]);try{s.cancel()}catch(e){}v=ar?arVoice():enVoice();if(v||!ar){go();return}}res()};
+  u.onstart=()=>{started=true;clearTimeout(d1);if(v&&!ar&&!VSEL.startsWith("b:")&&okV!==v.name){okV=v.name;lsSet("eng5t1.okv",okV)}};u.onend=fin;u.onerror=e=>{if(!started&&e&&e.error!=="interrupted"&&e.error!=="canceled")retry();else fin()};
+  const d1=setTimeout(retry,2000),d2=setTimeout(fin,4000+text.length*160/rate);
+  try{s.resume()}catch(e){}s.speak(u)};go()})}
+function stopPlay(){PT++;CT++;PL.playing=false;stopFile();try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}hlSeg(-1);drawCtl()}
+function hlSeg(i,ar){PL.hl=i;PL.hlAr=!!ar;document.querySelectorAll(".seg").forEach(el=>{const k=+el.dataset.seg;el.classList.toggle("hl",k===i&&!ar);el.classList.toggle("hlar",k===i&&!!ar)});
+ const el=document.querySelector(`.seg[data-seg="${i}"]`);if(el)el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+async function playLesson(L,from){stopPlay();const tok=++PT;PL.playing=true;drawCtl();const ok=()=>tok===PT;
+ const S2=L.segs;let i=Math.max(0,Math.min(from??PL.cur,S2.length-1));
+ const sayAr=async idx=>{if(!ok())return;hlSeg(idx,true);await speakP(S2[idx].ar,true)};
+ if(RD.mode==="para"){let pi=S2[i].pi;i=S2.findIndex(s=>s.pi===pi);
+  while(ok()&&pi<L.paras.length){const idx=S2.map((s,k)=>k).filter(k=>S2[k].pi===pi);
+   for(let r=0;r<RD.rep&&ok();r++){for(const k of idx){if(!ok())return;hlSeg(k);PL.cur=k;await speakP(S2[k].en)}if(r<RD.rep-1)await sleep(500)}
+   if(RD.tr!=="none")for(const k of idx){await sayAr(k)}
+   pi++;if(ok()&&pi<L.paras.length){sfx("flip");await sleep(600)}}
+ }else{
+  for(;i<S2.length&&ok();i++){PL.cur=i;
+   for(let r=0;r<RD.rep&&ok();r++){hlSeg(i);await speakP(S2[i].en);if(r<RD.rep-1)await sleep(400)}
+   if(RD.tr==="each")await sayAr(i);
+   else if(RD.tr==="para"&&(i===S2.length-1||S2[i+1].pi!==S2[i].pi)){for(const k of S2.map((s,k)=>k).filter(k=>S2[k].pi===S2[i].pi))await sayAr(k)}
+   if(RD.mode==="manual"){if(ok()){PL.cur=Math.min(i+1,S2.length-1);PL.playing=false;hlSeg(i);drawCtl();if(i===S2.length-1)lessonDone(L)}return}
+   await sleep(350)}}
+ if(ok()){PL.playing=false;hlSeg(-1);drawCtl();lessonDone(L)}}
+function lessonDone(L){const k="les:"+L.id,p={...P(k)};p.n++;p.b=5;p.c++;p.t=Date.now();S.p[k]=p;save();sfx("win");confetti(120);toast("📖 أحسنت! أكملت قراءة الدرس. جرّب التمارين بالأسفل")}
+function drawCtl(){const c=$("ctl");if(!c)return;
+ const grp=(lab,key,arr)=>`<div class="cg"><b>${lab}</b><div class="row" style="justify-content:start">${arr.map(([v,t])=>`<button class="${RD[key]===v?"know":"ghost"}" data-rd="${key}" data-v="${v}">${t}</button>`).join("")}</div></div>`;
+ c.innerHTML=grp("طريقة القراءة:","mode",[["manual","مقطع مقطع"],["auto","مقطع بعد مقطع تلقائيًا"],["para","الفقرة كاملة"]])
+ +grp("الترجمة الصوتية:","tr",[["none","بدون"],["each","بعد كل مقطع"],["para","بعد الفقرة"]])
+ +grp("عدد مرات التكرار:","rep",[[1,"مرة"],[2,"مرتين"],[3,"3 مرات"],[5,"5 مرات"]])
+ +grp("الترجمة المكتوبة:","showAr",[[true,"إظهار"],[false,"إخفاء"]]);
+ c.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{const k=b.dataset.rd;let v=b.dataset.v;if(k==="rep")v=+v;if(k==="showAr")v=v==="true";RD[k]=v;saveRD();sfx("key");
+  if(k==="showAr")document.querySelectorAll(".seg .sar").forEach(e=>e.hidden=!v);drawCtl()});
+ const pb=$("pplay");if(pb)pb.innerHTML=PL.playing?"⏸ إيقاف":(RD.mode==="manual"?"▶ اقرأ المقطع":"▶ تشغيل")}
+function lessonsList(st,u){const Ls=LESSONS.filter(l=>l.u===u.n);
+ st.innerHTML=`<div class="ar">📖 دروس الكتاب</div><small>اختر درسًا: اسمع النص مقطعًا مقطعًا أو كاملًا مع الترجمة، ثم حل التمارين</small>
+ <div class="lesl">${Ls.map((l,i)=>{const rd=P("les:"+l.id).n>0,ex=P("ex:"+l.id);return`<button class="lesc" data-les="${l.id}"><span class="num">${i+1}</span><span style="flex:1"><b class="en">${esc(l.en)}</b><br>${esc(l.ar)}</span><span class="bdg">${rd?"📖✓":""}${ex.n?` 📝${ex.c}/${l.ex.length}`:""}</span></button>`}).join("")}</div>
+ <small>النصوص مبسّطة ومبنية على دروس كتاب الوزارة، والتمارين على نمط تمارين الكتاب.</small>`;
+ st.querySelectorAll("[data-les]").forEach(b=>b.onclick=()=>{view.les=b.dataset.les;PL={cur:0,playing:false,hl:-1};sfx("flip");render();scrollTo(0,0)})}
+function lessonView(st,L){warm(L.segs.flatMap(s=>[["en",s.en],["ar",s.ar]]));
+ st.innerHTML=`<div class="row" style="width:100%;justify-content:space-between"><button class="ghost" id="lback">→ كل الدروس</button><span class="bdg">${P("les:"+L.id).n?"📖 قرأته ✓":""}</span></div>
+ <h3 class="lt"><span class="en">${esc(L.en)}</span><br><small>${esc(L.ar)}</small></h3>
+ <details class="ctlbox" ${P("les:"+L.id).n?"":"open"}><summary>⚙️ إعدادات القراءة</summary><div id="ctl"></div></details>
+ <div class="player"><button class="ghost" id="pprev" aria-label="المقطع السابق">⏮</button><button class="go" id="pplay"></button><button class="ghost" id="pnext" aria-label="المقطع التالي">⏭</button></div>
+ <p id="noar" class="note" hidden>لا يوجد صوت عربي على هذا الجهاز، لذلك تظهر الترجمة مضاءة لتقرأها بعينك. يمكنك تثبيت اللغة العربية في إعدادات الكلام بالجهاز، أو استخدام متصفح Edge.</p>
+ <div class="text">${L.paras.map((p,pi)=>`<div class="para"><span class="pn">الفقرة ${pi+1}</span>${p.map((s,si)=>{const k=L.segs.findIndex(x=>x.pi===pi&&x.si===si);return`<div class="seg" data-seg="${k}"><p class="sen en">${esc(s.en)}</p><p class="sar" ${RD.showAr?"":"hidden"}>${esc(s.ar)}</p></div>`}).join("")}</div>`).join("")}</div>
+ <h3 class="lt">📝 تمارين الدرس</h3><div class="exs" id="exs"></div>`;
+ drawCtl();exView(L);
+ $("lback").onclick=()=>{stopPlay();view.les=null;render()};
+ $("pplay").onclick=()=>{if(PL.playing)stopPlay();else playLesson(L,PL.cur)};
+ $("pnext").onclick=()=>{const was=PL.playing;stopPlay();PL.cur=Math.min(PL.cur+(PL.hl>=0||was?1:0),L.segs.length-1);hlSeg(PL.cur);playLesson(L,PL.cur)};
+ $("pprev").onclick=()=>{stopPlay();PL.cur=Math.max(0,PL.cur-1);playLesson(L,PL.cur)};
+ st.querySelectorAll(".seg").forEach(el=>el.onclick=e=>{const k=+el.dataset.seg;if(e.target.classList.contains("sar")){stopPlay();PL.cur=k;const tok=++PT;hlSeg(k,true);speakP(L.segs[k].ar,true).then(()=>tok===PT&&hlSeg(-1));return}
+  const m=RD.mode;stopPlay();PL.cur=k;if(m==="auto"){playLesson(L,k);return}const keep=RD.mode;RD.mode="manual";playLesson(L,k).finally(()=>{RD.mode=keep;drawCtl()})})}
+/* الامتحان التدريبي: لوحدة واحدة، أو 20 سؤالًا مختلطًا من كل الوحدات */
+const MSRC={};
+function examsPage(a){const X=view.ex==="all"?fullExam():MODX.find(m=>m.mid===view.ex);
+ a.innerHTML=`<div class="top"><button class="ghost" ${X?'id="exbk"':'data-go="home"'}>→ ${X?"رجوع":"الرئيسية"}</button><h2>📋 امتحان شامل</h2></div><div class="stage" id="stage"></div>`;const st=$("stage");
+ if(X){$("exbk").onclick=()=>{stopPlay();view.ex=null;render();scrollTo(0,0)};return X.s?examView(st,X,X.t,`${X.ex.length} سؤالًا من ${MSRC[X.s][1]}.`):examView(st,X,"امتحان شامل على كل الوحدات")}
+ const it=(id,ic,t,n,k)=>{const p=P("ex:exam:"+k);return`<button class="lesc" data-mx="${id}"><span class="num">${ic}</span><span style="flex:1"><b>${t}</b><br><small>${n} سؤالًا</small></span><span class="bdg">${p.n?`✓ ${p.c}/${n}`:""}</span></button>`};
+ st.innerHTML=`<p style="margin:0;color:var(--soft)">امتحان تدريبي من إعدادنا على دروس الكتاب.</p>`+[].map(s=>`<h3 class="lt">${MSRC[s][0]}<br><small>${MSRC[s][1]}</small></h3><div class="lesl">${MODX.filter(m=>m.s===s).map((m,i)=>it(m.mid,i+1,m.t,m.ex.length,m.mid)).join("")}</div>`).join("")+`<div class="lesl">${it("all","🎯","امتحان شامل يتغير كل مرة",20,"all")}</div>`;
+ st.querySelectorAll("[data-mx]").forEach(b=>b.onclick=()=>{view.ex=b.dataset.mx;sfx("flip");render();scrollTo(0,0)})}
+/* قطعة الاستماع (نصها مخفي) أو القراءة، تظهر فوق أول سؤال لها */
+const passHTML=(p,i)=>p?`<div class="para psg"><b>${p.k==="L"?"🎧 استمع إلى القطعة ثم أجب عن الأسئلة التالية":"📖 اقرأ القطعة ثم أجب عن الأسئلة التالية"}</b><button class="say slow" data-ps="${i}">${ICON}استمع إلى القطعة</button>${p.k==="L"?`<details><summary>👁 اعرض نص القطعة</summary><p class="en">${esc(p.t)}</p></details>`:`<p class="en">${esc(p.t)}</p>`}</div>`:"";
+function examView(st,X,title,desc){X._a={};X._o=null;const p=P("ex:"+X.id);
+ st.innerHTML=`<div class="pic">📋</div><h3 class="lt">${title}</h3><p style="margin:0;color:var(--soft)">${desc||X.ex.length+" سؤالًا تدريبيًا من إعدادنا على دروس الكتاب."}${p.n?` أفضل نتيجة لك: ${p.c} من ${X.ex.length}`:""}</p><div class="exs" id="exs"></div>`;exView(X)}
+const fullExam=()=>({id:"exam:all",ex:shuffle([...UNITS.flatMap(u=>u.exam.ex),...LESSONS.flatMap(L=>L.ex)]).slice(0,20)});
+/* التمارين: كل سؤال مع ترجمته وزر استماع، وحل فوري مع الشرح */
+function exView(L){const box=$("exs");if(!box)return;const A=L._a||(L._a={});const O=L._o||(L._o=L.ex.map(q=>q.k==="tf"?q.o.map((_,j)=>j):shuffle(q.o.map((_,j)=>j))));
+ const q2s=q=>q.replace(/_{2,}/g," blank ");
+ box.innerHTML=L.ex.map((q,i)=>{const a=A[i];return`<div class="exq${a!=null?(a===q.a?" okq":" noq"):""}">${passHTML(q.ps,i)}<div class="exh"><span class="num">${i+1}</span><span style="flex:1"><span class="en exen">${esc(q.q)}</span><span class="exar">${esc(q.qa)}</span></span></div>
+ <div class="row" style="justify-content:start"><button class="say slow" data-qs="${i}">${ICON}السؤال</button><button class="say slow" data-qa="${i}">${ICON}الترجمة</button></div>
+ <div class="exo">${O[i].map(j=>[q.o[j],j]).map(([o,j])=>`<button data-ex="${i}" data-j="${j}" class="${a!=null?(j===q.a?"right":j===a?"wrong":""):""}" ${a!=null?"disabled":""}><span class="en">${esc(o)}</span>${q.k==="tf"?(j===0?" ✓ صح":" ✗ خطأ"):""}</button>`).join("")}</div>
+ ${a!=null?`<p class="fb ${a===q.a?"ok":"no"}">${a===q.a?"✓ إجابة صحيحة! ":"✗ الحل: "}${esc(q.e)}</p>`:`<button class="ghost sm" data-sol="${i}">💡 اعرض الحل</button>`}</div>`}).join("")
+ +(Object.keys(A).length===L.ex.length?`<div class="exend pop">${(()=>{const c=L.ex.filter((q,i)=>A[i]===q.a).length;return`${c===L.ex.length?"🏆":"🌟"} حللت ${c} من ${L.ex.length} صحيحة`})()}<div class="row"><button class="go" id="exre">أعد حل التمارين</button></div></div>`:"");
+ const fin=()=>{if(Object.keys(A).length!==L.ex.length)return;const c=L.ex.filter((q,i)=>A[i]===q.a).length;const k="ex:"+L.id,p={...P(k)};p.n++;p.c=Math.max(p.c||0,c);p.b=c===L.ex.length?5:2;p.t=Date.now();S.p[k]=p;save();
+  setTimeout(()=>{if(c===L.ex.length){sfx("win");confetti(160)}else sfx("combo")},300)};
+ box.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ex,j=+b.dataset.j;if(A[i]!=null)return;A[i]=j;const ok=j===L.ex[i].a;sfx(ok?"ok":"no");if(ok)confetti(25);setTimeout(()=>sayCheer(pickOne(ok?CHEER.ok:CHEER.no),ok),250);
+  if(ok){S.stars++;save();stats()}exView(L);fin();const el=box.children[i];el&&el.classList.add(ok?"pop":"shake")});
+ box.querySelectorAll("[data-sol]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sol;A[i]=-1;sfx("flip");exView(L);fin();say(L.ex[i].q.replace(/_{2,}/g,L.ex[i].o[L.ex[i].a]))});
+ box.querySelectorAll("[data-ps]").forEach(b=>b.onclick=e=>{e.stopPropagation();stopPlay();speakP(L.ex[+b.dataset.ps].ps.t)});
+ box.querySelectorAll("[data-qs]").forEach(b=>b.onclick=e=>{e.stopPropagation();stopPlay();speakP(q2s(L.ex[+b.dataset.qs].q))});
+ box.querySelectorAll("[data-qa]").forEach(b=>b.onclick=e=>{e.stopPropagation();stopPlay();speakP(L.ex[+b.dataset.qa].qa.replace(/_{2,}/g," ... "),true)});
+ const re=$("exre");if(re)re.onclick=()=>{L._a={};L._o=null;sfx("flip");exView(L)}}
+function reviewSess(){const seen=ALL.filter(x=>P(x.id).n>0);let d=seen.filter(due);
+ if(d.length<10)d=d.concat(shuffle(ALL.filter(x=>!d.includes(x)&&P(x.id).n===0)).slice(0,10-d.length));
+ if(d.length<10)d=d.concat(pickW(ALL.filter(x=>!d.includes(x)),10-d.length));
+ d=shuffle(d).slice(0,Math.max(10,Math.min(d.length,20)));
+ const types=["listen","spell","meaning","scramble","missing","listen"];
+ return newSess("review",i=>{const it=d[i],u=UNITS[it.u-1];if(it.k==="s")return{k:"build",it,pool:u.sents};
+  const rd=u.riddles.find(r=>r.it===it);if(rd&&Math.random()<.5)return{k:"riddle",it,pool:u.words,r:rd};
+  let k=types[i%types.length];if(k==="scramble"&&it.en.replace(/[^a-z]/gi,"").length>10)k="missing";return{k,it,pool:u.words}},d.length)}
+
+/* أحداث عامة */
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.say!==undefined){e.stopPropagation();say(b.dataset.say,!!b.dataset.slow);return}
+ if(b.dataset.go==="home"){stopPlay();view={name:"home"};sess=null;render();scrollTo(0,0)}
+ else if(b.dataset.go==="rgame"){stopPlay();view={name:"rgame"};sess=null;render();scrollTo(0,0)}
+ else if(b.dataset.go==="fullexam"){stopPlay();view={name:"fullexam",ex:null};sess=null;render();scrollTo(0,0)}
+ else if(b.dataset.go==="review"){view={name:"review"};sess=reviewSess();render();scrollTo(0,0)}
+ else if(b.dataset.unit){view={name:"unit",u:+b.dataset.unit,mode:"lessons",ci:0,flip:false,autoSay:false,les:null};sess=null;render();scrollTo(0,0)}
+ else if(b.dataset.mode){stopPlay();view.les=null;view.mode=b.dataset.mode;view.flip=false;view.autoSay=b.dataset.mode==="learn";sess=null;render()}
+ else if(b.dataset.step){view.ci=(view.ci+ +b.dataset.step+999)%UNITS[view.u-1].words.length;view.flip=false;view.autoSay=true;render()}
+ else if(b.dataset.learn){const u=UNITS[view.u-1],w=u.words[view.ci%u.words.length];const p={...P(w.id)};p.n++;p.t=Date.now();
+  if(b.dataset.learn==="1"){p.b=Math.min(5,p.b>=1?p.b+1:1);p.c++}else p.b=0;S.p[w.id]=p;
+  const today=dayStr();if(S.day!==today){const y=new Date();y.setDate(y.getDate()-1);S.streak=S.day===dayStr(y)?S.streak+1:1;S.day=today}
+  save();view.ci=(view.ci+1)%u.words.length;view.flip=false;view.autoSay=true;render();if(view.ci===0)toast("أنهيت كل بطاقات الوحدة! جرّب «اسمع واختر»")}
+});
+$("vbtn").onclick=()=>{drawVoices();try{$("vdlg").showModal();$("vdlg").scrollTop=0}catch(e){}};
+$("vclose").onclick=()=>$("vdlg").close();
+$("reset").onclick=()=>{try{$("dlg").showModal()}catch(e){}};
+$("no").onclick=()=>$("dlg").close();
+$("yes").onclick=()=>{S=blank();save();$("dlg").close();view={name:"home"};sess=null;render();toast("تم مسح التقدم")};
+render();
+}
+</script>
+<script>
+document.getElementById("bnset").onclick=()=>document.getElementById("vbtn").click();
+setInterval(()=>{const n=typeof view!=="undefined"?view.name:"";document.getElementById("bnh").classList.toggle("on",n==="home");document.getElementById("bnr").classList.toggle("on",n==="review")},400);
+</script>
+<dialog id="aboutDlg" aria-label="حول التطبيق" style="text-align:center">
+<div style="font-size:52px;line-height:1">ℹ️</div>
+<h3 style="margin:6px 0 2px" id="aboutT"></h3>
+<p style="margin:0 0 12px;color:var(--soft)">تطبيق تعليمي تفاعلي: شرح صوتي، وتمارين، وفوازير، وألعاب تصويب.</p>
+<div style="display:grid;gap:8px;background:var(--card);border-radius:16px;padding:12px;font-weight:700">
+<div>تصميم وتنفيذ: <span style="font-size:20px;font-weight:800">سعيد محمد مصطفي</span></div>
+</div>
+<details id="phcr" style="margin-top:10px;text-align:start"><summary style="min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700">📷 أصحاب الصور</summary><div style="max-height:40vh;overflow:auto;font-size:13px;line-height:1.7"></div></details>
+<div class="row" style="margin-top:12px"><button class="go" id="aboutX">تم</button></div>
+</dialog>
+<script id="phcr-js">
+document.getElementById("phcr").addEventListener("toggle",function(){const b=this.lastElementChild;if(!this.open||b.childElementCount)return;const s=document.createElement("script");s.src="img/credits.js";
+s.onload=()=>{const p=document.createElement("p");p.textContent="الصور الحقيقية من موقع Flickr برخصة المشاع الإبداعي CC BY 2.0، وقد قُصّت وصُغّرت لتناسب التطبيق.";const l=document.createElement("a");l.href="https://creativecommons.org/licenses/by/2.0/";l.target="_blank";l.rel="noopener";l.textContent="نص الرخصة";p.append(" ",l);b.append(p);
+for(const[en,ar,t,a,u]of window.PHOTO_CREDITS){const d=document.createElement("div");d.dir="ltr";d.style.textAlign="left";const k=document.createElement("a");k.href=u;k.target="_blank";k.rel="noopener";k.textContent=t||"photo";d.append(en+": ",k," © "+a);b.append(d)}};
+s.onerror=()=>{s.remove();b.textContent="تعذّر فتح القائمة."};document.head.append(s)});
+</script>
+<script id="about-js">
+(function(){const d=document.getElementById("aboutDlg");document.getElementById("aboutT").textContent=document.title;
+const op=()=>{const v=document.getElementById("vdlg");if(v&&v.open)v.close();d.showModal()};
+["aboutB","aboutB2"].forEach(i=>{const b=document.getElementById(i);if(b)b.onclick=op});
+document.getElementById("aboutX").onclick=()=>d.close();
+})();
+</script>
+<style>
+.g5bar{max-width:1000px;margin:12px auto 0;padding:0 14px}
+.g5in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.g5in p{margin:0;flex:1 1 200px;font-weight:700;min-width:0}.g5in button{min-height:44px;font:inherit;font-weight:800;border-radius:12px;border:0;padding:8px 14px;background:var(--nile);color:#fff;cursor:pointer}
+.g5in button.x{background:transparent;color:inherit;min-width:44px;padding:0;font-size:20px}
+</style>
+<script>/* نسخة الموقع: التثبيت على الهاتف، وحفظ الأصوات للعمل بلا إنترنت، وعدّ الزيارات بلا بيانات شخصية */
+(()=>{const APP="eng",MB="45",K="g5."+APP+".",G=(k,d)=>{try{return localStorage.getItem(K+k)??d}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
+const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1),inapp=/FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(ua);
+const solo=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let ask=null,st=null,help=false,hid=G("hide","")==="1",inst=solo;
+const count=(p,t,ev)=>{try{window.goatcounter?.count?.({path:"g5/"+APP+"/"+p,title:t,event:!!ev})}catch(e){}};
+const how=()=>inapp?"افتح هذا الرابط في متصفح Chrome أو Safari أولًا، ثم ثبّته من هناك.":ios?"في Safari: اضغط زر المشاركة ⬆️ ثم اختر «إضافة إلى الشاشة الرئيسية».":"من قائمة المتصفح (النقاط الثلاث) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+const full=()=>st&&st.done>=st.all;
+function html(dlg){const b=[];if(!inst)b.push('<button data-g5="inst">📲 ثبّت التطبيق</button>');
+ if(st&&!full())b.push(`<button data-g5="save"${st.run?" disabled":""}>${st.run?`جارٍ الحفظ ${st.done} من ${st.all}`:`⬇️ احفظ الأصوات (${MB} م.ب)`}</button>`);
+ const t=help?how():st&&st.fail?"لم يكتمل الحفظ. تأكد من الإنترنت ثم اضغط مرة أخرى.":st&&st.run?"اترك الصفحة مفتوحة حتى ينتهي الحفظ.":full()?"✅ الأصوات محفوظة، والتطبيق يعمل بلا إنترنت.":inst?"احفظ الأصوات ليعمل التطبيق بلا إنترنت.":"ثبّته على هاتفك، واحفظ الأصوات ليعمل بلا إنترنت.";
+ return`<div class="g5in"><p role="status">${t}</p>${b.join("")}${dlg?"":'<button class="x" data-g5="x" aria-label="إخفاء">✕</button>'}</div>`}
+const bar=document.createElement("div");bar.className="g5bar";document.getElementById("app").before(bar);
+const dl=document.createElement("div");dl.style.margin="0 0 10px";document.querySelector("#vdlg h3").after(dl);
+function draw(){bar.innerHTML=hid||(inst&&full()&&!st.end)?"":html(false);dl.innerHTML=html(true)}
+addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-g5]");if(!b)return;const a=b.dataset.g5;
+ if(a==="x"){hid=true;P("hide","1")}
+ if(a==="inst"){if(ask){const q=ask;ask=null;q.prompt();const r=await q.userChoice.catch(()=>null);if(r&&r.outcome==="accepted")inst=true}else help=!help}
+ if(a==="save"){help=false;try{navigator.storage?.persist?.()}catch(x){}const r=await navigator.serviceWorker.ready;st={...st,run:1,fail:0};r.active.postMessage("save");count("download-all","حفظ الأصوات",true)}
+ draw()});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;help=false;draw()});
+addEventListener("appinstalled",()=>{inst=true;count("install","تثبيت التطبيق",true);draw()});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+ navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.g5){st=e.data;draw()}});
+ navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("status")).catch(()=>{})}
+draw();setInterval(()=>{bar.hidden=typeof view!=="undefined"&&view.name!=="home"},300);
+if(/github\.io$/.test(location.hostname)){window.goatcounter={no_onload:true};const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://saeidmma.goatcounter.com/count";
+ s.onload=()=>{count("home",document.title);if(solo)count("open-installed-app","فتح التطبيق المثبت",true)};document.head.appendChild(s)}
+})();
+</script>
+</body>
+</html>
