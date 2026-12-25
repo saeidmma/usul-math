@@ -98,7 +98,7 @@ function progress(n) {
 }
 
 /* ---------- الصفحة الرئيسية ---------- */
-const QN = LESSONS.reduce((a, l) => a + l.stops.length + l.ex.length + l.quiz.length + l.bank.length + l.hard.length + l.xhard.length + l.wr.length, 0) + [...PAPERS, ...MODELS].reduce((a, p) => a + p.q.length, 0);
+const QN = LESSONS.reduce((a, l) => a + l.stops.length + l.ex.length + l.quiz.length + l.bank.length + l.hard.length + l.xhard.length + l.wr.length, 0) + PAPERS.reduce((a, p) => a + p.q.length, 0) + MODELS.reduce((a, p) => a + p.q.filter(x => x.d != null).length, 0);
 const ART = `<svg class="art" viewBox="0 0 520 360" role="img" aria-label="كتاب مفتوح يخرج منه حرف الضاد، وعلامات الإعراب حوله"><rect width="520" height="360" rx="24" fill="var(--bg)"/>
   <g fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M260 312C220 284 150 278 84 288V210C150 200 220 206 260 234C300 206 370 200 436 210V288C370 278 300 284 260 312Z"/><path d="M260 234V312"/></g>
   <path d="M116 236C152 232 188 236 222 248M116 260C152 256 188 260 222 272M404 236C368 232 332 236 298 248" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/>
