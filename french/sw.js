@@ -1,5 +1,5 @@
 /* عامل الخدمة: يحفظ التطبيق والفيديوهات ليعمل دون إنترنت */
-const V = "french-app-v1";
+const V = "french-app-v2";
 const SHELL = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "fonts/Cairo.ttf", "fonts/Plex-Regular.ttf", "fonts/Plex-SemiBold.ttf", "fonts/Tajawal-Regular.ttf", "fonts/Tajawal-Bold.ttf",
   "fonts/Almarai-Regular.ttf", "fonts/Almarai-Bold.ttf", "fonts/Naskh-Regular.ttf", "fonts/Naskh-Bold.ttf",

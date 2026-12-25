@@ -152,7 +152,7 @@ function home() {
       <div class="grid">${u.lessons.map(n => { const l = LESSON(n), p = progress(n), st = S.L[n]?.stars || 0;
         return `<a class="card ${lessonDone(n) ? "done" : ""}" href="#lesson-${n}"><span class="num">${n}</span><h3>${M(l.title)}</h3><p>${M(l.hook)}</p>
         <div class="foot">${STAR(st)}<div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="small m">${p}%</span></div></a>`; }).join("")}</div></section>`).join("")}
-    <section class="cta"><div><h2>امتحانات كاملة</h2><p>${PAPERS.length} امتحانا حقيقيا من السنوات السابقة و${EXN} نماذج تدريبية، في كل منها 25 سؤالا و25 درجة، ومعها تصحيح وحلول.</p></div><a class="btn acc" href="#exam">افتح الامتحانات</a></section>
+    <section class="cta"><div><h2>امتحانات كاملة</h2><p>${PAPERS.length} امتحانا حقيقيا من السنوات السابقة و${EXN} نماذج تدريبية، في كل منها 25 سؤالا أو أكثر، ومعها تصحيح وحلول.</p></div><a class="btn acc" href="#exam">افتح الامتحانات</a></section>
     <section class="cta"><div><h2>التحدي الشامل</h2><p>ستون ثانية من أسئلة مختلطة من كل الدروس. أفضل نتيجة لك: ${S.chBest}</p></div><a class="btn acc" href="#challenge">ابدأ التحدي</a></section>
     <section class="unit"><h2>الأوسمة <small>${Object.keys(S.badges || {}).length} من ${BADGES.length}</small></h2>
       <div class="badges">${BADGES.map(b => { const on = S.badges?.[b.id]; return `<div class="badge ${on ? "on" : ""}">${medal(on)}<b>${M(b.t)}</b>${M(b.d)}</div>`; }).join("")}</div></section>
@@ -594,9 +594,9 @@ const PAPER = id => [...PAPERS, ...MODELS].find(p => p.id === id), good = (x, k)
 const PART = { D: "الوثائق", S: "المواقف", G: "القواعد" };
 function examHome() {
   let run = S.exrun; if (run && !PAPER(run.k)) run = S.exrun = null;
-  const cards = (list, real) => `<div class="grid">${list.map((p, i) => { const b = (S.exams || {})[p.id]; return `<button class="card exk" data-k="${p.id}" style="text-align:start"><span class="num">${real ? p.tag.slice(0, 4) : i + 1}</span><h3>${real ? p.tag.slice(7) : p.tag}</h3><p>${b != null ? `أفضل درجة: <span class="m">${b} / 25</span>` : "لم تجربه بعد"}</p></button>`; }).join("")}</div>`;
-  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ كل الدروس</a><h1>الامتحانات</h1><p class="hook">كل امتحان 25 سؤالا، ولكل سؤال درجة: وثيقتان عليهما عشرة أسئلة، وسبعة مواقف، وثمانية أسئلة قواعد. والنجاح من 12.5. الزمن المقترح ساعة ونصف.</p></div></section>
-  <div class="wrap pane">${run ? `<div class="panel" style="border:2px solid var(--acc)"><b>لديك امتحان لم يكتمل: ${PAPER(run.k).tag}</b><p class="small">أجبت عن ${Object.keys(run.a).length} من 25 سؤالا.</p><div class="row"><button class="btn acc" id="exc">أكمل الامتحان</button></div></div>` : ""}
+  const cards = (list, real) => `<div class="grid">${list.map((p, i) => { const b = (S.exams || {})[p.id]; return `<button class="card exk" data-k="${p.id}" style="text-align:start"><span class="num">${real ? p.tag.slice(0, 4) : i + 1}</span><h3>${real ? p.tag.slice(7) : p.tag}</h3><p>${b != null ? `أفضل درجة: <span class="m">${b} / ${p.q.length}</span>` : "لم تجربه بعد"}</p></button>`; }).join("")}</div>`;
+  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ كل الدروس</a><h1>الامتحانات</h1><p class="hook">كل امتحان 25 سؤالا، ولكل سؤال درجة: وثيقتان عليهما عشرة أسئلة، وسبعة مواقف، وثمانية أسئلة قواعد. والنجاح من نصف الدرجة. الزمن المقترح ساعة ونصف. أما امتحان 2024 فكان بنظام أطول، وهنا أسئلة الاختيار منه وعددها 29.</p></div></section>
+  <div class="wrap pane">${run ? `<div class="panel" style="border:2px solid var(--acc)"><b>لديك امتحان لم يكتمل: ${PAPER(run.k).tag}</b><p class="small">أجبت عن ${Object.keys(run.a).length} من ${PAPER(run.k).q.length} سؤالا.</p><div class="row"><button class="btn acc" id="exc">أكمل الامتحان</button></div></div>` : ""}
   <h2>امتحانات السنوات السابقة</h2><p class="small">أسئلة حقيقية بنصها من امتحانات الثانوية العامة.</p>${cards(PAPERS, true)}
   <h2 style="margin-top:28px">نماذج تدريبية</h2><p class="small">من تأليفنا على شكل ورقة الامتحان نفسها.</p>${cards(MODELS)}</div>`;
   if ($("#exc")) $("#exc").onclick = () => examRun();
@@ -633,8 +633,8 @@ function examEnd(P) {
   clearInterval(examTimer);
   const R0 = S.exrun, Q = P.q, ok = Q.map((x, i) => good(x, R0.a[i])), sc = ok.filter(Boolean).length;
   S.exams ||= {}; const best = S.exams[P.id]; if (best == null || sc > best) S.exams[P.id] = sc;
-  S.exrun = null; save(); addXP(sc * 4); if (sc >= 19) confetti();
-  $("#view").innerHTML = `<div class="wrap pane"><div class="panel end"><div class="small">درجتك في ${P.tag}</div><div class="big"><span dir="ltr">${sc} / 25</span></div><p>${sc >= 23 ? "ممتاز!" : sc >= 19 ? "جيد جدا." : sc >= 13 ? "نجحت، وراجع القسم الأقل درجة." : "راجع الدروس ثم أعد المحاولة."}</p>
+  S.exrun = null; save(); addXP(sc * 4); const pc = sc / Q.length; if (pc >= .76) confetti();
+  $("#view").innerHTML = `<div class="wrap pane"><div class="panel end"><div class="small">درجتك في ${P.tag}</div><div class="big"><span dir="ltr">${sc} / ${Q.length}</span></div><p>${pc >= .92 ? "ممتاز!" : pc >= .76 ? "جيد جدا." : pc >= .5 ? "نجحت، وراجع القسم الأقل درجة." : "راجع الدروس ثم أعد المحاولة."}</p>
     <div class="row" style="justify-content:center"><a class="btn acc" href="#exam" id="exb">كل الامتحانات</a></div></div>
     <div class="panel"><h2>درجاتك في كل قسم</h2>${Object.keys(PART).map(k => { let g = 0, t = 0; Q.forEach((x, i) => { if (x.k === k) { t++; if (ok[i]) g++; } }); return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${PART[k]}</span><span class="m">${g} / ${t}</span></div><div class="bar"><i style="width:${g / t * 100}%"></i></div></div>`; }).join("")}</div>
     <h2 style="margin:20px 0 10px">مراجعة الإجابات</h2>${Q.map((x, i) => `${x.d != null && (!i || Q[i - 1].d !== x.d) ? `<details class="panel rv"><summary><b>نص الوثيقة</b></summary>${docHtml(DOCS[x.d])}</details>` : ""}<details class="panel rv" ${ok[i] ? "" : "open"}><summary><b style="color:var(--${ok[i] ? "ok" : "bad"})">${ok[i] ? "✓" : "✗"} السؤال ${i + 1}</b> <span class="small">${PART[x.k]}</span></summary><div class="qtext">${M(x.q)}</div>
