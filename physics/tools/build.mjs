@@ -40,6 +40,7 @@ const LESSONS = [
 ${L.map(x => JSON.stringify(x)).join(",\n")}
 ];
 const ORDER = UNITS.flatMap(u => u.lessons);
-${fs.readFileSync(HERE + "/num.js", "utf8")}`);
+${fs.readFileSync(HERE + "/num.js", "utf8")}
+${fs.readFileSync(HERE + "/figs.js", "utf8")}`);
 const t = L.reduce((a, l) => a + l.bank.length + l.quiz.length + l.ex.length + l.hard.length + l.xhard.length + l.stops.length + l.past.length, 0);
 console.log("questions", t, "checks", checks, "problems", bad);

@@ -14,7 +14,7 @@ const MX = t => {
   let p; do { p = t; t = t.replace(/\[\[((?:(?!\[\[|\]\]).)*?)\|\|((?:(?!\[\[|\]\]).)*?)\]\]/g, '<span class="fr"><span>$1</span><span>$2</span></span>'); } while (p !== t);
   return t;
 };
-const M = s => esc(s).replace(/\$([^$]+)\$/g, (_, t) => `<span class="m${t.replace(/\[\[|\]\]|[{}_^]/g, "").length > 20 ? " lg" : ""}" dir="ltr">${MX(t)}</span>`);
+const M = s => esc(s).replace(/\$([^$]+)\$/g, (_, t) => `<span class="m${t.replace(/\[\[|\]\]|[{}_^]/g, "").length > 20 ? " lg" : ""}" dir="ltr">${MX(t)}</span>`).replace(/ ?\{fig:(\w+)\}/g, (_, k) => FIG[k] || "");
 const fmt = v => { const r = Math.round(v * 100) / 100; return String(r); };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const toSec = t => { const [m, s] = t.split(":").map(Number); return m * 60 + s; };
@@ -269,7 +269,7 @@ function paneEx(L) {
   if (curSec === "bank") { $("#sec").innerHTML = `<div class="panel" id="bk"></div>`; return bankIntro(L); }
   if (curSec === "num") return numPane(L);
   const list = exList(L, curSec), done = st[curSec] ||= {}, hard = curSec === "hard" || curSec === "xhard", past = curSec === "past", pts = { ex: 15, hard: 20, xhard: 30, past: 20 }[curSec];
-  $("#sec").innerHTML = list.map(([q, o, a, x4, x5], i) => `
+  $("#sec").innerHTML = (past ? `<p class="small">أسئلة حقيقية من امتحانات الثانوية العامة. الرسوم معاد رسمها، وما بين قوسين بعد «من الشكل» منقول من رسم السؤال.</p>` : "") + list.map(([q, o, a, x4, x5], i) => `
   <div class="panel ex" data-i="${i}">
     <div class="row" style="justify-content:space-between"><b class="small">${past ? M(x5) : `السؤال ${i + 1} من ${list.length}`}</b><span class="small dn" style="color:var(--ok)">${done[i] ? "✓ محلول" : ""}</span></div>
     <div class="qtext">${M(q)}</div>
