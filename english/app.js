@@ -796,14 +796,14 @@ function about() {
 applySet();
 
 /* ---------- نسخة الهاتف: التثبيت والعمل دون إنترنت ---------- */
-const OFF = { sw: false, prompt: null, done: S.allCached === NL };
+const OFF = { sw: false, prompt: null, done: S.allCached === "v2" };
 try {
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !/claude\.ai|claudeusercontent/.test(location.hostname)) {
     navigator.serviceWorker.register("sw.js").then(() => { OFF.sw = true; }).catch(() => {});
     navigator.serviceWorker.addEventListener("message", e => {
       const n = e.data?.cached; if (!n) return;
       const el = $("#dlp"); if (el) el.innerHTML = n < NL ? M(`جار التنزيل: $${n} / ${NL}$`) : "✓ الدروس كلها محفوظة";
-      if (n === NL) { S.allCached = NL; OFF.done = true; save(); toast("حفظت الدروس كلها للعمل دون إنترنت"); }
+      if (n === NL) { S.allCached = "v2"; OFF.done = true; save(); toast("حفظت الدروس كلها للعمل دون إنترنت"); }
     });
   }
 } catch (e) {}

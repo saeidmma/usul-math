@@ -1,15 +1,15 @@
 /* عامل الخدمة: يحفظ التطبيق والفيديوهات ليعمل دون إنترنت */
-const V = "english-app-v1";
+const V = "english-app-v2";
 const SHELL = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "fonts/Cairo.ttf", "fonts/Plex-Regular.ttf", "fonts/Plex-SemiBold.ttf", "fonts/Tajawal-Regular.ttf", "fonts/Tajawal-Bold.ttf",
   "fonts/Almarai-Regular.ttf", "fonts/Almarai-Bold.ttf", "fonts/Naskh-Regular.ttf", "fonts/Naskh-Bold.ttf",
   ...Array.from({ length: 40 }, (_, i) => `audio/${String(i + 1).padStart(2, "0")}.js`)];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("english-app-") && k !== V && k !== "english-app-videos").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("english-app-") && k !== V && k !== "english-app-videos-2").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 
 async function videoResponse(req) {
   const url = new URL(req.url); url.search = "";
-  const cache = await caches.open("english-app-videos");
+  const cache = await caches.open("english-app-videos-2");
   let full = await cache.match(url.href);
   if (!full) {
     try { const r = await fetch(url.href); if (r.ok && r.status === 200) { await cache.put(url.href, r.clone()); full = r; } else return r; }
@@ -43,7 +43,7 @@ self.addEventListener("fetch", e => {
 /* تنزيل كل الفيديوهات عند الطلب */
 self.addEventListener("message", async e => {
   if (e.data !== "cache-all") return;
-  const cache = await caches.open("english-app-videos");
+  const cache = await caches.open("english-app-videos-2");
   for (let i = 1; i <= 40; i++) {
     const href = new URL(`videos/${String(i).padStart(2, "0")}.mp4`, self.registration.scope).href;
     if (!(await cache.match(href))) { try { const r = await fetch(href); if (r.ok) await cache.put(href, r); } catch (err) {} }
