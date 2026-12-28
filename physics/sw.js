@@ -1,10 +1,11 @@
 /* عامل الخدمة: يحفظ التطبيق والفيديوهات ليعمل دون إنترنت */
-const V = "physics-app-v5";
+const V = "physics-app-v6";
+const FIXED = ["05", "06"]; // فيديوهات أعيد تسجيلها: تحذف نسختها المحفوظة مرة عند تحديث الإصدار
 const SHELL = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "fonts/Cairo.ttf", "fonts/Plex-Regular.ttf", "fonts/Plex-SemiBold.ttf", "fonts/Tajawal-Regular.ttf", "fonts/Tajawal-Bold.ttf",
   "fonts/Almarai-Regular.ttf", "fonts/Almarai-Bold.ttf", "fonts/Naskh-Regular.ttf", "fonts/Naskh-Bold.ttf"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("physics-app-") && k !== V && k !== "physics-app-videos-2").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("physics-app-") && k !== V && k !== "physics-app-videos-2").map(k => caches.delete(k)))).then(() => caches.open("physics-app-videos-2")).then(c => Promise.all(FIXED.map(f => c.delete(new URL("videos/" + f + ".mp4", self.registration.scope).href)))).then(() => self.clients.claim())); });
 
 async function videoResponse(req) {
   const url = new URL(req.url); url.search = "";
