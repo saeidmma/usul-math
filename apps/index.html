@@ -19,12 +19,17 @@ header b{color:var(--acc)}
 main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
 h2{font-size:22px;margin:26px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
-a.card:hover,a.card:focus{transform:translateY(-2px);border-color:var(--acc);outline:none}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.open{flex:1;display:block;color:inherit;text-decoration:none}
 .card img{float:right;margin-left:14px;border-radius:14px}
 .card b{display:block;font-size:20px}
 .card span{display:block;color:var(--mute);font-size:15px}
-.card i{display:block;margin-top:10px;color:var(--acc);font-style:normal;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 14px;border-radius:12px;border:2px solid var(--acc);font-weight:700;text-decoration:none}
+.inst{background:var(--acc);color:#fff}
+.go{color:var(--ink)}
+.acts a:hover{filter:brightness(1.08)}
+.acts a:focus-visible,.open:focus-visible{outline:3px solid #111;outline-offset:2px}
 .yt{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
 .yt a{color:var(--acc);font-weight:700}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
@@ -38,20 +43,23 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
 <main>
   <h2>الصف الثالث الثانوي</h2>
   <div class="grid">
-    <a class="card" href="../"><img src="../icon-192.png" alt="" width="56" height="56"><b>رياضيات ثالثة ثانوي</b><span>التفاضل والتكامل والجبر والهندسة والاستاتيكا والديناميكا</span><i>افتح التطبيق ←</i></a>
-    <a class="card" href="../physics/"><img src="../physics/icon-192.png" alt="" width="56" height="56"><b>فيزياء ثالثة ثانوي</b><span>دروس بالفيديو وأسئلة امتحانات سابقة</span><i>افتح التطبيق ←</i></a>
-    <a class="card" href="../chemistry/"><img src="../chemistry/icon-192.png" alt="" width="56" height="56"><b>كيمياء ثالثة ثانوي</b><span>دروس بالفيديو وأسئلة امتحانات سابقة ونماذج</span><i>افتح التطبيق ←</i></a>
-    <a class="card" href="../bio/"><img src="../bio/icon-192.png" alt="" width="56" height="56"><b>أحياء ثالثة ثانوي</b><span>23 درسا بالفيديو وأكثر من ألف سؤال تدريبي</span><i>افتح التطبيق ←</i></a>
-    <a class="card" href="../english/"><img src="../english/icon-192.png" alt="" width="56" height="56"><b>لغة إنجليزية ثالثة ثانوي</b><span>English for 3rd secondary</span><i>افتح التطبيق ←</i></a>
-    <a class="card" href="../arabic/"><img src="../arabic/icon-192.png" alt="" width="56" height="56"><b>لغة عربية ثالثة ثانوي</b><span>النحو والأدب والنصوص والبلاغة والقراءة والأيام</span><i>افتح التطبيق ←</i></a>
-    <a class="card" href="../french/"><img src="../french/icon-192.png" alt="" width="56" height="56"><b>لغة فرنسية ثالثة ثانوي</b><span>لغة أجنبية ثانية: دروس بالفيديو ونطق وامتحانات</span><i>افتح التطبيق ←</i></a>
+    <div class="card"><a class="open" href="../"><img src="../icon-192.png" alt="" width="56" height="56"><b>رياضيات ثالثة ثانوي</b><span>التفاضل والتكامل والجبر والهندسة والاستاتيكا والديناميكا</span></a><div class="acts"><a class="inst" href="../?install" aria-label="ثبّت رياضيات ثالثة ثانوي على جهازك">ثبّت على جهازك</a><a class="go" href="../" aria-label="افتح رياضيات ثالثة ثانوي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../physics/"><img src="../physics/icon-192.png" alt="" width="56" height="56"><b>فيزياء ثالثة ثانوي</b><span>دروس بالفيديو وأسئلة امتحانات سابقة</span></a><div class="acts"><a class="inst" href="../physics/?install" aria-label="ثبّت فيزياء ثالثة ثانوي على جهازك">ثبّت على جهازك</a><a class="go" href="../physics/" aria-label="افتح فيزياء ثالثة ثانوي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../chemistry/"><img src="../chemistry/icon-192.png" alt="" width="56" height="56"><b>كيمياء ثالثة ثانوي</b><span>دروس بالفيديو وأسئلة امتحانات سابقة ونماذج</span></a><div class="acts"><a class="inst" href="../chemistry/?install" aria-label="ثبّت كيمياء ثالثة ثانوي على جهازك">ثبّت على جهازك</a><a class="go" href="../chemistry/" aria-label="افتح كيمياء ثالثة ثانوي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../bio/"><img src="../bio/icon-192.png" alt="" width="56" height="56"><b>أحياء ثالثة ثانوي</b><span>23 درسا بالفيديو وأكثر من ألف سؤال تدريبي</span></a><div class="acts"><a class="inst" href="../bio/?install" aria-label="ثبّت أحياء ثالثة ثانوي على جهازك">ثبّت على جهازك</a><a class="go" href="../bio/" aria-label="افتح أحياء ثالثة ثانوي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../english/"><img src="../english/icon-192.png" alt="" width="56" height="56"><b>لغة إنجليزية ثالثة ثانوي</b><span>English for 3rd secondary</span></a><div class="acts"><a class="inst" href="../english/?install" aria-label="ثبّت لغة إنجليزية ثالثة ثانوي على جهازك">ثبّت على جهازك</a><a class="go" href="../english/" aria-label="افتح لغة إنجليزية ثالثة ثانوي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../arabic/"><img src="../arabic/icon-192.png" alt="" width="56" height="56"><b>لغة عربية ثالثة ثانوي</b><span>النحو والأدب والنصوص والبلاغة والقراءة والأيام</span></a><div class="acts"><a class="inst" href="../arabic/?install" aria-label="ثبّت لغة عربية ثالثة ثانوي على جهازك">ثبّت على جهازك</a><a class="go" href="../arabic/" aria-label="افتح لغة عربية ثالثة ثانوي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../french/"><img src="../french/icon-192.png" alt="" width="56" height="56"><b>لغة فرنسية ثالثة ثانوي</b><span>لغة أجنبية ثانية: دروس بالفيديو ونطق وامتحانات</span></a><div class="acts"><a class="inst" href="../french/?install" aria-label="ثبّت لغة فرنسية ثالثة ثانوي على جهازك">ثبّت على جهازك</a><a class="go" href="../french/" aria-label="افتح لغة فرنسية ثالثة ثانوي">افتح التطبيق ←</a></div></div>
   </div>
   <h2>الصف الخامس الابتدائي</h2>
   <div class="grid">
-    <a class="card" href="../grade5/"><b>تطبيقات الصف الخامس</b><span>الرياضيات والعلوم والدراسات الاجتماعية واللغة الإنجليزية</span><i>افتح التطبيقات ←</i></a>
+    <div class="card"><a class="open" href="../grade5/math/"><img src="../grade5/math/icon-192.png" alt="" width="56" height="56"><b>رياضيات خامسة ابتدائي</b><span>شرح مسموع وتمارين متجددة</span></a><div class="acts"><a class="inst" href="../grade5/math/?install" aria-label="ثبّت رياضيات خامسة ابتدائي على جهازك">ثبّت على جهازك</a><a class="go" href="../grade5/math/" aria-label="افتح رياضيات خامسة ابتدائي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../grade5/sci/"><img src="../grade5/sci/icon-192.png" alt="" width="56" height="56"><b>علوم خامسة ابتدائي</b><span>تسعة فصول مع اختبارات وألعاب</span></a><div class="acts"><a class="inst" href="../grade5/sci/?install" aria-label="ثبّت علوم خامسة ابتدائي على جهازك">ثبّت على جهازك</a><a class="go" href="../grade5/sci/" aria-label="افتح علوم خامسة ابتدائي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../grade5/dirasat/"><img src="../grade5/dirasat/icon-192.png" alt="" width="56" height="56"><b>دراسات اجتماعية خامسة ابتدائي</b><span>ثلاث وحدات مع فوازير واختبارات</span></a><div class="acts"><a class="inst" href="../grade5/dirasat/?install" aria-label="ثبّت دراسات اجتماعية خامسة ابتدائي على جهازك">ثبّت على جهازك</a><a class="go" href="../grade5/dirasat/" aria-label="افتح دراسات اجتماعية خامسة ابتدائي">افتح التطبيق ←</a></div></div>
+    <div class="card"><a class="open" href="../grade5/eng/"><img src="../grade5/eng/icon-192.png" alt="" width="56" height="56"><b>إنجليزي خامسة ابتدائي</b><span>كلمات بالصور والنطق وجمل وقراءة</span></a><div class="acts"><a class="inst" href="../grade5/eng/?install" aria-label="ثبّت إنجليزي خامسة ابتدائي على جهازك">ثبّت على جهازك</a><a class="go" href="../grade5/eng/" aria-label="افتح إنجليزي خامسة ابتدائي">افتح التطبيق ←</a></div></div>
   </div>
   <div class="yt">فيديوهات الدروس على قناة يوتيوب: <a href="https://www.youtube.com/channel/UCfE-cnx2PMd-E5fvzRmtfSw"><bdi dir="ltr">AnD-&amp;</bdi></a></div>
-  <p style="color:var(--mute);font-size:15px;margin-top:18px">على الموبايل: افتح التطبيق ثم اختر «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح، فيُثبَّت ويعمل دون إنترنت بعد تنزيل الدروس.</p>
+  <p style="color:var(--mute);font-size:15px;margin-top:18px">اضغط «ثبّت على جهازك» تحت المادة، فيفتح التطبيق ومعه زر التثبيت أو خطواته على جهازك. على آيفون استخدم متصفح Safari. وبعد تنزيل الدروس من داخل التطبيق يعمل دون إنترنت.</p>
 </main>
 <footer>إعداد وتنفيذ: سعيد محمد مصطفى - EGYPTALUM</footer>
 <script>

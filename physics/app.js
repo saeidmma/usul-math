@@ -156,7 +156,7 @@ function lesson(n, tab) {
   S.last = n; save();
   $("#view").innerHTML = `
   <section class="lhead"><div class="wrap">
-    <a class="crumb" href="#home">→ كل الدروس</a>
+    <a class="crumb" href="#home">→ الرجوع إلى الدروس</a>
     <h1>${n}. ${M(L.title)}</h1>
     <p class="hook">${M(L.hook)}</p>
     <div class="lnav">${PREV(n) ? `<a class="btn ghost" href="#lesson-${PREV(n).n}" title="${esc(PREV(n).title)}">→ الدرس السابق</a>` : "<span></span>"}${NEXT(n) ? `<a class="btn ghost" href="#lesson-${NEXT(n).n}" title="${esc(NEXT(n).title)}">الدرس التالي ←</a>` : ""}</div>
@@ -512,7 +512,7 @@ let curTabNext = false;
 
 /* ---------- التحدي الشامل ---------- */
 function challenge() {
-  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ كل الدروس</a><h1>التحدي الشامل</h1><p class="hook">اختر الوحدات، ثم أجب أكبر عدد من الأسئلة في ستين ثانية. أفضل نتيجة: ${S.chBest}</p></div></section>
+  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ الرجوع إلى الدروس</a><h1>التحدي الشامل</h1><p class="hook">اختر الوحدات، ثم أجب أكبر عدد من الأسئلة في ستين ثانية. أفضل نتيجة: ${S.chBest}</p></div></section>
   <div class="wrap pane"><div class="panel"><div class="row" id="units">${UNITS.map(u => `<label class="chip" style="border-color:var(--line);color:var(--ink);min-height:44px;cursor:pointer"><input type="checkbox" id="u-${u.id}" value="${u.id}" checked> ${u.name}</label>`).join("")}</div>
   <div class="row" style="margin-top:14px"><button class="btn acc" id="go">ابدأ</button></div></div><div id="arena"></div></div>`;
   $("#go").onclick = () => {
@@ -541,7 +541,7 @@ function buildExam(k) {
 }
 function examHome() {
   const run = S.exrun;
-  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ كل الدروس</a><h1>نماذج امتحان</h1><p class="hook">كل نموذج 46 سؤالا و60 درجة على المنهج كله: 32 سؤالا بدرجة، و12 سؤالا بدرجتين، ومسألتان تكتب ناتجهما. الأسئلة تدريبية، والزمن المقترح ثلاث ساعات.</p></div></section>
+  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ الرجوع إلى الدروس</a><h1>نماذج امتحان</h1><p class="hook">كل نموذج 46 سؤالا و60 درجة على المنهج كله: 32 سؤالا بدرجة، و12 سؤالا بدرجتين، ومسألتان تكتب ناتجهما. الأسئلة تدريبية، والزمن المقترح ثلاث ساعات.</p></div></section>
   <div class="wrap pane">${run ? `<div class="panel" style="border:2px solid var(--acc)"><b>لديك النموذج ${run.k} لم يكتمل</b><p class="small">أجبت عن ${Object.keys(run.a).length} من 46 سؤالا.</p><div class="row"><button class="btn acc" id="exc">أكمل النموذج</button></div></div>` : ""}
   <div class="grid">${Array.from({ length: EXN }, (_, i) => i + 1).map(k => { const b = (S.exams || {})[k]; return `<button class="card exk" data-k="${k}" style="text-align:start"><span class="num">${k}</span><h3>النموذج ${k}</h3><p>${b != null ? `أفضل درجة: <span class="m">${b} / 60</span>` : "لم تجربه بعد"}</p></button>`; }).join("")}</div></div>`;
   if ($("#exc")) $("#exc").onclick = () => examRun();
@@ -682,7 +682,7 @@ document.querySelector('[data-nav="back"]').onclick = () => { TRAIL.pop(); const
 
 /* ---------- حول البرنامج ---------- */
 function about() {
-  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ كل الدروس</a><h1>حول البرنامج</h1>
+  $("#view").innerHTML = `<section class="lhead"><div class="wrap" style="padding-bottom:18px"><a class="crumb" href="#home">→ الرجوع إلى الدروس</a><h1>حول البرنامج</h1>
     <p class="hook">«فيزياء ثالثة ثانوي»: فيزياء الصف الثالث الثانوي كما نشأت، من مشكلات وتجارب حقيقية.</p></div></section>
   <div class="wrap pane about"><div class="two">
     <div>
@@ -748,6 +748,32 @@ function installBar() {
 }
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); OFF.prompt = e; installBar(); });
 addEventListener("appinstalled", () => { OFF.prompt = null; installBar(); toast("ثبت البرنامج على جهازك"); });
+/* نافذة التثبيت: تفتح عند الوصول من زر «ثبّت على جهازك» في صفحة التطبيقات (?install) */
+if (new URLSearchParams(location.search).has("install") && !((() => { try { return window.top !== window; } catch (e) { return true; } })() || isStandalone() || location.protocol === "file:")) {
+  const U = location.origin + location.pathname + "?install", D = document.createElement("dialog"); let ok = false;
+  D.setAttribute("aria-label", "ثبت تطبيق الفيزياء على جهازك"); D.style.cssText = "border:0;border-radius:20px;padding:22px 18px;width:min(460px,calc(100vw - 24px));background:var(--card);color:var(--ink);text-align:center;box-shadow:0 30px 80px #0007";
+  const BT = "display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:12px;padding:8px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;";
+  const away = /FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(navigator.userAgent) || (/iphone|ipad|ipod/i.test(navigator.userAgent) && /crios|fxios|edgios/i.test(navigator.userAgent));
+  const paint = () => {
+    D.innerHTML = `<img src="icon-192.png" alt="" width="76" height="76" style="border-radius:18px"><h2 style="margin:8px 0 4px;font-size:22px;line-height:1.4">ثبت تطبيق الفيزياء على جهازك</h2><p style="margin:0 0 6px;color:var(--mute,var(--soft))">تطبيق مجاني، يفتح من أيقونة على جهازك ويعمل دون إنترنت بعد تنزيل الدروس.</p>`
+      + (ok ? `<p role="status" style="margin:12px 0 0;font-weight:700">ثبت التطبيق. افتحه من أيقونته على جهازك.</p>`
+        : OFF.prompt ? `<button data-i="go" style="${BT}border:0;background:var(--acc);color:#fff;font-size:18px">ثبت الآن</button>`
+        : `<div style="text-align:start;border:2px solid var(--acc);border-radius:14px;padding:12px 14px;margin-top:12px"><b>خطوات التثبيت:</b><p style="margin:4px 0 0">${installHelp()}</p></div>`
+          + (away ? `<button data-i="cp" style="${BT}border:0;background:var(--acc);color:#fff">انسخ الرابط</button><p dir="ltr" style="margin:6px 0 0;font-size:14px;overflow-wrap:anywhere;user-select:all">${U}</p>` : `<p style="margin:10px 0 0;font-size:15px;color:var(--mute,var(--soft))">${/iphone|ipad|ipod|macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? "" : "قد يظهر هنا زر «ثبت الآن» بعد ثوان. "}وإن كان التطبيق مثبتا من قبل فافتحه من أيقونته.</p>`))
+      + `<button data-i="x" style="${BT}border:2px solid var(--line);background:transparent;color:inherit">متابعة إلى التطبيق</button>`;
+  };
+  D.onclick = async e => {
+    const a = e.target.closest("[data-i]")?.dataset.i;
+    if (a === "x") D.close();
+    if (a === "cp") { const b = e.target; try { await navigator.clipboard.writeText(U); b.textContent = "نسخ الرابط"; } catch (x) { getSelection().selectAllChildren(b.nextElementSibling); } }
+    if (a === "go") { const q = OFF.prompt; OFF.prompt = null; if (q) { q.prompt(); const r = await q.userChoice.catch(() => null); ok = r?.outcome === "accepted"; } paint(); }
+  };
+  D.addEventListener("close", () => D.remove());
+  addEventListener("beforeinstallprompt", paint);
+  addEventListener("appinstalled", () => { ok = true; paint(); });
+  document.body.append(D); paint(); D.showModal();
+  try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {}
+}
 hud(); route(); checkBadges();
 }
 

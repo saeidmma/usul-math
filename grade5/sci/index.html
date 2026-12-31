@@ -862,6 +862,32 @@ addEventListener("appinstalled",()=>{inst=true;count("install","تثبيت ال�
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
  navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.g5){st=e.data;draw()}if(e.data&&e.data.g5v){vs=e.data;VID.setSaved(vs.have);draw()}});
  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{r.active.postMessage("status");vPost([])}).catch(()=>{})}
+/* نافذة التثبيت: تفتح عند الوصول من زر «ثبّت على جهازك» في صفحة التطبيقات (?install) */
+if (new URLSearchParams(location.search).has("install") && !(solo || window.top !== window)) {
+  const U = location.origin + location.pathname + "?install", D = document.createElement("dialog"); let ok = false;
+  D.setAttribute("aria-label", "ثبّت التطبيق على جهازك"); D.style.cssText = "border:0;border-radius:20px;padding:22px 18px;width:min(460px,calc(100vw - 24px));background:var(--card);color:var(--ink);text-align:center;box-shadow:0 30px 80px #0007";
+  const BT = "display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:12px;padding:8px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;";
+  const away = /FBAN|FBAV|Instagram|WhatsApp|; wv\)/i.test(navigator.userAgent) || (/iphone|ipad|ipod/i.test(navigator.userAgent) && /crios|fxios|edgios/i.test(navigator.userAgent));
+  const paint = () => {
+    D.innerHTML = `<img src="icon-192.png" alt="" width="76" height="76" style="border-radius:18px"><h2 style="margin:8px 0 4px;font-size:22px;line-height:1.4">ثبّت «${document.title.split(/[|:]/)[0].trim()}» على جهازك</h2><p style="margin:0 0 6px;color:var(--mute,var(--soft))">تطبيق مجاني، يفتح من أيقونة على جهازك، ويعمل بلا إنترنت بعد حفظ الأصوات.</p>`
+      + (ok ? `<p role="status" style="margin:12px 0 0;font-weight:700">✅ تم تثبيت التطبيق. افتحه من أيقونته على جهازك.</p>`
+        : ask ? `<button data-i="go" style="${BT}border:0;background:var(--nile);color:#fff;font-size:18px">📲 ثبّت الآن</button>`
+        : `<div style="text-align:start;border:2px solid var(--nile);border-radius:14px;padding:12px 14px;margin-top:12px"><b>خطوات التثبيت:</b><p style="margin:4px 0 0">${how()}</p></div>`
+          + (away ? `<button data-i="cp" style="${BT}border:0;background:var(--nile);color:#fff">انسخ الرابط</button><p dir="ltr" style="margin:6px 0 0;font-size:14px;overflow-wrap:anywhere;user-select:all">${U}</p>` : `<p style="margin:10px 0 0;font-size:15px;color:var(--mute,var(--soft))">${/iphone|ipad|ipod|macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? "" : "قد يظهر هنا زر «ثبّت الآن» بعد ثوانٍ. "}وإن كان التطبيق مثبّتًا من قبل فافتحه من أيقونته.</p>`))
+      + `<button data-i="x" style="${BT}border:2px solid var(--line);background:transparent;color:inherit">متابعة إلى التطبيق</button>`;
+  };
+  D.onclick = async e => {
+    const a = e.target.closest("[data-i]")?.dataset.i;
+    if (a === "x") D.close();
+    if (a === "cp") { const b = e.target; try { await navigator.clipboard.writeText(U); b.textContent = "تم نسخ الرابط"; } catch (x) { getSelection().selectAllChildren(b.nextElementSibling); } }
+    if (a === "go") { const q = ask; ask = null; if (q) { q.prompt(); const r = await q.userChoice.catch(() => null); ok = r?.outcome === "accepted"; } paint(); }
+  };
+  D.addEventListener("close", () => D.remove());
+  addEventListener("beforeinstallprompt", paint);
+  addEventListener("appinstalled", () => { ok = true; paint(); });
+  document.body.append(D); paint(); D.showModal();
+  try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {}
+}
 draw();setInterval(()=>{bar.hidden=!document.querySelector("#app [data-unit]")},300);
 if(/github\.io$/.test(location.hostname)){window.goatcounter={no_onload:true};const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://saeidmma.goatcounter.com/count";
  s.onload=()=>{count("home",document.title);if(solo)count("open-installed-app","فتح التطبيق المثبت",true)};document.head.appendChild(s)}

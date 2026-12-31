@@ -1,5 +1,5 @@
 /* عامل الخدمة: يحفظ التطبيق والفيديوهات ليعمل دون إنترنت */
-const V = "physics-app-v6";
+const V = "physics-app-v7";
 const FIXED = ["05", "06"]; // فيديوهات أعيد تسجيلها: تحذف نسختها المحفوظة مرة عند تحديث الإصدار
 const SHELL = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "fonts/Cairo.ttf", "fonts/Plex-Regular.ttf", "fonts/Plex-SemiBold.ttf", "fonts/Tajawal-Regular.ttf", "fonts/Tajawal-Bold.ttf",
